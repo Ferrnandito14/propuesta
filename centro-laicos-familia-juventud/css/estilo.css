@@ -538,3 +538,43 @@ html:not(.js) .vid-enlace .vid-tri{display:block}
 .tg-mas[open] summary::before{content:"\2212"}
 .tg-mas summary::-webkit-details-marker{display:none}
 .tg-mas summary{list-style:none}
+
+/* Rediseño de áreas */
+.cab-area{box-shadow:0 0 0 100vmax var(--bg);background:var(--bg);clip-path:inset(0 -100vmax);color:var(--fg);border-bottom:6px solid var(--filo)}
+.cab-area h1,.cab-area .lead,.cab-area .rotulo{color:var(--fg)}
+.cab-laicos{--bg:var(--azul);--fg:#fff;--filo:var(--naranja)}
+.cab-familia{--bg:#8a4300;--fg:#fff;--filo:var(--celeste)}
+.cab-juventud{--bg:var(--celeste);--fg:#000a3d;--filo:var(--marino)}
+.area-laicos{--ac:var(--azul)}.area-familia{--ac:var(--naranja)}.area-juventud{--ac:var(--celeste)}
+.datos-clave,.proximo,.comparacion{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.datos-clave li,.proximo li{background:#fff;border-top:5px solid var(--ac);padding:16px;overflow-wrap:anywhere}
+.datos-clave p,.proximo p{margin:0 0 6px}
+.anio{list-style:none;margin:0;padding:0;border-left:4px solid var(--ac)}
+.anio>li{display:grid;grid-template-columns:200px 1fr;gap:6px 24px;padding:16px 0 16px 20px;border-bottom:1px solid var(--linea)}
+.anio-mes,.hito-fecha{font-family:var(--f-titulo);font-weight:600;margin:0;color:var(--marino)}
+.anio p{margin:0}
+.anio-ev{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}
+.anio-ev a{display:inline-block;min-height:28px}
+.hitos{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.hitos>li{display:grid;grid-template-columns:180px 1fr;gap:16px;background:#fff;padding:16px;border-left:5px solid var(--ac);align-content:start}
+.hitos>li.sin-foto{grid-template-columns:1fr}
+.hitos p{margin:0 0 6px}
+.hitos>li>div{min-width:0;overflow-wrap:break-word}
+.hito-foto img{width:100%;height:auto;max-height:240px;object-fit:contain;display:block}
+.rec-area li{padding:10px 0;overflow-wrap:anywhere}
+.rec-area .suave{display:block}
+.vid-rejilla{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.vid-rejilla .vid-bloque{margin:0}
+.comp{background:#fff;padding:20px;border-top:8px solid var(--ac,var(--azul))}
+.comp-laicos{--ac:var(--azul)}.comp-familia{--ac:var(--naranja)}.comp-juventud{--ac:var(--celeste)}
+.comp h3{margin:0 0 8px;font-size:1.5rem}
+.comp dt{font-weight:700;margin-top:12px}
+.comp dd{margin:2px 0 0}
+@media (max-width:640px){.anio>li{grid-template-columns:1fr;padding-left:16px}.hitos>li{grid-template-columns:110px 1fr;gap:12px;padding:12px}}
+@media (max-width:420px){.hitos>li{grid-template-columns:1fr}.hito-foto img{width:auto;max-width:160px}}
+
+/* Icono de Instagram en la cabecera, siempre visible */
+.hdr-ig{margin-left:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ocre);border-radius:10px}
+.hdr-ig:hover{background:var(--papel)}
+.hdr-ig[aria-current]{background:var(--ocre);color:#fff}
+@media (max-width:480px){.bar{gap:8px}.marcas{gap:4px}.marcas img{height:40px}.menu-btn{padding:0 12px}}
