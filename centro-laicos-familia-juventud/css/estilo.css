@@ -419,3 +419,53 @@ html:not(.js) .fb-play{display:none}
 @media (max-width:640px){.franja-in{flex-direction:column;align-items:stretch;height:172px;gap:4px;padding:6px 0}.franja ul{flex:1 1 auto;height:auto}.f-ctl{justify-content:flex-end}}
 html.sin-rot .franja-in,html:not(.js) .franja-in{height:auto}
 @media (prefers-reduced-motion:reduce){.franja-in{height:auto!important}}
+
+/* Identidad intensa: azul sólido, naranja y blanco (tomados del logo; el azul de Instagram medido #204090 coincide) */
+:root{--naranja-boton:#c36602}
+/* Franja */
+.franja{background:var(--azul);border-bottom:4px solid var(--naranja);color:#fff}
+.franja a.f-link,.franja a.f-link .f-t,.franja li.real .f-t{color:#fff}
+.franja .f-fecha{color:#e7ecfb}
+.franja .sello.prox,.franja .sello.curso{background:#fff;color:var(--marino)}
+.franja .sello.real{color:#fff;border-color:#fff}
+.f-ctl button{border-color:#fff;color:#fff}
+.f-ctl button:hover{background:#fff;color:var(--azul)}
+.franja .f-cuenta{color:#e7ecfb}
+.franja :focus-visible{outline-color:#fff}
+/* Bloque del hero a todo el ancho */
+.hero{background:var(--azul);box-shadow:0 0 0 100vmax var(--azul);clip-path:inset(0 -100vmax);color:#fff}
+.hero h1,.hero p.lead{color:#fff}
+.hero .rotulo{color:#ffd7ad}
+.hero .pincel{color:#ffab52}
+.hero figcaption.etiqueta{color:#e7ecfb}
+.hero :focus-visible{outline-color:#fff}
+/* Botones: naranja intenso con texto blanco grande en negrita (4,02:1, válido para texto de 19 px en negrita) */
+.acciones a:first-child,.hero .acciones a:first-child{background:var(--naranja-boton);border-color:var(--naranja-boton);color:#fff;font-size:19px;font-weight:700}
+.acciones a:first-child:hover{background:var(--marino);border-color:var(--marino)}
+.hero .acciones a{border-color:#fff;color:#fff}
+.hero .acciones a:hover{background:#fff;color:var(--azul)}
+/* Cabeceras de área */
+.cab-azul{background:var(--azul);box-shadow:0 0 0 100vmax var(--azul);clip-path:inset(0 -100vmax);color:#fff;border-bottom:4px solid var(--naranja)}
+.cab-azul h1,.cab-azul .lead{color:#fff}
+.cab-azul .rotulo{color:#ffd7ad}
+.cab-azul a{color:#fff}
+.cab-azul .anclas a{border-color:#fff}
+.cab-azul .anclas a:hover{background:#fff;color:var(--azul)}
+.cab-azul :focus-visible{outline-color:#fff}
+/* Acento por área: Laicos azul, Familia naranja, Juventud celeste */
+.col-laicos{border-top-color:var(--azul);border-top-width:6px}
+.col-familia{border-top-color:var(--naranja);border-top-width:6px}
+.col-juventud{border-top-color:var(--celeste);border-top-width:6px}
+.area-laicos h2{border-left-color:var(--azul)}
+.area-familia h2{border-left-color:var(--naranja)}
+.area-juventud h2{border-left-color:var(--celeste)}
+nav.principal ul.sub a.a-laicos{border-left-color:var(--azul)}
+nav.principal ul.sub a.a-familia{border-left-color:var(--naranja)}
+nav.principal ul.sub a.a-juventud{border-left-color:var(--celeste)}
+.tarjeta{background:#fff}
+/* Redes en el pie y en Contacto */
+ul.redes{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:18px 0 0;padding:0}
+footer.site ul.redes a,ul.redes a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #ffffff66;color:#fff;padding:0}
+footer.site ul.redes a:hover{background:#fff;color:var(--marino)}
+ul.redes-claras a{color:var(--azul);border-color:var(--azul)}
+ul.redes-claras a:hover{background:var(--azul);color:#fff}
