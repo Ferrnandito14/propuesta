@@ -54,6 +54,16 @@
   /* Con ahorro de datos no hay transición entre páginas */
   addEventListener('pagereveal', function(e){ if (ahorro && e.viewTransition) e.viewTransition.skipTransition(); });
 
+  /* Desplegable de Áreas */
+  var sb = document.querySelector('.sub-btn');
+  if (sb) {
+    var li = sb.closest('.con-sub');
+    sb.addEventListener('click', function(){ var a = !li.classList.contains('abierto'); li.classList.toggle('abierto', a); li.classList.toggle('cerrado', !a); sb.setAttribute('aria-expanded', a ? 'true' : 'false'); });
+    li.addEventListener('keydown', function(e){ if (e.key === 'Escape') { li.classList.remove('abierto'); li.classList.add('cerrado'); sb.setAttribute('aria-expanded', 'false'); sb.focus(); } });
+    li.addEventListener('focusout', function(e){ if (!li.contains(e.relatedTarget)) { li.classList.remove('abierto', 'cerrado'); sb.setAttribute('aria-expanded', 'false'); } });
+    li.addEventListener('mouseleave', function(){ li.classList.remove('cerrado'); });
+  }
+
   /* Menú móvil */
   var mb = document.querySelector('.menu-btn'), nav = document.getElementById('menu');
   if (mb && nav) {
