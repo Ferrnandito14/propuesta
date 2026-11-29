@@ -54,6 +54,13 @@
   /* Con ahorro de datos no hay transición entre páginas */
   addEventListener('pagereveal', function(e){ if (ahorro && e.viewTransition) e.viewTransition.skipTransition(); });
 
+  /* Correo del Centro: se arma al cargar para reducir el spam */
+  [].forEach.call(document.querySelectorAll('.correo-js'), function(a){
+    var dir = a.getAttribute('data-u') + String.fromCharCode(64) + a.getAttribute('data-d');
+    a.href = 'mailto:' + dir;
+    if (a.classList.contains('correo-texto')) a.textContent = dir;
+  });
+
   /* Desplegable de Áreas */
   var sb = document.querySelector('.sub-btn');
   if (sb) {

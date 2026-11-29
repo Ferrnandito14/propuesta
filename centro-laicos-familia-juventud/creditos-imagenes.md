@@ -236,3 +236,23 @@ La lista de fotos con posibles menores y las notas de revisión se conservan de 
 ## Cuarta tanda: capturas de videollamada de adultos (24 de noviembre de 2026)
 
 Entregadas por la directora (descarga desde la nube de las notas de la CEV, WebP). Se publican dos capturas donde solo se ven adultos: asamblea-pastoral-familiar-2022-enero (recortadas las franjas negras) y encuentro-provincial-pastoral-familiar-barquisimeto-2026. Crédito: CEV Medios, fuente: sitio de la Conferencia Episcopal Venezolana. Autorización de uso declarada por el usuario para capturas con nombres de adultos; permiso de la CEV pendiente (P24). No se publican las capturas de asamblea-pastoral-familiar-2022-septiembre, jornada-liderazgo-con-rostro-de-servicio-2026 ni las tres de kairos-joven-bloque-1-2025, por criterio de prudencia con las personas que aparecen. semana-por-la-vida-2024 queda con el logotipo del área: su única imagen es una tarjeta con un enlace de Zoom impreso.
+
+
+## Miniaturas de Instagram (29 de noviembre de 2026)
+
+Guardadas con autorización del usuario desde la cuenta @centrolfjspev, solo mirando la cuenta. Crédito: Centro de Laicos, Familia y Juventud. Origen de cada una:
+
+- `img/ig/01.webp`: https://www.instagram.com/reel/DgVaKPVAEdj/ (2026-11-29)
+- `img/ig/02.webp`: https://www.instagram.com/p/DgTdoi0kawv/ (2026-11-28)
+- `img/ig/03.webp`: https://www.instagram.com/reel/DgDNtkMAR0-/ (2026-11-22)
+- `img/ig/04.webp`: https://www.instagram.com/reel/DgAnWreA4k2/ (2026-11-21)
+- `img/ig/05.webp`: https://www.instagram.com/reel/Df5ZTUagrt2/ (2026-11-18)
+- `img/ig/06.webp`: https://www.instagram.com/reel/Df0a4u_gQ63/ (2026-11-16)
+- `img/ig/07.webp`: https://www.instagram.com/p/DfxfiE-G7dk/ (2026-11-15)
+- `img/ig/08.webp`: https://www.instagram.com/reel/DfvorMmNhet/ (2026-11-14)
+- `img/ig/09.webp`: https://www.instagram.com/reel/DftIO7-twNJ/ (2026-11-13)
+- `img/ig/10.webp`: https://www.instagram.com/p/DfdR3_uGHkv/ (2026-11-07)
+- `img/ig/11.webp`: https://www.instagram.com/reel/DfXwLOXqpPk/ (2026-11-05)
+- `img/ig/12.webp`: https://www.instagram.com/reel/DfVizAVK33n/ (2026-11-04)
+
+Quedaron fuera las publicaciones con menores reconocibles, con datos de contacto y la del ENAJÓ.
