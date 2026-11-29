@@ -390,3 +390,12 @@ nav.principal ul.sub a[aria-current]{font-weight:600;color:var(--marino);text-de
 body{font-family:var(--f-texto)}
 h1,h2,h3,h4{font-family:var(--f-titulo)}
 .f-t,.rotulo,.sello,.vid-bloque h3{font-family:var(--f-titulo)}
+
+/* Video de Radio María: tarjeta propia, nada de Facebook hasta pulsar */
+.fb{position:relative;aspect-ratio:16/9;background:var(--marino);color:#fff}
+.fb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.fb-play{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(160deg,var(--azul),var(--marino));color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:var(--f-texto);padding:16px;text-align:center}
+.fb-play:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.fb-t{font-family:var(--f-titulo);font-size:22px;font-weight:600}
+.fb-s{font-size:15px;border-top:3px solid var(--naranja);padding-top:6px}
+html:not(.js) .fb-play{display:none}
