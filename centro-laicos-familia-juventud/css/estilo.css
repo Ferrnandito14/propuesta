@@ -518,3 +518,10 @@ html:not(.js) .vid-enlace .vid-tri{display:block}
 .vid.vid-fallo .vid-enlace{display:flex;background:rgba(0,16,100,.62)}
 .vid.vid-fallo .vid-enlace .vid-tri{display:block}
 .vid.vid-fallo .vid-enlace .sr{position:static;width:auto;height:auto}
+
+/* Radio María con su portada propia y botón grande */
+.fb-play{background:var(--marino);padding:0}
+.fb-portada{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fb-play .vid-tri{position:relative;width:76px;height:76px;border-radius:50%;border:0;background:var(--naranja);box-shadow:0 0 0 3px #fff}
+.fb-play .vid-tri::after{left:30px;top:21px;border-width:17px 0 17px 26px}
+@media (max-width:480px){.fb-play .vid-tri{width:56px;height:56px}.fb-play .vid-tri::after{left:22px;top:16px;border-width:12px 0 12px 18px}}

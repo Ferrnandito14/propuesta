@@ -256,3 +256,9 @@ Guardadas con autorización del usuario desde la cuenta @centrolfjspev, solo mir
 - `img/ig/12.webp`: https://www.instagram.com/reel/DfVizAVK33n/ (2026-11-04)
 
 Quedaron fuera las publicaciones con menores reconocibles, con datos de contacto y la del ENAJÓ.
+
+
+## Portadas de video (29 de noviembre de 2026)
+
+- `img/video/radio-maria-1280.webp` y `-640.webp`: vista previa pública del video «Viviendo en Familia» en Facebook (https://www.facebook.com/radiomariavenezuela/videos/2012268986110385/). Crédito: Radio María Venezuela. Entregadas por la directora.
+- Demás portadas: miniatura pública de cada video en YouTube (crédito: su canal). Las de la presentación del Centro y «Reza con el Papa» se ampliaron a 1920 px con afilado suave; la fuente es de 1280 px.
