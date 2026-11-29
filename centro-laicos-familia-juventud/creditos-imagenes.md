@@ -262,3 +262,56 @@ Quedaron fuera las publicaciones con menores reconocibles, con datos de contacto
 
 - `img/video/radio-maria-1280.webp` y `-640.webp`: vista previa pública del video «Viviendo en Familia» en Facebook (https://www.facebook.com/radiomariavenezuela/videos/2012268986110385/). Crédito: Radio María Venezuela. Entregadas por la directora.
 - Demás portadas: miniatura pública de cada video en YouTube (crédito: su canal). Las de la presentación del Centro y «Reza con el Papa» se ampliaron a 1920 px con afilado suave; la fuente es de 1280 px.
+
+
+## Piezas del canal de Telegram
+
+Origen: canal de Telegram del Centro, 800 px; se pedirán originales. Se muestran solo en tamaño pequeño (como máximo la mitad de su ancho en pantalla). Crédito: Canal de Telegram del Centro de Laicos, Familia y Juventud.
+
+- `img/tg/ciclo-buen-trato-movimientos-2025/01-cartel-encuentro-formativo-que-hacer-buen-trato.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/728
+- `img/tg/adviento-2025-a-quien-esperamos/01-portada-campana-a-quien-esperamos.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/733
+- `img/tg/adviento-2025-a-quien-esperamos/02-texto-presentacion-a-quien-esperamos.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/733
+- `img/tg/adviento-2025-a-quien-esperamos/03-calendario-camino-de-adviento-cuatro-lunes.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/733
+- `img/tg/adviento-2025-a-quien-esperamos/04-anuncio-primer-encuentro-1-diciembre.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/733
+- `img/tg/adviento-2025-a-quien-esperamos/05-calendario-de-adviento-2025-24-propuestas.webp` (450x800): https://t.me/LaicosFamiliayJuventudSPEV/738
+- `img/tg/laicos/01-portada-testimonio-laico.webp` (800x800): https://t.me/LaicosFamiliayJuventudSPEV/795
+- `img/tg/jornada-de-dialogo-ecumenico-2026/01-semana-oracion-unidad-cristianos-mensaje-papa.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/802
+- `img/tg/kairos-joven/01-kairos-joven-bloque-1-tema-3-liderazgo-servicio.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/806
+- `img/tg/jornada-de-dialogo-ecumenico-2026/02-semana-oracion-unidad-dia-3-vinculo-de-la-paz.webp` (450x800): https://t.me/LaicosFamiliayJuventudSPEV/808
+- `img/tg/jornada-de-dialogo-ecumenico-2026/03-semana-oracion-unidad-dia-4-llamados.webp` (450x800): https://t.me/LaicosFamiliayJuventudSPEV/810
+- `img/tg/jornada-nacional-de-la-juventud-2026/01-portada-la-paz-desarmada-debilidad-o-coraje.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/840
+- `img/tg/jornada-nacional-de-la-juventud-2026/02-cuatro-pilares-conversion-sinodalidad-paz-reconciliacion.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/840
+- `img/tg/jornada-nacional-de-la-juventud-2026/03-llamados-a-ser-instrumentos-de-encuentro.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/850
+- `img/tg/jornada-nacional-de-la-juventud-2026/04-propuesta-mesa-de-la-sinodalidad.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/856
+- `img/tg/asamblea-nacional-de-pastoral-juvenil-2026/01-oracion-oremos-juntos-reparar-las-redes.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/870
+- `img/tg/asamblea-nacional-de-pastoral-juvenil-2026/02-nos-vemos-en-caracas-montana-y-ciudad.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/870
+- `img/tg/kairos-joven/02-kairos-joven-bloque-2-tema-1-compromiso-social.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/882
+- `img/tg/semana-por-la-vida-2026/01-afiche-alegrate-donde-dios-habita-19-al-25-marzo.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/883
+- `img/tg/semana-por-la-vida-2026/02-afiche-recursos-semana-por-la-vida-descargables.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/888
+- `img/tg/semana-por-la-vida-2026/03-afiche-ponencia-emociones-espiritualidad-12-marzo.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/907
+- `img/tg/formacion-misionera-omp-2026/02-afiche-tema-1-organicemos-una-mision.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/910
+- `img/tg/kairos-joven/03-kairos-joven-bloque-2-tema-2-agentes-de-cambio.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/919
+- `img/tg/semana-por-la-vida-2026/04-afiche-maternidad-vida-mision-18-marzo.webp` (800x450): https://t.me/LaicosFamiliayJuventudSPEV/926
+- `img/tg/formacion-misionera-omp-2026/03-afiche-tema-2-morral-del-misionero.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/930
+- `img/tg/kairos-joven/04-kairos-joven-bloque-2-tema-3-agentes-de-cambio.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/941
+- `img/tg/semana-por-la-vida-2026/05-afiche-la-mujer-maestra-pedagoga-25-marzo.webp` (800x450): https://t.me/LaicosFamiliayJuventudSPEV/945
+- `img/tg/formacion-misionera-omp-2026/04-banner-recursos-para-la-mision.webp` (800x450): https://t.me/LaicosFamiliayJuventudSPEV/948
+- `img/tg/recursos/01-feliz-pascua-de-resurreccion-el-vive.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/952
+- `img/tg/dialogos-laicos-2026/01-pieza-dialogos-de-laicos-no-ardia-nuestro-corazon.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/962
+- `img/tg/i-encuentro-nacional-de-asesores-2026/01-logo-i-encuentro-nacional-asesores-16-18-junio.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/981
+- `img/tg/kairos-joven/05-kairos-joven-bloque-3-tema-2-liderazgo-grupos.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/1031
+- `img/tg/i-encuentro-nacional-de-asesores-2026/02-lamina-el-asesor-no-es-un-jefe-reparte-el-pan.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/1038
+- `img/tg/juventud/01-lamina-pastoral-juvenil-nos-partimos-por-sus-suenos.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/1038
+- `img/tg/laicos/02-lamina-laicos-discipulos-de-jesus-en-medio-del-mundo.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/1038
+- `img/tg/familia/01-lamina-pastoral-familiar-bendecimos-la-vida-cotidiana.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/1038
+- `img/tg/recursos/02-oracion-por-venezuela-ante-el-sismo.webp` (450x800): https://t.me/LaicosFamiliayJuventudSPEV/1049
+- `img/tg/jornada-mundial-de-los-abuelos-2026/01-portada-mensaje-comision-familia-jornada-abuelos.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/1121
+- `img/tg/jornada-mundial-de-los-abuelos-2026/02-mensaje-papa-yo-nunca-te-olvidare-visita-residencia.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/1131
+- `img/tg/jornada-mundial-de-los-abuelos-2026/03-visita-a-personas-mayores-recorte-oval.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/1131
+- `img/tg/jornada-mundial-de-los-abuelos-2026/04-afiche-el-cuidado-del-adulto-mayor-y-del-cuidador-30-julio.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/1142
+- `img/tg/jmj-seul-2027/01-portada-censo-nacional-jmj-seul-2027.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/1157
+- `img/tg/encuentro-nacional-de-laicos-2026/01-afiche-encuentro-nacional-de-laicos-13-14-15-nov.webp` (598x800): https://t.me/LaicosFamiliayJuventudSPEV/1171
+- `img/tg/recursos/03-oracion-por-la-salud-del-papa-leon-xiv.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/1200
+- `img/tg/abrazo-en-familia-2026/01-oracion-campana-abrazo-en-familia-2026.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/1206
+- `img/tg/abrazo-en-familia-2026/02-subsidio-liturgico-abrazo-en-familia-2026.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/1217
+- `img/tg/juventud/03-mensaje-papa-41-jornada-mundial-juventud-tengan-valor.webp` (642x800): https://t.me/LaicosFamiliayJuventudSPEV/1225

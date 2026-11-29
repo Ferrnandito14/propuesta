@@ -525,3 +525,16 @@ html:not(.js) .vid-enlace .vid-tri{display:block}
 .fb-play .vid-tri{position:relative;width:76px;height:76px;border-radius:50%;border:0;background:var(--naranja);box-shadow:0 0 0 3px #fff}
 .fb-play .vid-tri::after{left:30px;top:21px;border-width:17px 0 17px 26px}
 @media (max-width:480px){.fb-play .vid-tri{width:56px;height:56px}.fb-play .vid-tri::after{left:22px;top:16px;border-width:12px 0 12px 18px}}
+
+/* Piezas del canal de Telegram (800 px): nunca más anchas que la mitad de su original */
+.galeria-tg{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.galeria-tg li{flex:1 1 200px;min-width:0}
+.galeria-tg figure{margin:0}
+.galeria-tg img{display:block;width:100%;height:auto}
+.galeria-tg figcaption{font-size:.85rem;margin-top:6px}
+.galeria-tg figcaption a{display:inline-block;min-height:24px}
+.tg-mas summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+.tg-mas summary::before{content:"+";font-size:1.4rem;line-height:1}
+.tg-mas[open] summary::before{content:"\2212"}
+.tg-mas summary::-webkit-details-marker{display:none}
+.tg-mas summary{list-style:none}
