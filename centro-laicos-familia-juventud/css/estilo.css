@@ -498,3 +498,23 @@ ul.redes-claras a:hover{background:var(--azul);color:#fff}
 .ig-nav button{min-height:44px;padding:0 16px;border:1px solid var(--azul);background:#fff;color:var(--azul);font:700 15px/1 var(--f-acento);cursor:pointer}
 .correo-texto{overflow-wrap:anywhere}
 @media (max-width:520px){.ig-perfil{gap:14px;align-items:flex-start}.ig-avatar{width:76px;height:76px}.ig-fecha{font-size:9px;letter-spacing:.03em;padding:2px 4px}}
+
+/* Videos por clic: portada nítida y botón grande */
+.vid{background:var(--marino)}
+.vid-portada{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.vid-enlace{z-index:1}
+.vid-enlace .vid-tri{display:none}
+html:not(.js) .vid-enlace .vid-tri{display:block}
+.vid-play{display:none;position:absolute;inset:0;width:100%;border:0;background:rgba(0,16,100,.18);cursor:pointer;align-items:center;justify-content:center;z-index:2}
+.vid-js .vid-play{display:flex}
+.vid-js .vid-enlace{display:none}
+.vid-play .vid-tri{width:84px;height:84px;border-radius:50%;border:0;background:var(--naranja);box-shadow:0 0 0 3px #fff}
+.vid-play .vid-tri::after{left:33px;top:24px;border-width:18px 0 18px 28px}
+.vid-play:hover{background:rgba(0,16,100,.3)}
+.vid-play:focus-visible{outline:4px solid #fff;outline-offset:-8px}
+.vid.vid-activo .vid-play,.vid.vid-activo .vid-portada{display:none}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:1}
+.vid.vid-fallo .vid-play{display:none}
+.vid.vid-fallo .vid-enlace{display:flex;background:rgba(0,16,100,.62)}
+.vid.vid-fallo .vid-enlace .vid-tri{display:block}
+.vid.vid-fallo .vid-enlace .sr{position:static;width:auto;height:auto}
