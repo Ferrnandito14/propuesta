@@ -69,6 +69,7 @@
     li.addEventListener('keydown', function(e){ if (e.key === 'Escape') { li.classList.remove('abierto'); li.classList.add('cerrado'); sb.setAttribute('aria-expanded', 'false'); sb.focus(); } });
     li.addEventListener('focusout', function(e){ if (!li.contains(e.relatedTarget)) { li.classList.remove('abierto', 'cerrado'); sb.setAttribute('aria-expanded', 'false'); } });
     li.addEventListener('mouseleave', function(){ li.classList.remove('cerrado'); });
+    li.addEventListener('focusin', function(){ if (!li.classList.contains('cerrado')) sb.setAttribute('aria-expanded', 'true'); });
   }
 
   /* Menú móvil */
