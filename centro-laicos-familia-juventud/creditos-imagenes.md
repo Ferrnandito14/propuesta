@@ -320,3 +320,5 @@ Origen: canal de Telegram del Centro, 800 px; se pedirán originales. Se muestra
 ## Medios completos de Instagram
 
 Imágenes y videos de publicaciones de @centrolfjspev, guardados en `img/ig/`. Crédito: Instagram del Centro (@centrolfjspev). Cada publicación enlaza a su original en el visor.
+
+- `img/radio/viviendo-en-familia-695.webp` (695x713): imagen oficial del programa Viviendo en Familia, entregada por la coordinación de la propuesta. Crédito: Radio María Venezuela.

@@ -600,3 +600,17 @@ html.ig-abierto{overflow:hidden}
 .ig-visor a.ig-ver{display:inline-block;min-height:28px;color:#fff;text-decoration:underline}
 @media (max-width:640px){.ig-escena{inset:0}}
 @media (max-width:520px){.ig-avatar{width:72px;height:72px}}
+
+/* YouTube: salida siempre visible; Radio María abre en Facebook */
+.vid-yt{margin:8px 0 0;font-size:.95rem}
+.vid-yt a{display:inline-block;min-height:28px;font-weight:700;margin-right:8px}
+.vid-lento{margin:8px 0 0;padding:8px 12px;background:#fff;border-left:4px solid var(--naranja)}
+a.fb-play{display:flex;align-items:center;justify-content:center}
+html:not(.js) a.fb-play{display:flex}
+.fb-aviso{position:absolute;left:0;bottom:0;padding:6px 12px;background:var(--marino);color:#fff;font:700 14px/1.4 var(--f-acento)}
+a.fb-play:focus-visible{outline:4px solid var(--naranja);outline-offset:2px}
+.radio{display:grid;grid-template-columns:347px 1fr;gap:28px;align-items:center;background:#fff;border-left:6px solid var(--azul);padding:20px}
+.radio img{display:block;width:100%;max-width:347px;height:auto}
+.radio-boton{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--azul);color:#fff;font:700 19px/1.2 var(--f-acento);text-decoration:none;border-radius:8px}
+.radio-boton:hover{background:var(--marino);color:#fff}
+@media (max-width:760px){.radio{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px;padding:16px}}
