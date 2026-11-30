@@ -315,3 +315,8 @@ Origen: canal de Telegram del Centro, 800 px; se pedirán originales. Se muestra
 - `img/tg/abrazo-en-familia-2026/01-oracion-campana-abrazo-en-familia-2026.webp` (600x800): https://t.me/LaicosFamiliayJuventudSPEV/1206
 - `img/tg/abrazo-en-familia-2026/02-subsidio-liturgico-abrazo-en-familia-2026.webp` (640x800): https://t.me/LaicosFamiliayJuventudSPEV/1217
 - `img/tg/juventud/03-mensaje-papa-41-jornada-mundial-juventud-tengan-valor.webp` (642x800): https://t.me/LaicosFamiliayJuventudSPEV/1225
+
+
+## Medios completos de Instagram
+
+Imágenes y videos de publicaciones de @centrolfjspev, guardados en `img/ig/`. Crédito: Instagram del Centro (@centrolfjspev). Cada publicación enlaza a su original en el visor.
