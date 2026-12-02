@@ -32,12 +32,12 @@
   }
 
   ir(i); etiqueta();
-  bP.addEventListener('click', function(){ pausaManual = !pausaManual; etiqueta(); if (!pausaManual) arranca(); });
+  bP.addEventListener('click', function(){ pausaManual = !pausaManual; conFoco = false; etiqueta(); if (!pausaManual) arranca(); });
   raiz.querySelector('.car-ant').addEventListener('click', function(){ ir(i - 1); });
   raiz.querySelector('.car-sig').addEventListener('click', function(){ ir(i + 1); });
   raiz.addEventListener('mouseenter', function(){ encima = true; });
   raiz.addEventListener('mouseleave', function(){ encima = false; });
-  raiz.addEventListener('focusin', function(){ conFoco = true; });
+  raiz.addEventListener('focusin', function(e){ conFoco = !(e.target === bP); });
   raiz.addEventListener('focusout', function(e){ if (!raiz.contains(e.relatedTarget)) conFoco = false; });
   raiz.addEventListener('keydown', function(e){
     if (e.key === 'ArrowLeft') { e.preventDefault(); ir(i - 1); }

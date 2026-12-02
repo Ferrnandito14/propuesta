@@ -10,7 +10,7 @@
     mas.addEventListener('click', function(){
       var tanda = ocultos.splice(0, 12);
       tanda.forEach(function(li){ li.hidden = false; });
-      if (tanda[0]) tanda[0].querySelector('a').focus();
+      if (tanda[0]) tanda[0].querySelector('.ig-post').focus();
       mas.hidden = !ocultos.length;
     });
   }

@@ -711,7 +711,7 @@ html.js body:has(.hero-full) header.site.solido{background:var(--lienzo);border-
 .cab-familia{--filo:#1b3d91}
 .cab-laicos{--filo:#8a4300}
 .cab-juventud{--filo:#1f7fb5}
-.chips button[data-f="laicos"][aria-pressed="true"]{background:#c36602;border-color:#c36602;color:#fff}
+.chips button[data-f="laicos"][aria-pressed="true"]{background:#a85500;border-color:#a85500;color:#fff}
 .chips button[data-f="juventud"][aria-pressed="true"]{background:#4cafe4;border-color:#4cafe4;color:#000a3d}
 .area-familia nav.principal a[aria-current]{border-bottom-color:#1b3d91}
 .area-juventud nav.principal a[aria-current]{border-bottom-color:#4cafe4}
@@ -721,3 +721,10 @@ html.js body:has(.hero-full) header.site.solido{background:var(--lienzo);border-
 
 /* Tarjetas del feed: botones que abren el visor propio */
 button.ig-post{appearance:none;display:block;width:100%;padding:0;border:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+
+/* Filtros de Agenda: estados con contraste AA (normal, hover, foco y pulsado) */
+.chips button{color:var(--marino)}
+.chips button:hover{background:var(--papel);color:var(--marino)}
+.chips button:focus-visible{outline:3px solid var(--marino);outline-offset:2px}
+.chips button[aria-pressed="true"]:hover{filter:brightness(.92)}
+.chips button[data-f="familia"][aria-pressed="true"],.chips button[data-f="todas"][aria-pressed="true"]{background:#1b3d91;border-color:#1b3d91;color:#fff}
