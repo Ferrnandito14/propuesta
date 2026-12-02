@@ -69,7 +69,6 @@
     pinta();
   }
   posts.forEach(function(a, n){ a.addEventListener('click', function(e){
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); origen = a; p = n; m = 0; puntos.textContent = ''; d.showModal(); document.documentElement.classList.add('ig-abierto'); pinta();
   }); });
   d.querySelector('.ig-cerrar').addEventListener('click', function(){ d.close(); });
