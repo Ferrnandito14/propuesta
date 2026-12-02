@@ -30,7 +30,7 @@
   }
 
   muestra(i); etiqueta();
-  bP.addEventListener('click', function(){ pausaManual = !pausaManual; etiqueta(); });
+  bP.addEventListener('click', function(){ pausaManual = !pausaManual; etiqueta(); if (!pausaManual) arranca(); });
   car.querySelector('.car-ant').addEventListener('click', function(){ muestra(i - 1); });
   car.querySelector('.car-sig').addEventListener('click', function(){ muestra(i + 1); });
   pts.forEach(function(b, j){ b.addEventListener('click', function(){ muestra(j); }); });

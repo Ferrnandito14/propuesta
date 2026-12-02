@@ -41,7 +41,7 @@
     } else {
       el = document.createElement('img');
       el.src = md.src; el.alt = x.texto + (x.medios.length > 1 ? ' (imagen ' + (m + 1) + ' de ' + x.medios.length + ')' : '');
-      if (md.w) { el.width = md.w; el.height = md.h; }
+      if (md.w) { el.width = md.w; el.height = md.h; if (md.w <= 720) el.style.cssText = 'position:absolute;inset:0;margin:auto;width:' + md.w + 'px;height:' + md.h + 'px;max-width:100%;max-height:100%;object-fit:contain'; }
     }
     escena.appendChild(el);
     fecha.textContent = x.fecha; pie.textContent = x.texto; ver.href = x.url;

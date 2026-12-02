@@ -690,3 +690,16 @@ html:not(.js) .car-d:first-child{opacity:1;visibility:visible}
 /* Video propio de Radio María: 360p, nunca más ancho que 640 px */
 .radio-video video{display:block;width:100%;max-width:640px;height:auto;aspect-ratio:16/9;margin:0 auto;background:var(--marino)}
 .radio-video .etiqueta{max-width:640px;margin:8px auto 0}
+
+/* Colores de área, ronda 2 dic */
+.cab-familia{--filo:#1b3d91}
+.cab-laicos{--filo:#8a4300}
+.cab-juventud{--filo:#1f7fb5}
+.chips button[data-f="laicos"][aria-pressed="true"]{background:#c36602;border-color:#c36602;color:#fff}
+.chips button[data-f="juventud"][aria-pressed="true"]{background:#4cafe4;border-color:#4cafe4;color:#000a3d}
+.area-familia nav.principal a[aria-current]{border-bottom-color:#1b3d91}
+.area-juventud nav.principal a[aria-current]{border-bottom-color:#4cafe4}
+.area-familia .vid-tri{background:#1b3d91}
+.area-juventud .vid-tri{background:#4cafe4}
+.area-juventud .aviso-ev{border-left-color:#4cafe4}
+html:not(.js) .car-d img[data-src]{display:none}
