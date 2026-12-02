@@ -681,3 +681,8 @@ html:not(.js) .car-d:first-child{opacity:1;visibility:visible}
 .car-pie.act{visibility:visible}
 .car-pie a{display:inline-block;min-height:24px;font-weight:700}
 @media (prefers-reduced-motion:reduce){.car-d,.car-d.act{transition:none}}
+
+/* Archivos del sitio original caído: se muestran sin enlace */
+.no-disp{display:flex;align-items:center;gap:16px;color:var(--gris)}
+.fuentes:not(.recursos) .no-disp{display:inline}
+.no-disp .ir{background:transparent;color:var(--gris);border:1px dashed var(--gris)}

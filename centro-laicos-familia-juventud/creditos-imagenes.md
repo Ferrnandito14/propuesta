@@ -320,3 +320,7 @@ Imágenes y videos de publicaciones de @centrolfjspev, guardados en `img/ig/`. C
 
 - `img/usuario/cartel-abrazo-en-familia-2026.webp` (1250x1600): cartel oficial de Abrazo en Familia 2026. Crédito: Centro de Laicos, Familia y Juventud.
 - `img/usuario/abrazo-en-familia-carora-equipo-con-sacerdote.webp` (1200x1600): equipo de Abrazo en Familia con un sacerdote en una iglesia de Carora. Lugar y fecha por confirmar con el Centro. Crédito: Centro de Laicos, Familia y Juventud.
+
+## Materiales descargables alojados en este sitio
+
+- `media/recursos/afiche-campana-abrazo-en-familia-2026.pdf`, `hoja-del-nino-2026.pdf` y `manual-organizar-es-participar.pdf`: materiales del Centro de Laicos, Familia y Juventud entregados por el Centro. Se alojan aquí porque el sitio original no responde. Crédito: Centro de Laicos, Familia y Juventud.
