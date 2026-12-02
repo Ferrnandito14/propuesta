@@ -315,3 +315,8 @@ Origen: canal de Telegram del Centro, 800 px; se pedirán originales. Se muestra
 Imágenes y videos de publicaciones de @centrolfjspev, guardados en `img/ig/`. Crédito: Instagram del Centro (@centrolfjspev). Cada publicación enlaza a su original en el visor.
 
 - `img/radio/viviendo-en-familia-695.webp` (695x713): imagen oficial del programa Viviendo en Familia, entregada por la coordinación de la propuesta. Crédito: Radio María Venezuela.
+
+## Material entregado por el Centro
+
+- `img/usuario/cartel-abrazo-en-familia-2026.webp` (1250x1600): cartel oficial de Abrazo en Familia 2026. Crédito: Centro de Laicos, Familia y Juventud.
+- `img/usuario/abrazo-en-familia-carora-equipo-con-sacerdote.webp` (1200x1600): equipo de Abrazo en Familia con un sacerdote en una iglesia de Carora. Lugar y fecha por confirmar con el Centro. Crédito: Centro de Laicos, Familia y Juventud.

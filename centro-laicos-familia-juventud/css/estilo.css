@@ -636,3 +636,25 @@ nav.principal ul.sub a.a-familia{border-left-color:#1b3d91}
 .chips button[data-f="laicos"]{box-shadow:inset 0 -5px 0 #c36602}
 .chips button[data-f="familia"]{box-shadow:inset 0 -5px 0 #1b3d91}
 .chips button[data-f="juventud"]{box-shadow:inset 0 -5px 0 #4cafe4}
+
+/* Galerías de fotos y fichas de programas */
+.gal-pag{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:640px){.gal-pag{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){.gal-pag{grid-template-columns:repeat(4,1fr)}}
+.gal-it{display:block;position:relative;background:var(--linea);border-bottom:4px solid var(--ac,var(--azul))}
+.gal-it img{display:block;width:100%;height:auto;aspect-ratio:4/3!important;object-fit:cover}
+.gal-it::after{content:"";position:absolute;inset:0;background:rgba(0,16,100,0);transition:background .15s}
+.gal-it:hover::after{background:rgba(0,16,100,.2)}
+.gal-it:focus-visible{outline:4px solid var(--naranja);outline-offset:-4px}
+.area-laicos .gal-it{--ac:#c36602}.area-familia .gal-it{--ac:#1b3d91}.area-juventud .gal-it{--ac:#4cafe4}
+.ig-enlaces a{color:#fff;text-decoration:underline;display:inline-block;min-height:28px}
+.progs{list-style:none;margin:8px 0 24px;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.prog{display:grid;grid-template-columns:200px 1fr;gap:16px;background:#fff;border-left:5px solid var(--ac,var(--azul));padding:16px;align-content:start}
+.prog.sin-foto{grid-template-columns:1fr}
+.prog>div{min-width:0;overflow-wrap:break-word}
+.prog h3{margin:0 0 8px;font-size:1.2rem}
+.prog p{margin:0 0 8px}
+.prog-foto img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain}
+.prog-sub{margin:20px 0 4px;font-size:1.3rem}
+@media (max-width:520px){.prog{grid-template-columns:1fr}.prog-foto img{width:auto;max-width:200px}}
+.cab-vert img{max-width:600px;width:100%;height:auto}
