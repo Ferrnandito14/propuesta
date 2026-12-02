@@ -324,3 +324,7 @@ Imágenes y videos de publicaciones de @centrolfjspev, guardados en `img/ig/`. C
 ## Materiales descargables alojados en este sitio
 
 - `media/recursos/afiche-campana-abrazo-en-familia-2026.pdf`, `hoja-del-nino-2026.pdf` y `manual-organizar-es-participar.pdf`: materiales del Centro de Laicos, Familia y Juventud entregados por el Centro. Se alojan aquí porque el sitio original no responde. Crédito: Centro de Laicos, Familia y Juventud.
+
+## Video de Radio María
+
+- `media/radio-maria/viviendo-en-familia-radio-maria.mp4` (640x360, 30 min 32 s): programa Viviendo en Familia. Crédito: Radio María Venezuela. Uso autorizado por el Centro según declaración del usuario (Radio María colabora con el Centro); constancia escrita pendiente.

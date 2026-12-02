@@ -686,3 +686,7 @@ html:not(.js) .car-d:first-child{opacity:1;visibility:visible}
 .no-disp{display:flex;align-items:center;gap:16px;color:var(--gris)}
 .fuentes:not(.recursos) .no-disp{display:inline}
 .no-disp .ir{background:transparent;color:var(--gris);border:1px dashed var(--gris)}
+
+/* Video propio de Radio María: 360p, nunca más ancho que 640 px */
+.radio-video video{display:block;width:100%;max-width:640px;height:auto;aspect-ratio:16/9;margin:0 auto;background:var(--marino)}
+.radio-video .etiqueta{max-width:640px;margin:8px auto 0}
