@@ -825,3 +825,21 @@ a,button,.tarjeta,.gal-it,.ig-post{transition:background-color .25s ease,color .
 @media (max-width:900px){.hero-full{padding:0;height:clamp(300px,calc(100svh - 360px),560px)}.hf-vel{background:linear-gradient(0deg,rgba(0,16,100,.9) 0%,rgba(0,16,100,0) 55%)}.hf-base-in{flex-direction:row;align-items:flex-end;flex-wrap:wrap}}
 .hf-base{padding:44px 0 16px;background:linear-gradient(0deg,rgba(0,16,100,.94) 0%,rgba(0,16,100,.86) 62%,rgba(0,16,100,0) 100%)}
 .hf-base{padding:56px 0 16px;background:linear-gradient(0deg,rgba(0,16,100,.94) 0%,rgba(0,16,100,.88) 80%,rgba(0,16,100,0) 100%)}
+
+/* Carrusel de Inicio: la foto se ve ENTERA (nunca recortada) sobre su propia imagen ampliada y desenfocada; leyenda y controles en una barra propia debajo */
+.hero-full{--bh:max(220px,min(66.667vw,64svh));height:auto;display:block;background:#001064;overflow:hidden}
+.hf-fotos{position:relative;height:var(--bh)}
+.hf-d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+.hf-d.act{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
+.hf-d::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,16,100,.55)}
+.hf-d .hf-bg{position:absolute;inset:-60px;z-index:0;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;filter:blur(40px);aspect-ratio:auto!important}
+.hf-fit{position:relative;z-index:2;margin:0;width:min(100%,calc(var(--bh)*var(--r)),var(--mx));aspect-ratio:var(--r)}
+.hf-d .hf-fit img{position:static;display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:auto!important}
+html:not(.js) .hf-d:not(:first-child){display:none}
+html:not(.js) .hf-d{opacity:1;visibility:visible}
+.hf-base{position:static;padding:14px 0;background:linear-gradient(180deg,#001064,#0b2380)}
+.hf-base-in{align-items:center}
+.hf-pie-t{font-size:.92rem;text-shadow:none}
+@media (max-width:640px){.hf-base-in{flex-direction:column;align-items:stretch;gap:12px}.car-ctl{justify-content:flex-end}}
+@media (prefers-reduced-motion:reduce){.hf-d,.hf-d.act{transition:none}}
+.hf-fotos{overflow:hidden}

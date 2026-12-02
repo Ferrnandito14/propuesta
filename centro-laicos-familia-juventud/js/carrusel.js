@@ -13,11 +13,10 @@
 
   function carga(k){
     k = (k + n) % n;
-    var m = d[k].querySelector('img');
-    if (m && m.getAttribute('data-src')) {
+    [].forEach.call(d[k].querySelectorAll('img[data-src]'), function(m){
       if (m.getAttribute('data-srcset')) { m.srcset = m.getAttribute('data-srcset'); m.removeAttribute('data-srcset'); }
       m.src = m.getAttribute('data-src'); m.removeAttribute('data-src');
-    }
+    });
   }
   function ir(k){
     i = (k + n) % n;
