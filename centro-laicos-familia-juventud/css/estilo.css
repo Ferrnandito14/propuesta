@@ -658,3 +658,26 @@ nav.principal ul.sub a.a-familia{border-left-color:#1b3d91}
 .prog-sub{margin:20px 0 4px;font-size:1.3rem}
 @media (max-width:520px){.prog{grid-template-columns:1fr}.prog-foto img{width:auto;max-width:200px}}
 .cab-vert img{max-width:600px;width:100%;height:auto}
+
+/* Carrusel de fotos de Inicio */
+.car{min-width:0}
+.car-caja{position:relative;aspect-ratio:16/10;background:var(--marino);overflow:hidden}
+.car-v{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.car-d{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.car-d.act{opacity:1;visibility:visible;transition:opacity .6s ease}
+.car-d img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:auto!important}
+html:not(.js) .car-d:first-child{opacity:1;visibility:visible}
+.car-ctl{display:none;align-items:center;gap:8px;margin-top:8px}
+.js .car-ctl{display:flex}
+.car-ctl button{min-height:44px;min-width:44px;border:1px solid var(--azul);background:#fff;color:var(--azul);font:700 15px/1 var(--f-acento);cursor:pointer;padding:0 12px}
+.car-ant,.car-sig{font-size:26px!important}
+.car-pts{display:flex;flex:1;justify-content:center;flex-wrap:wrap}
+.car-pts button{min-width:24px;min-height:44px;width:24px;border:0;background:none;padding:0}
+.car-pts button::before{content:"";display:block;width:10px;height:10px;margin:auto;border-radius:50%;background:#9aa6c4}
+.car-pts button[aria-current]::before{background:var(--azul);width:12px;height:12px}
+.car-ctl button:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+.car-pies{display:grid;margin-top:8px;font-size:.9rem}
+.car-pie{grid-area:1/1;visibility:hidden;margin:0}
+.car-pie.act{visibility:visible}
+.car-pie a{display:inline-block;min-height:24px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.car-d,.car-d.act{transition:none}}
