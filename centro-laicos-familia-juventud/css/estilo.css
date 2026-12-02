@@ -728,3 +728,66 @@ button.ig-post{appearance:none;display:block;width:100%;padding:0;border:0;margi
 .chips button:focus-visible{outline:3px solid var(--marino);outline-offset:2px}
 .chips button[aria-pressed="true"]:hover{filter:brightness(.92)}
 .chips button[data-f="familia"][aria-pressed="true"],.chips button[data-f="todas"][aria-pressed="true"]{background:#1b3d91;border-color:#1b3d91;color:#fff}
+
+/* ORGÁNICO, ronda 1: transiciones suaves, marcos redondeados, sin filetes sueltos */
+:root{--lienzo:#fbf8f3;--papel:#f4efe6;--sombra:0 10px 30px rgba(0,16,100,.12)}
+body{background:var(--lienzo)}
+/* transiciones largas entre fondos */
+main>.sec:nth-of-type(even){background:linear-gradient(var(--lienzo),var(--papel) 140px,var(--papel) calc(100% - 140px),var(--lienzo))}
+.area-laicos>.sec:nth-of-type(even){background:linear-gradient(var(--lienzo),#fdf0e0 140px,#fdf0e0 calc(100% - 140px),var(--lienzo))}
+.area-familia>.sec:nth-of-type(even){background:linear-gradient(var(--lienzo),#eef2f9 140px,#eef2f9 calc(100% - 140px),var(--lienzo))}
+.area-juventud>.sec:nth-of-type(even){background:linear-gradient(var(--lienzo),#e8f5fb 140px,#e8f5fb calc(100% - 140px),var(--lienzo))}
+/* nada de rayitas sueltas: se quitan y cada título lleva el mismo subrayado corto */
+.sec+.sec::before{display:none}
+.area-laicos h2,.area-familia h2,.area-juventud h2{border-left:0;padding-left:0}
+.sec h2:not(.sr)::after{content:"";display:block;width:48px;height:4px;margin-top:10px;border-radius:4px;background:var(--naranja)}
+.sec h2.sr::after{display:none}
+/* cabeceras de área: foto del área con velo de su color y borde inferior en onda suave */
+.cab-area{position:relative;overflow:hidden;box-shadow:none;clip-path:none;border-bottom:0;padding:64px 0 104px;color:#fff;background:var(--bg)}
+.cab-area .cab-foto{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;aspect-ratio:auto!important}
+.cab-area::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,var(--velo-a) 0%,var(--velo-b) 52%,var(--velo-c) 100%)}
+.cab-area::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:-1px;height:56px;background-repeat:no-repeat;background-size:100% 100%}
+.cab-area .wrap{position:relative;z-index:3}
+.cab-laicos{--velo-a:rgba(116,54,0,.96);--velo-b:rgba(116,54,0,.88);--velo-c:rgba(116,54,0,.5)}
+.cab-familia{--velo-a:rgba(12,36,104,.96);--velo-b:rgba(22,54,136,.88);--velo-c:rgba(27,61,145,.5)}
+.cab-juventud{--velo-a:rgba(3,50,84,.97);--velo-b:rgba(5,66,106,.91);--velo-c:rgba(8,84,130,.56)}
+.cab-areas{--velo-a:rgba(0,16,100,.96);--velo-b:rgba(14,40,120,.9);--velo-c:rgba(27,61,145,.52)}
+.cab-laicos::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath fill='%23fbf8f3' d='M0,32 C240,8 480,8 720,28 C960,48 1200,52 1440,24 L1440,56 L0,56 Z'/%3E%3C/svg%3E")}
+.cab-familia::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath fill='%23fbf8f3' d='M0,22 C300,56 600,52 900,32 C1100,18 1300,14 1440,30 L1440,56 L0,56 Z'/%3E%3C/svg%3E")}
+.cab-juventud::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath fill='%23fbf8f3' d='M0,36 C180,10 360,10 540,30 C720,50 900,50 1080,28 C1260,8 1380,12 1440,22 L1440,56 L0,56 Z'/%3E%3C/svg%3E")}
+.cab-areas::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath fill='%23fbf8f3' d='M0,28 C360,52 720,54 1080,34 C1250,24 1360,22 1440,26 L1440,56 L0,56 Z'/%3E%3C/svg%3E")}
+.cab-area h1,.cab-area .lead,.cab-area .rotulo{color:#fff}
+.cab-area .rotulo{color:#ffe3c2}
+/* marcos: esquinas redondeadas variadas, sombras difusas, sin filetes gruesos */
+.datos-clave li,.proximo li{background:#fff;border:1px solid var(--ac);border-radius:18px;box-shadow:var(--sombra);padding:20px}
+.hitos>li{border-left:0;border-radius:20px;box-shadow:var(--sombra);padding:18px}
+.prog{border-left:0;border-radius:22px;box-shadow:var(--sombra)}
+.comp{border-top:0;border:1px solid var(--ac);border-radius:24px;box-shadow:var(--sombra)}
+.radio{border-left:0;border-radius:24px;box-shadow:var(--sombra)}
+.anio{border-left:2px solid var(--ac);border-radius:2px}
+.tarjeta{border-radius:18px;overflow:hidden;box-shadow:var(--sombra);border-color:transparent}
+.tarjeta img{border-radius:0}
+.col-area{border-top:0}
+.aviso-ev{border-left:0;border-radius:14px;border:1px solid var(--linea)}
+.hito-foto img{border-radius:14px}
+.prog-foto img{border-radius:14px}
+.cab-img img,.fig img{border-radius:20px;box-shadow:var(--sombra)}
+.galeria li:nth-child(4n+1) img,.gal-it{border-radius:14px}
+.gal-pag li:nth-child(4n+2) .gal-it{border-radius:22px}
+.gal-pag li:nth-child(4n+3) .gal-it{border-radius:18px}
+.gal-pag li:nth-child(4n) .gal-it{border-radius:28px}
+.gal-it{border-bottom:0;box-shadow:var(--sombra);overflow:hidden}
+.gal-it img{border-radius:inherit}
+.gal-pag li:nth-child(odd){transform:rotate(-.8deg)}
+.gal-pag li:nth-child(even){transform:rotate(.8deg)}
+.gal-pag li{transition:transform .3s ease}
+.gal-pag li:hover,.gal-pag li:focus-within{transform:none}
+.ig-grid .ig-post,.ig-grid li{border-radius:14px;overflow:hidden}
+/* transiciones suaves en lugar de saltos de color */
+a,button,.tarjeta,.gal-it,.ig-post{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .25s ease}
+.tarjeta:hover{box-shadow:0 14px 36px rgba(0,16,100,.18);transform:translateY(-2px)}
+/* aparición suave: 12 px y fundido */
+.rv{transform:translateY(12px);transition:opacity .5s ease-out,transform .5s ease-out;transition-delay:calc(var(--k,0)*80ms)}
+@media (max-width:900px){.cab-area::before{background:linear-gradient(180deg,var(--velo-a),var(--velo-b) 70%,var(--velo-b))}}
+@media (max-width:640px){.cab-area{padding:48px 0 88px}.cab-area::after{height:40px}}
+@media (prefers-reduced-motion:reduce){.rv{transform:none;opacity:1}.gal-pag li{transform:none!important}}

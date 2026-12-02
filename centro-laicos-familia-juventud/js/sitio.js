@@ -8,7 +8,7 @@
 
   /* Aparición suave: solo se marcan los bloques que empiezan fuera de la primera pantalla */
   if (!quieto && 'IntersectionObserver' in window) {
-    var sel = '.sec h2,.tarjetas>li,.galeria>li,.ev,.datos,.fig,.texto>p,.texto>ul,.fuentes';
+    var sel = '.sec h2,.tarjetas>li,.galeria>li,.ev,.datos,.fig,.texto>p,.texto>ul,.fuentes,.datos-clave>li,.hitos>li,.progs>li,.comparacion>li,.anio>li,.gal-pag>li,.proximo>li,.equipo-g>li,.mosaico>li,.par';
     var pendientes = [];
     var obs = new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('en'); obs.unobserve(e.target); } });
