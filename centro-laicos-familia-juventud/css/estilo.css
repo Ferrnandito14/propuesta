@@ -888,3 +888,24 @@ html:not(.js) .hf-d{opacity:1;visibility:visible}
 .hf-base .car-ctl:focus-within{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none}
 html:not(.js) .hf-base .car-ctl{display:none}
 .hf-base-in{position:relative}
+/* Hero: la foto COMPLETA como fondo del hero (sin cajas aparte); texto y leyenda encima con degradado azul fuerte a la izquierda */
+.hero-full{--bh:clamp(380px,min(75vw,calc(100svh - 161px)),780px);--tw:min(400px,34vw)}
+.hf-d{padding-left:0;justify-content:flex-end}
+.hf-d::after{background:linear-gradient(180deg,#001064 0,rgba(0,16,100,0) 56px,rgba(0,16,100,0) calc(100% - 56px),#001064 100%),linear-gradient(90deg,rgba(0,16,100,.97) 0%,rgba(0,16,100,.9) 34%,rgba(0,16,100,.55) 52%,rgba(0,16,100,0) 72%);z-index:3}
+.hf-fit{z-index:2}
+.hf-base{position:absolute;left:0;right:0;bottom:0;z-index:5;background:linear-gradient(0deg,rgba(0,16,100,.96) 0%,rgba(0,16,100,.8) 55%,rgba(0,16,100,0) 100%);padding:54px 0 18px}
+.hf-texto{z-index:6}
+.hf-pies{max-width:640px}
+@media (max-width:900px){
+ .hero-full{--bh:max(220px,min(75vw,52svh))}
+ .hf-d{justify-content:center}
+ .hf-d::after{background:linear-gradient(180deg,#001064 0,rgba(0,16,100,0) 40px,rgba(0,16,100,0) calc(100% - 40px),#001064 100%)}
+ .hf-base{position:static;background:#001064;padding:8px 0 18px}
+}
+.hf-d::after{background:linear-gradient(180deg,#001064 0,rgba(0,16,100,0) 56px,rgba(0,16,100,0) calc(100% - 56px),#001064 100%),linear-gradient(90deg,rgba(0,16,100,.97) 0%,rgba(0,16,100,.9) 30%,rgba(0,16,100,.5) 46%,rgba(0,16,100,0) 64%)}
+.hf-base{background:none;padding:0 0 24px}
+.hf-pies{max-width:min(430px,32vw);font-size:.9rem}
+.hf-pie-t{max-width:none;text-shadow:0 1px 2px rgba(0,16,100,.9)}
+@media (max-width:900px){.hf-base{background:#001064;padding:8px 0 18px}.hf-pies{max-width:none}}
+
+@media (min-width:901px){.hf-d.apart{padding-left:calc(var(--mg) + var(--tw) + 20px)}}
