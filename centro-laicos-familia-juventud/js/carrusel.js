@@ -1,5 +1,5 @@
 (function(){
-  /* Portada: fotos del Centro a pantalla completa que cambian solas cada 5 s por fundido (0,8 s). Empieza por una foto distinta en cada
+  /* Portada: fotos del Centro a pantalla completa que cambian solas cada 10 s por fundido (0,8 s). Empieza por una foto distinta en cada
      visita (la elige un script en la página) y no rota hasta pasar 1 s. Se detiene con cursor o foco. Con movimiento reducido o
      ahorro de datos queda fija con sus controles. Sin JavaScript se ve la primera foto. */
   var raiz = document.querySelector('.hero-full');
@@ -25,7 +25,7 @@
   }
   var hastaToque = 0;
   function corre(){ return !pausaManual && !encima && !conFoco && !document.hidden && Date.now() > hastaToque; }
-  function arranca(){ clearInterval(timer); timer = setInterval(function(){ if (corre()) ir(i + 1); }, 5000); }
+  function arranca(){ clearInterval(timer); timer = setInterval(function(){ if (corre()) ir(i + 1); }, 10000); }
   function etiqueta(){
     bP.textContent = pausaManual ? 'Reanudar' : 'Pausar'; bP.setAttribute('aria-pressed', pausaManual ? 'true' : 'false'); bP.setAttribute('aria-label', pausaManual ? 'Reanudar el cambio de fotos' : 'Pausar el cambio de fotos');
     vivo.setAttribute('aria-live', pausaManual ? 'polite' : 'off');
