@@ -861,3 +861,46 @@ body:has(.hero-full) .franja{position:absolute;top:73px;left:0;right:0;z-index:1
 @media (max-width:900px){.hf-vel{background:linear-gradient(0deg,rgba(0,16,100,.92) 0%,rgba(0,16,100,.78) 45%,rgba(0,16,100,.4) 100%)}}
 @media (min-width:901px){.hf-vel{background:linear-gradient(90deg,rgba(0,16,100,.95) 0%,rgba(0,16,100,.88) 46%,rgba(0,16,100,.15) 100%),linear-gradient(0deg,rgba(0,16,100,.88) 0%,rgba(0,16,100,0) 28%)}}
 @media (min-width:1381px){.hf-vel{background:linear-gradient(90deg,rgba(0,16,100,.95) 0%,rgba(0,16,100,.88) 34%,rgba(0,16,100,.15) 100%),linear-gradient(0deg,rgba(0,16,100,.88) 0%,rgba(0,16,100,0) 28%)}}
+/* Inicio: menú y franja de eventos como una sola cabecera sobre la foto (velo azul con desenfoque); franja de una fila, controles pequeños */
+html.js body:has(.hero-full) header.site:not(.solido){background:rgba(0,16,100,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body:has(.hero-full) .franja{top:73px;background:rgba(0,16,100,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.18);color:#fff}
+body:has(.hero-full) .franja::after{content:"";position:absolute;left:0;right:0;top:100%;height:32px;background:linear-gradient(rgba(0,16,100,.45),rgba(0,16,100,0));pointer-events:none}
+body:has(.hero-full) .franja-in{height:56px;gap:16px;align-items:center}
+body:has(.hero-full) .franja ul{height:100%}
+body:has(.hero-full) .franja a.f-link{flex-direction:row;align-items:center;gap:12px;min-height:0;min-width:0}
+body:has(.hero-full) .franja .f-fila{flex:none;flex-wrap:nowrap;gap:10px}
+body:has(.hero-full) .franja .f-t{display:block;min-width:0;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
+body:has(.hero-full) .f-ctl{gap:6px}
+body:has(.hero-full) .f-ctl button{min-width:36px;min-height:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:8px;font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+body:has(.hero-full) .f-ctl button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body:has(.hero-full) .f-pausa{font-size:0!important}
+body:has(.hero-full) .f-pausa::before{content:"";display:block;width:12px;height:12px;box-sizing:border-box;border-left:4px solid currentColor;border-right:4px solid currentColor}
+body:has(.hero-full) .f-pausa[aria-pressed="true"]::before{width:0;height:0;border-right:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+body:has(.hero-full) .franja .f-cuenta{font-size:12px;min-width:34px;color:#fff}
+body:has(.hero-full) .hero-full{padding-top:calc(73px + 56px + 28px)}
+@media (max-width:640px){
+ body:has(.hero-full) .franja-in{flex-direction:row;align-items:center;height:84px;padding:0;gap:8px}
+ body:has(.hero-full) .franja ul{flex:1;min-width:0;height:100%}
+ body:has(.hero-full) .franja a.f-link{flex-direction:column-reverse;align-items:flex-start;justify-content:center;gap:2px}
+ body:has(.hero-full) .franja .f-t{max-width:100%;font-size:15px}
+ body:has(.hero-full) .franja .f-fila{gap:8px}
+ body:has(.hero-full) .franja .f-fecha{font-size:12px;white-space:nowrap}
+ body:has(.hero-full) .f-ctl{flex-direction:row}
+ body:has(.hero-full) .f-ctl button{min-width:44px;min-height:44px;height:44px}
+ body:has(.hero-full) .hero-full{padding-top:calc(73px + 84px + 20px)}
+}
+body:has(.hero-full) .franja li{overflow:hidden}
+body:has(.hero-full) .franja a.f-link{justify-content:flex-start;width:100%}
+@media (max-width:640px){
+ body:has(.hero-full) .franja a.f-link{justify-content:center}
+ body:has(.hero-full) .franja .f-fila{flex-wrap:wrap;row-gap:2px}
+ body:has(.hero-full) .franja .f-fecha{flex-basis:100%}
+}
+@media (max-width:640px){
+ body:has(.hero-full) .franja .f-fecha{font-size:11.5px;letter-spacing:0}
+ body:has(.hero-full) .f-ctl{gap:3px}
+ body:has(.hero-full) .franja .f-cuenta{min-width:26px;font-size:11px}
+ body:has(.hero-full) .franja-in{gap:4px}
+}
+@media (max-width:640px){body:has(.hero-full) .franja .f-cuenta{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;min-width:0}}
+@media (max-width:640px){body:has(.hero-full) .franja .f-fecha{white-space:normal;line-height:1.15}}
