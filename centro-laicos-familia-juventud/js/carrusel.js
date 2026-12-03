@@ -52,4 +52,9 @@
   });
   if (!reducido && !ahorro) setTimeout(arranca, 1000);
 
+  /* menú transparente sobre la foto; sólido al bajar */
+  if (cab) {
+    var sol = function(){ cab.classList.toggle('solido', (window.scrollY || 0) > 40); };
+    sol(); window.addEventListener('scroll', sol, {passive: true});
+  }
 })();
