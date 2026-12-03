@@ -904,3 +904,11 @@ body:has(.hero-full) .franja a.f-link{justify-content:flex-start;width:100%}
 }
 @media (max-width:640px){body:has(.hero-full) .franja .f-cuenta{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;min-width:0}}
 @media (max-width:640px){body:has(.hero-full) .franja .f-fecha{white-space:normal;line-height:1.15}}
+
+/* Imágenes: fondo azul suave mientras llegan, fundido corto al cargar */
+.ph{background:#e6ecf8}
+html.js img.pend{opacity:0}
+html.js img.fx{transition:opacity .25s ease}
+img.phi{background:#e6ecf8;color:transparent;font-size:0}
+.vid{background:linear-gradient(135deg,#27479c,#0a1f7a)}
+@media (prefers-reduced-motion:reduce){html.js img.fx{transition:none}}
