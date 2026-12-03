@@ -870,3 +870,21 @@ html:not(.js) .hf-d{opacity:1;visibility:visible}
 .hf-texto{margin:0}
 @media (max-width:900px){.hf-texto{width:min(1120px,100% - 32px);margin-inline:auto}}
 @media (max-width:900px){.hero-full{--tw:560px}.hero-full .lead{max-width:560px}.hf-texto>*{max-width:none}}
+/* Un solo azul: franja de eventos, hero y barra de leyenda; empalmes suaves de 56 px */
+.franja{background:#001064;border-bottom:4px solid var(--naranja)}
+.hero-full,.hf-base{background:#001064}
+.hero-full{--tw:min(380px,32vw)}
+.hf-d::before{background:rgba(0,16,100,.62)}
+.hf-d::after{background:linear-gradient(180deg,#001064 0,rgba(0,16,100,0) 56px,rgba(0,16,100,0) calc(100% - 56px),#001064 100%),linear-gradient(90deg,rgba(0,16,100,.95) 0%,rgba(0,16,100,.85) 40%,rgba(0,16,100,0) 64%)}
+.hf-d{padding-left:calc(var(--mg) + var(--tw) - 32px)}
+.hero-full h1{font-size:clamp(1.7rem,2.7vw,2.5rem)}
+.hero-full .lead{font-size:1.05rem}
+@media (max-width:900px){.hero-full{--tw:560px}.hf-d{padding-left:0}.hf-d::after{background:linear-gradient(180deg,#001064 0,rgba(0,16,100,0) 40px,rgba(0,16,100,0) calc(100% - 40px),#001064 100%);display:block}.hero-full h1{font-size:clamp(1.7rem,7vw,2.3rem)}}
+.hf-d{padding-left:calc(var(--mg) + var(--tw) + 16px)}
+@media (max-width:900px){.hf-d{padding-left:0}}
+
+/* controles del carrusel de fotos: solo para teclado y lectores de pantalla; se muestran únicamente al recibir foco */
+.hf-base .car-ctl{display:flex;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:0}
+.hf-base .car-ctl:focus-within{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none}
+html:not(.js) .hf-base .car-ctl{display:none}
+.hf-base-in{position:relative}

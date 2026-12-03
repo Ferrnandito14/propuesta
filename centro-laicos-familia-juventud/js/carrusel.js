@@ -23,7 +23,8 @@
     d.forEach(function(x, j){ x.classList.toggle('act', j === i); x.setAttribute('aria-hidden', j === i ? 'false' : 'true'); pies[j].classList.toggle('act', j === i); });
     carga(i); carga(i + 1);
   }
-  function corre(){ return !pausaManual && !encima && !conFoco && !document.hidden; }
+  var hastaToque = 0;
+  function corre(){ return !pausaManual && !encima && !conFoco && !document.hidden && Date.now() > hastaToque; }
   function arranca(){ clearInterval(timer); timer = setInterval(function(){ if (corre()) ir(i + 1); }, 5000); }
   function etiqueta(){
     bP.textContent = pausaManual ? 'Reanudar' : 'Pausar'; bP.setAttribute('aria-pressed', pausaManual ? 'true' : 'false'); bP.setAttribute('aria-label', pausaManual ? 'Reanudar el cambio de fotos' : 'Pausar el cambio de fotos');
@@ -34,6 +35,13 @@
   bP.addEventListener('click', function(){ pausaManual = !pausaManual; conFoco = false; etiqueta(); if (!pausaManual) arranca(); });
   raiz.querySelector('.car-ant').addEventListener('click', function(){ ir(i - 1); });
   raiz.querySelector('.car-sig').addEventListener('click', function(){ ir(i + 1); });
+  /* táctil: tocar detiene el cambio unos segundos; deslizar con el dedo pasa a la foto anterior o siguiente */
+  var x0 = null, y0 = null;
+  raiz.addEventListener('touchstart', function(e){ var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; hastaToque = Date.now() + 10000; }, {passive: true});
+  raiz.addEventListener('touchend', function(e){
+    if (x0 === null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) ir(dx < 0 ? i + 1 : i - 1);
+  }, {passive: true});
   raiz.addEventListener('mouseenter', function(){ encima = true; });
   raiz.addEventListener('mouseleave', function(){ encima = false; });
   raiz.addEventListener('focusin', function(e){ conFoco = !(e.target === bP); });
