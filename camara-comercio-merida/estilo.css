@@ -1,7 +1,7 @@
 /* © 2026 Fernando Romero. Propuesta de diseño para la Cámara de Comercio e Industria del Estado Mérida. */
 :root{
-  --papel:#F6F4EF;--panel:#FFFFFF;--tinta:#13223A;--tinta2:#3D4A5E;--gris:#6B7280;
-  --azul:#1D3F72;--azul-claro:#E6ECF5;--ambar:#B86B12;--ambar-claro:#FBEFD9;--verde:#2F6B4F;--verde-claro:#E3F0E8;
+  --papel:#F6F4EF;--panel:#FFFFFF;--tinta:#13223A;--tinta2:#3D4A5E;--gris:#565D6B;
+  --azul:#1D3F72;--azul-claro:#E6ECF5;--ambar:#8F520C;--ambar-claro:#FBEFD9;--verde:#2F6B4F;--verde-claro:#E3F0E8;
   --rojo:#9B2C2C;--linea:rgba(19,34,58,.14);--radio:14px;
   --serif:'Source Serif 4',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -29,7 +29,7 @@ p+p{margin-top:.8em}
 .btn.sec{background:transparent;color:var(--azul)}
 .btn.sec:hover{background:var(--azul-claro)}
 .btn.ambar{background:var(--ambar);border-color:var(--ambar)}
-.btn.ambar:hover{background:#9A580D}
+.btn.ambar:hover{background:#75430A}
 
 /* Franja de lo próximo */
 .franja{background:var(--tinta);color:#E9EDF4;font-size:.88rem}
@@ -79,7 +79,7 @@ section.tight{padding:40px 0}
 /* Hueco de foto */
 .hueco{position:relative;border:2px dashed #B9BFC9;border-radius:var(--radio);background:repeating-linear-gradient(135deg,#EEF0F3 0 14px,#E7EAEE 14px 28px);display:grid;place-items:center;text-align:center;color:var(--tinta2);padding:18px;min-height:180px}
 .hueco b{display:block;font-size:.95rem}
-.hueco span{display:block;font-size:.82rem;color:var(--gris);max-width:34ch;margin:4px auto 0}
+.hueco span{display:block;font-size:.82rem;color:#3D4A5E;max-width:34ch;margin:4px auto 0}
 .hueco svg{width:28px;height:28px;margin:0 auto 6px;color:var(--gris)}
 
 /* Portada */

@@ -71,7 +71,7 @@
       e.preventDefault();
       var err=$('.error',f),falta=[];
       $$('[required]',f).forEach(function(c){var v=c.type==='radio'?val(f,c.name):c.value.trim();if(!v){var l=f.querySelector('label[for="'+c.id+'"]')||c.closest('fieldset')&&c.closest('fieldset').querySelector('legend');var tx=l?l.textContent.replace('*','').trim():c.name;if(falta.indexOf(tx)<0)falta.push(tx);}});
-      if(falta.length){err.textContent='Falta: '+falta.join(', ')+'.';var p=$('[required]',f);return;}
+      if(falta.length){err.textContent='Falta: '+falta.join(', ')+'.';var p=$$('[required]',f).filter(function(c){return c.type==='radio'?!val(f,c.name):!c.value.trim()})[0];if(p)p.focus();return;}
       err.textContent='';
       var tipo=f.getAttribute('data-wa'),msg;
       if(tipo==='afiliacion'){
@@ -86,7 +86,7 @@
           '\nForma de pago: '+val(f,'pago')+(val(f,'referencia')?'\nReferencia: '+val(f,'referencia'):'')+
           (arch?'\nComprobante: lo adjunto en este chat ('+arch.name+').':'');
         var lista=$('#listaInscritos');
-        if(lista){var tr=document.createElement('tr');tr.innerHTML='<td></td><td></td><td><span class="estado e-curso">Por verificar</span></td>';tr.children[0].textContent=val(f,'nombre')+' (usted, solo en este navegador)';tr.children[1].textContent=val(f,'pago');lista.appendChild(tr);}
+        if(lista){var vieja=lista.querySelector('tr.mia');if(vieja)lista.removeChild(vieja);var tr=document.createElement('tr');tr.className='mia';tr.innerHTML='<td></td><td></td><td><span class="estado e-curso">Por verificar</span></td>';tr.children[0].textContent=val(f,'nombre')+' (usted, solo en este navegador)';tr.children[1].textContent=val(f,'pago');lista.appendChild(tr);}
       }
       abrirWA(msg);
     });
