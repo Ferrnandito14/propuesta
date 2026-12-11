@@ -31,6 +31,15 @@
     abrir.addEventListener('click', function () {
       var ver = movil.classList.toggle('ver');
       abrir.setAttribute('aria-expanded', ver ? 'true' : 'false');
+      abrir.setAttribute('aria-label', ver ? 'Cerrar menú' : 'Abrir menú');
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && movil.classList.contains('ver')) {
+        movil.classList.remove('ver');
+        abrir.setAttribute('aria-expanded', 'false');
+        abrir.setAttribute('aria-label', 'Abrir menú');
+        abrir.focus();
+      }
     });
   }
 
@@ -149,7 +158,12 @@
     /* Ficha de mueble */
     if (ficha) {
       var id = new URLSearchParams(location.search).get('m');
-      var p = d.productos.filter(function (x) { return x.id === id; })[0] || d.productos[0];
+      var p = d.productos.filter(function (x) { return x.id === id; })[0];
+      if (!p) {
+        document.getElementById('migaNombre').textContent = 'Modelo no encontrado';
+        ficha.innerHTML = '<div class="vacio" style="grid-column:1/-1"><h1 style="font-size:32px;margin-bottom:12px">Modelo no encontrado</h1><p><a class="btn" href="catalogo.html">Ver el catálogo</a></p></div>';
+        return;
+      }
       document.title = p.nombre + ' | Mueblería Bepra';
       document.getElementById('migaNombre').textContent = p.nombre;
       var migaCat = document.getElementById('migaCat');

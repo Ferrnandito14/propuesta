@@ -13,20 +13,20 @@
       "ref": "BEP-01",
       "nombre": "Juego de cuarto",
       "cat": "cuarto",
-      "resumen": "El mueble por el que más les preguntan en los comentarios. Las piezas que trae el juego están por confirmar con Bepra.",
+      "resumen": "Juego de cuarto fabricado en nuestro taller. Las piezas que trae el juego están por confirmar con Bepra.",
       "medidas": "Por confirmar (tamaño de cama y de cada pieza)",
       "material": "Madera, tipo y acabado por confirmar",
       "variantes": "Por confirmar (tamaños de cama, colores)",
       "precio": "A consultar",
       "entrega": "Por confirmar",
-      "foto": "Juego de cuarto del video donde preguntan el precio"
+      "foto": "Juego de cuarto de su Instagram"
     },
     {
       "id": "sofa",
       "ref": "BEP-02",
       "nombre": "Sofá",
       "cat": "sofas",
-      "resumen": "Sofá fabricado en su taller. Número de puestos, tela y color por confirmar.",
+      "resumen": "Sofá fabricado en nuestro taller. Número de puestos, tela y color por confirmar.",
       "medidas": "Por confirmar (largo, fondo y alto)",
       "material": "Estructura y tela por confirmar",
       "variantes": "Por confirmar (puestos, telas, colores)",

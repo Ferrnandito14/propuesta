@@ -1,7 +1,7 @@
 /* © 2026 Fernando Romero. Propuesta de diseño para Mueblería Bepra. */
 :root{
   --nogal:#3B2A20;--nogal-2:#5A4030;--roble:#B9875A;--arena:#EFE6D8;--lino:#F8F4EC;
-  --tinta:#221A15;--gris:#6E6258;--linea:rgba(34,26,21,.14);--verde:#2F5D4A;
+  --tinta:#221A15;--roble-osc:#8A5A2E;--gris:#6E6258;--linea:rgba(34,26,21,.14);--verde:#2F5D4A;
   --radio:14px;
 }
 *{box-sizing:border-box;margin:0}
@@ -10,7 +10,7 @@ html,body{overflow-x:clip}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--lino);color:var(--tinta);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{display:block;max-width:100%}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--roble);outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--nogal);outline-offset:3px}
 .saltar{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:100}
 .saltar:focus{left:8px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
@@ -18,7 +18,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
 h2{font-size:clamp(30px,4.6vw,46px);margin:8px 0 14px}
 h3{font-size:22px}
-.etq{display:inline-block;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--roble)}
+.etq{display:inline-block;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--roble-osc)}
 .lead{color:var(--gris);max-width:58ch;font-size:17px}
 section{padding:72px 0}
 @media(min-width:900px){section{padding:96px 0}}
@@ -49,7 +49,7 @@ section{padding:72px 0}
 .movil{display:none;border-top:1px solid var(--linea);padding:8px 16px 18px}
 .movil.ver{display:block}
 .movil a{display:block;padding:12px 4px;font-size:18px;text-decoration:none;border-bottom:1px solid var(--linea)}
-.movil .btn{margin-top:14px;width:100%}
+.movil a.btn{display:flex;margin-top:14px;width:100%;padding:0 22px;border-bottom:0;font-size:16px}
 @media(min-width:900px){.movil,.movil.ver{display:none}}
 
 /* Hueco de foto: marca visible de que falta la foto real */
@@ -68,7 +68,7 @@ section{padding:72px 0}
 .portada .wrap{display:grid;gap:32px;padding-top:48px;padding-bottom:56px}
 @media(min-width:900px){.portada .wrap{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:72px;padding-bottom:80px}}
 .portada h1{font-size:clamp(40px,7vw,74px);margin:12px 0 18px}
-.portada .etq{color:var(--roble)}
+.portada .etq,.final .etq{color:var(--roble)}
 .portada p.sub{font-size:18px;color:rgba(255,255,255,.82);max-width:44ch}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .portada .btn.linea{color:#fff;border-color:rgba(255,255,255,.55)}
@@ -98,6 +98,8 @@ section{padding:72px 0}
 /* Catálogo */
 .filtros{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:26px -2px 18px;scrollbar-width:none}
 .filtros::-webkit-scrollbar{display:none}
+@media(max-width:899px){.filtros{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .filtros button{flex:none;min-height:42px;padding:0 18px;border-radius:100px;border:1px solid var(--linea);background:#fff;font:500 14px 'Inter',sans-serif;cursor:pointer;color:var(--tinta)}
 .filtros button[aria-pressed="true"]{background:var(--nogal);color:#fff;border-color:var(--nogal)}
 .grilla{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
@@ -106,7 +108,7 @@ section{padding:72px 0}
 .prod{display:flex;flex-direction:column;background:#fff;border:1px solid var(--linea);border-radius:calc(var(--radio) + 6px);overflow:hidden}
 .prod .hueco{border-radius:0}
 .prod-info{display:flex;flex-direction:column;gap:6px;padding:18px 18px 20px;flex:1}
-.prod-info .cat-n{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--roble)}
+.prod-info .cat-n{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--roble-osc)}
 .prod-info h3{font-size:21px}
 .prod-info p{color:var(--gris);font-size:15px}
 .precio{margin-top:auto;padding-top:10px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -192,7 +194,7 @@ footer{background:#2A1E17;color:rgba(255,255,255,.75);padding:48px 0 96px;font-s
 footer .wrap{display:grid;gap:26px}
 @media(min-width:800px){footer .wrap{grid-template-columns:1.3fr 1fr 1fr}}
 footer .marca{color:#fff}
-footer h4{font:600 12px 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--roble);margin-bottom:10px}
+footer h2{font:600 12px 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--roble);margin-bottom:10px}
 footer ul{list-style:none;padding:0;display:grid;gap:6px}
 footer a{text-decoration:none}
 footer a:hover{text-decoration:underline}
