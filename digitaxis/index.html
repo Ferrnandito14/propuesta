@@ -24,6 +24,7 @@
 <meta property="og:description" content="Elige fecha, hora y vehículo, y la reserva llega completa por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_VE">
+<meta property="og:site_name" content="Propuesta de diseño para Digitaxis">
 <meta name="theme-color" content="#0E0E0E">
 <link rel="icon" href="f/logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +34,7 @@
 Notas de la propuesta (11 dic 2026):
 Marca: logo DT negro con órbita sobre fondo naranja (foto de perfil pública de su Linktree). De ahí salen el negro, el naranja y el amarillo.
 Bio del Linktree: «Traslados Ejecutivos en toda la Gran Caracas, Aeropuerto de Maiquetia!». Enlaces: Cotizaciones y presupuestos, Servicios corporativos, Servicios express (todos a WhatsApp).
-Ficha de la coordinadora: 24/7, Caracas y Maiquetía, corporativo, VIP, con mascotas; promoción sedán desde 30 $ y camioneta desde 35 $ del 10/12/2026 al 10/01/2027.
+Datos públicos del negocio: 24/7, Caracas y Maiquetía, corporativo, VIP, con mascotas; promoción sedán desde 30 $ y camioneta desde 35 $ del 10/12/2026 al 10/01/2027.
 Lo demás (flota, rutas, pagos, espera, equipaje) va marcado «por confirmar».
 Módulo de reserva: reserva.js y reserva.css (reutilizables en otras propuestas).
 -->
@@ -42,7 +43,7 @@ Módulo de reserva: reserva.js y reserva.css (reutilizables en otras propuestas)
 <style>
 :root{
   --negro:#0E0E0E;--carbon:#1A1A1A;--blanco:#FFFFFF;--papel:#F6F4F0;--tinta:#151515;--gris:#5A5A5A;--gris-osc:#A8A8A8;
-  --naranja:#FF6A00;--naranja-osc:#C24E00;--amarillo:#FFB400;--linea:#E2DED7;
+  --naranja:#FF6A00;--naranja-osc:#A84300;--amarillo:#FFB400;--linea:#E2DED7;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -73,7 +74,8 @@ section{padding:72px 0}
 /* Franja de la promoción, arriba de todo */
 .franja{background:var(--naranja);color:#111;font-weight:600;font-size:15px}
 .franja .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;min-height:42px;padding-top:6px;padding-bottom:6px;text-align:center}
-.franja a{font-weight:600}
+.franja a{font-weight:600;display:inline-block;padding:4px 2px}
+.franja a:focus-visible{outline-color:#111}
 .estado{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:#111;color:var(--amarillo)}
 
 /* Cabecera */
@@ -82,7 +84,7 @@ section{padding:72px 0}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:24px;letter-spacing:.02em;text-transform:uppercase}
 .logo img{width:38px;height:38px;border-radius:9px}
 .menu{display:none;gap:22px;list-style:none;padding:0;font-size:16px}
-.menu a{text-decoration:none;color:#D9D9D9}
+.menu a{text-decoration:none;color:#D9D9D9;display:inline-block;padding:10px 2px}
 .menu a:hover{color:var(--blanco)}
 @media(min-width:900px){.menu{display:flex}}
 .top .btn{min-height:42px;padding:0 18px;font-size:16px}
@@ -134,10 +136,10 @@ section{padding:72px 0}
 .tabla{width:100%;border-collapse:collapse;background:var(--blanco);border-radius:14px;overflow:hidden;font-size:16.5px}
 .tabla th,.tabla td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--linea);vertical-align:top}
 .tabla thead th{background:var(--tinta);color:var(--blanco);font-weight:600;font-size:15px}
-.tabla td:last-child{white-space:nowrap;font-weight:600}
+.tabla td+td{white-space:nowrap;font-weight:600}
 .tabla small{display:block;color:var(--gris);font-size:14px;font-weight:400;margin-top:2px}
 .pie-tabla{font-size:15px;color:var(--gris);margin-top:14px;max-width:60ch}
-@media(max-width:560px){.tabla thead{display:none}.tabla tr{display:block;border-bottom:1px solid var(--linea)}.tabla td{display:block;border:0;padding:6px 16px}.tabla td:first-child{padding-top:16px}.tabla td:last-child{padding-bottom:16px;white-space:normal}}
+@media(max-width:560px){.tabla thead{display:none}.tabla tr{display:block;border-bottom:1px solid var(--linea)}.tabla td{display:block;border:0;padding:6px 16px}.tabla td:first-child{padding-top:16px}.tabla td:last-child{padding-bottom:16px}.tabla td+td{white-space:normal}.tabla td[data-label]:before{content:attr(data-label) ": ";font-weight:400;color:var(--gris)}}
 
 /* Vehículos */
 .vehiculos{display:grid;gap:18px}
@@ -198,12 +200,12 @@ footer a{color:var(--blanco)}
 .nodo-franja b{color:#FFB400}
 
 /* El formulario toma los colores de la marca */
-.rwa{--rwa-acento:var(--naranja);--rwa-fondo:#fff;--rwa-borde:#CFCAC2;--rwa-texto:var(--tinta);--rwa-suave:var(--gris)}
+.rwa{--rwa-acento:var(--naranja);--rwa-fondo:#fff;--rwa-borde:#8A847B;--rwa-texto:var(--tinta);--rwa-suave:var(--gris)}
 </style>
 </head>
 <body>
 <div class="franja" role="region" aria-label="Promoción">
-  <div class="wrap"><span class="estado" data-promo-estado>Vigente</span><span>Promoción: sedán desde 30 $ y camioneta desde 35 $, <span data-promo-fin>hasta el 10 de enero de 2027</span>.</span><a href="#promocion">Ver detalles</a></div>
+  <div class="wrap"><span class="estado" data-promo-estado>Vigente</span><span>Promoción: sedán desde 30&nbsp;$ y camioneta desde 35&nbsp;$, <span data-promo-fin>hasta el 10 de enero de 2027</span> (rutas por confirmar).</span><a href="#promocion">Ver detalles</a></div>
 </div>
 
 <header class="top">
@@ -288,8 +290,8 @@ footer a{color:var(--blanco)}
         <fieldset data-campo data-etiqueta="Vehículo" data-requerido data-error="Elige sedán o camioneta.">
           <legend>Vehículo</legend>
           <div class="rwa-opciones">
-            <label><input type="radio" name="vehiculo" value="Sedán"><span>Sedán<small>Promoción desde 30 $</small></span></label>
-            <label><input type="radio" name="vehiculo" value="Camioneta"><span>Camioneta<small>Promoción desde 35 $</small></span></label>
+            <label><input type="radio" name="vehiculo" value="Sedán"><span>Sedán<small>Promoción desde 30&nbsp;$, rutas por confirmar</small></span></label>
+            <label><input type="radio" name="vehiculo" value="Camioneta"><span>Camioneta<small>Promoción desde 35&nbsp;$, rutas por confirmar</small></span></label>
           </div>
         </fieldset>
         <div class="rwa-fila">
@@ -328,10 +330,10 @@ footer a{color:var(--blanco)}
 
       <aside class="ticket" aria-labelledby="t-mensaje">
         <div class="cab"><p id="t-mensaje">Así llega tu mensaje</p><img src="f/logo.webp" alt="" width="34" height="34" style="border-radius:8px"></div>
-        <div class="burbuja"><pre class="rwa-mensaje" id="reserva-vista" aria-live="polite"></pre></div>
+        <div class="burbuja"><pre class="rwa-mensaje" id="reserva-vista" aria-label="Vista previa del mensaje"></pre></div>
         <button class="btn btn-naranja" type="submit" form="reserva-form">Enviar por WhatsApp</button>
         <p class="rwa-estado" id="reserva-aviso" role="status"></p>
-        <p class="nota">Digitaxis te confirma por WhatsApp el precio y el vehículo asignado.</p>
+        <p class="nota">Digitaxis te responde por WhatsApp. Precio y vehículo por confirmar en esa respuesta.</p>
       </aside>
     </div>
   </div>
@@ -360,20 +362,20 @@ footer a{color:var(--blanco)}
     <table class="tabla">
       <thead><tr><th scope="col">Recorrido</th><th scope="col">Sedán</th><th scope="col">Camioneta</th></tr></thead>
       <tbody>
-        <tr><td>Promoción de temporada<small>Hasta el 10 de enero de 2027. Rutas por confirmar.</small></td><td>Desde 30 $</td><td>Desde 35 $</td></tr>
-        <tr><td>Caracas ⇄ Aeropuerto de Maiquetía<small>Tarifa regular por confirmar</small></td><td>A cotizar</td><td>A cotizar</td></tr>
-        <tr><td>Traslados dentro de la Gran Caracas<small>Según zona</small></td><td>A cotizar</td><td>A cotizar</td></tr>
-        <tr><td>Corporativo y VIP<small>Según el plan de la empresa</small></td><td>A cotizar</td><td>A cotizar</td></tr>
+        <tr><td>Promoción de temporada<small>Hasta el 10 de enero de 2027. Rutas por confirmar.</small></td><td data-label="Sedán">Desde 30&nbsp;$</td><td data-label="Camioneta">Desde 35&nbsp;$</td></tr>
+        <tr><td>Caracas ⇄ Aeropuerto de Maiquetía<small>Tarifa regular por confirmar</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td></tr>
+        <tr><td>Traslados dentro de la Gran Caracas<small>Según el recorrido</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td></tr>
+        <tr><td>Corporativo y VIP<small>Condiciones por confirmar</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td></tr>
       </tbody>
     </table>
-    <p class="pie-tabla">Con las tarifas por zona de Digitaxis, esta tabla se completa y el formulario puede mostrar el precio antes de enviar.</p>
+    <p class="pie-tabla">Con las tarifas de Digitaxis, esta tabla se completa y el formulario puede mostrar el precio antes de enviar.</p>
   </div>
 </section>
 
 <section id="vehiculos" aria-labelledby="t-vehiculos" style="padding-top:0">
   <div class="wrap">
     <h2 class="titulo" id="t-vehiculos">Vehículos</h2>
-    <p class="bajada">Dos opciones según cuántos viajan y cuánto equipaje llevan. Modelos y capacidad por confirmar con Digitaxis.</p>
+    <p class="bajada">Sedán y camioneta, los dos de la promoción. Otros vehículos, modelos y capacidad por confirmar con Digitaxis.</p>
     <div class="vehiculos">
       <article class="vehiculo">
         <div class="hueco" role="img" aria-label="Espacio para una foto del negocio: sedán de la flota"><div><b>Foto del negocio</b>Sedán de la flota</div></div>
@@ -402,7 +404,8 @@ footer a{color:var(--blanco)}
   </div>
 </section>
 
-<section aria-label="Corporativo y mascotas">
+<section aria-labelledby="t-corp-masc">
+  <div class="wrap"><h2 class="titulo" id="t-corp-masc">Empresas y mascotas</h2></div>
   <div class="wrap duo">
     <article class="bloque oscuro" id="corporativo">
       <h3>Servicio corporativo</h3>
@@ -416,7 +419,7 @@ footer a{color:var(--blanco)}
     </article>
     <article class="bloque claro sobre-claro" id="mascotas">
       <h3>Con mascotas</h3>
-      <p>Digitaxis lleva mascotas. Al reservar, marca «Sí» en mascota y cuéntanos tamaño y si va en transportadora, así llega el vehículo adecuado.</p>
+      <p>Digitaxis lleva mascotas. Al reservar, marca «Sí» en mascota y cuéntanos tamaño y si va en transportadora.</p>
       <div class="hueco" role="img" aria-label="Espacio para una foto del negocio: una mascota en un traslado"><div><b>Foto del negocio</b>Una mascota en un traslado de Digitaxis</div></div>
       <div class="acciones"><a class="btn btn-borde" href="#reservar" data-reserva="mascota=Sí">Reservar con mascota</a></div>
     </article>
@@ -432,7 +435,7 @@ footer a{color:var(--blanco)}
       <details><summary>¿Me esperan si el vuelo se retrasa?</summary><p>Tiempo de espera por confirmar. Si vienes en avión, pon el número de vuelo al reservar.</p></details>
       <details><summary>¿Cuántas maletas caben?</summary><p>Por confirmar según el vehículo. Si llevas mucho equipaje, elige camioneta e indícalo en el comentario.</p></details>
       <details><summary>¿Hacen viajes fuera de Caracas?</summary><p>Por confirmar. Escríbelo en el comentario y Digitaxis te responde.</p></details>
-      <details><summary>¿La reserva queda confirmada al enviar el mensaje?</summary><p>No. El mensaje lleva todos los datos del traslado; Digitaxis te responde por WhatsApp para confirmar el precio y el vehículo.</p></details>
+      <details><summary>¿La reserva queda confirmada al enviar el mensaje?</summary><p>No. El mensaje lleva todos los datos del traslado y Digitaxis te responde por WhatsApp.</p></details>
     </div>
   </div>
 </section>

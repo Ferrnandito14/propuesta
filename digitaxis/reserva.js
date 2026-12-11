@@ -18,6 +18,9 @@
  *                                     con name="tipo" vale "VIP" (opcional;
  *                                     admite varios valores: "tipo=A|B")
  *        data-unidad="maleta|maletas" para números: singular|plural (opcional)
+ *        data-fecha="ida"             en un campo de hora: con qué fecha se
+ *                                     compara para avisar si ya pasó (opcional;
+ *                                     por defecto, el primer campo de fecha)
  *      Dentro va un solo control (input, select, textarea) o un grupo de
  *      radios con el mismo name. En los radios, el texto que sale en el
  *      mensaje es el atributo data-texto o, si no hay, el value.
@@ -34,13 +37,16 @@
  *   4. Para rellenar un campo desde otro botón de la página (por ejemplo
  *      «Cotizar servicio corporativo»), pon en ese botón
  *      data-reserva="name=valor" y un href al formulario: el módulo marca ese
- *      valor al pulsarlo.
+ *      valor al pulsarlo y quita el error de ese campo si lo había.
+ *      Si la página tiene dos formularios, añade data-reserva-form="#mi-form".
  *
  * Reglas del mensaje
  *   - Solo salen los campos visibles y con respuesta.
- *   - La fecha sale como «jueves 18 de diciembre de 2026» y la hora como
+ *   - La fecha sale como «viernes 18 de diciembre de 2026» y la hora como
  *     «3:30 p. m.», para que nadie tenga que adivinar el formato.
- *   - Si la fecha es hoy y la hora ya pasó, se avisa antes de enviar.
+ *   - Una fecha anterior a hoy da error, y si la fecha es hoy y la hora ya
+ *     pasó, también. El calendario del teléfono no deja elegir días pasados.
+ *   - Los números sin atributo step deben ser enteros (no «2.5 personas»).
  */
 (function () {
   'use strict';
@@ -49,7 +55,7 @@
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
     'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
-  /* «2026-12-18» → «jueves 18 de diciembre de 2026». Se arma a mano para no
+  /* «2026-12-18» → «viernes 18 de diciembre de 2026». Se arma a mano para no
      depender del idioma del teléfono del cliente. */
   function fechaEnPalabras(iso) {
     var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
@@ -137,9 +143,13 @@
     err.textContent = texto || '';
     err.hidden = !texto;
     campo.classList.toggle('rwa-mal', !!texto);
+    // Se suma o se quita solo el id del error, sin borrar otras descripciones del campo.
     controles(campo).forEach(function (c) {
-      if (texto) { c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', err.id); }
-      else { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); }
+      var ids = (c.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (x) { return x && x !== err.id; });
+      if (texto) { c.setAttribute('aria-invalid', 'true'); ids.push(err.id); }
+      else c.removeAttribute('aria-invalid');
+      if (ids.length) c.setAttribute('aria-describedby', ids.join(' '));
+      else c.removeAttribute('aria-describedby');
     });
   }
 
@@ -154,12 +164,14 @@
     if (!valor || !c) return '';
     if (c.type === 'number') {
       var n = +c.value;
+      if (!c.step && n % 1 !== 0) return 'Escribe un número entero.';
       if (c.min !== '' && n < +c.min) return 'El mínimo es ' + c.min + '.';
       if (c.max !== '' && n > +c.max) return 'Para más de ' + c.max + ', cuéntanos en el comentario.';
     }
     if (c.type === 'date' && c.value < hoyISO()) return 'Esa fecha ya pasó.';
     if (c.type === 'time') {
-      var f = form.querySelector('input[type="date"]');
+      var ref = campo.getAttribute('data-fecha');
+      var f = form.querySelector(ref ? '[name="' + ref + '"]' : 'input[type="date"]');
       if (f && f.value === hoyISO()) {
         var ahora = new Date();
         var p = c.value.split(':');
@@ -235,11 +247,15 @@
 
     // Botones de otras partes de la página que dejan un valor marcado (data-reserva="name=valor").
     document.querySelectorAll('[data-reserva]').forEach(function (b) {
+      var destino = b.getAttribute('data-reserva-form');
+      if (destino && document.querySelector(destino) !== form) return;
       b.addEventListener('click', function () {
         var r = b.getAttribute('data-reserva').split('=');
         form.querySelectorAll('[name="' + r[0] + '"]').forEach(function (c) {
           if (c.type === 'radio' || c.type === 'checkbox') c.checked = c.value === r[1];
           else c.value = r[1];
+          var campo = c.closest('[data-campo]');
+          if (campo && campo.classList.contains('rwa-mal')) marcarError(campo, '');
         });
         refrescar();
       });

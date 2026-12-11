@@ -17,7 +17,7 @@
   --rwa-fondo: #fff;
   --rwa-texto: #141414;
   --rwa-suave: #5c5c5c;
-  --rwa-borde: #cfcfcf;
+  --rwa-borde: #8a847b;
   --rwa-acento: #ff6a00;
   --rwa-sobre-acento: #111;
   --rwa-error: #b3261e;
@@ -36,7 +36,8 @@
 }
 .rwa textarea { min-height: 88px; resize: vertical; }
 .rwa input:focus-visible, .rwa select:focus-visible, .rwa textarea:focus-visible {
-  outline: 3px solid var(--rwa-acento); outline-offset: 1px; border-color: var(--rwa-acento);
+  outline: 3px solid var(--rwa-acento); outline-offset: 1px; border-color: var(--rwa-texto);
+  box-shadow: 0 0 0 5px var(--rwa-texto); /* segundo anillo oscuro: el foco se ve aunque el acento sea claro */
 }
 /* Grupos de opciones como fichas grandes, cómodas para el pulgar */
 .rwa .rwa-opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
