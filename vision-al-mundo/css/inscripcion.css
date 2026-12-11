@@ -1,0 +1,33 @@
+/* Módulo de inscripción con comprobante · Visión al Mundo */
+/* Formularios */
+.form{display:grid;gap:14px}
+.campo{display:grid;gap:6px}
+.campo label,.campo legend{font-weight:600;font-size:15px}
+.campo .ayuda{font-size:13.5px;color:var(--gris)}
+.campo input,.campo select,.campo textarea{font:16px 'Inter',sans-serif;min-height:48px;padding:10px 14px;border:1px solid rgba(19,32,58,.3);border-radius:12px;background:#fff;color:var(--tinta);width:100%}
+.campo textarea{min-height:90px}
+fieldset.campo{border:0;padding:0}
+.opciones{display:flex;flex-wrap:wrap;gap:8px}
+.opciones label{display:flex;align-items:center;gap:8px;font-weight:500;padding:10px 14px;border:1px solid rgba(19,32,58,.25);border-radius:12px;background:#fff;cursor:pointer;min-height:44px}
+.opciones input{width:18px;height:18px;min-height:0;accent-color:var(--azul)}
+.dos-col{display:grid;gap:14px}
+@media (min-width:640px){.dos-col{grid-template-columns:1fr 1fr}}
+.total{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:var(--sol-claro);font-weight:700}
+.vista-comp{display:none;max-height:180px;border-radius:12px;border:1px solid var(--linea);margin-top:8px}
+.ok{display:none;padding:16px;border-radius:14px;background:#DDF3E6;color:#1E4D33;font-weight:500}
+.ok.ver{display:block}
+.error{color:#A02C12;font-size:14px;font-weight:600}
+
+/* Lista de inscritos */
+.tabla-env{overflow-x:auto;border:1px solid var(--linea);border-radius:var(--radio);background:var(--papel)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--linea)}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--gris)}
+tr:last-child td{border-bottom:0}
+.sello{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.s-ok{background:#DDF3E6;color:#1E6B41}
+.s-rev{background:var(--sol-claro);color:#7A4E0E}
+.s-no{background:#FDE6D8;color:#8A3B12}
+
+.acepto{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.acepto input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--azul)}
