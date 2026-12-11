@@ -37,7 +37,7 @@
     }
     function pintar() { if (resumen) resumen.textContent = texto(); }
     f.addEventListener("input", pintar);
-    f.addEventListener("change", pintar);
+    f.addEventListener("change", function () { cant.value = limitar(parseInt(cant.value, 10)); pintar(); });
     pintar();
 
     f.addEventListener("submit", function (e) {

@@ -223,3 +223,6 @@ footer.site a:hover{color:var(--oro-2)}
 .galeria .hueco b{font-size:1.05rem}
 .galeria .hueco small{font-size:.8rem}
 .hueco{min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:860px){footer.site{padding-bottom:90px}}
