@@ -30,7 +30,7 @@
 Fuentes de los datos: ficha del 10 de diciembre de 2026 (Instagram @salondefiestalachinita y su ficha de Google Maps).
 Real: tipos de fiesta, nombres de los paquetes destacados, nota 4,5 con 58 reseñas, temas de las reseñas, proveedores de 360 y fotografía, agenda del año siguiente abierta desde agosto.
 Por confirmar: dirección exacta, aforo, puestos de estacionamiento, qué incluye cada paquete, precios, fechas ocupadas, nombres de proveedores.
-Fotos: ninguna todavía. Cada hueco dice qué foto va. Las de 15 años y fiestas infantiles, solo sin menores identificables o con permiso.
+Fotos: ninguna todavía. Cada hueco dice qué foto va. Las de 15 años, solo sin menores identificables o con permiso.
 -->
 </head>
 <body>
@@ -59,7 +59,7 @@ Fotos: ninguna todavía. Cada hueco dice qué foto va. Las de 15 años y fiestas
   <div class="portada-txt">
     <p class="antetitulo">Maracaibo, Zulia</p>
     <h1>Pide tu fecha <span>2027</span></h1>
-    <p class="bajada">Bodas, 15 años, revelaciones de sexo y baby showers. La agenda del próximo año ya está abierta: elige el día y te respondemos por WhatsApp.</p>
+    <p class="bajada">Bodas, 15 años, revelaciones de sexo y baby showers. La agenda del próximo año ya está abierta: elige el día y pide tu cotización.</p>
     <div class="botones">
       <a class="btn btn-oro" href="#fechas">Ver fechas libres</a>
       <a class="btn btn-claro" href="#cotizar">Cotizar mi fiesta</a>
@@ -69,7 +69,7 @@ Fotos: ninguna todavía. Cada hueco dice qué foto va. Las de 15 años y fiestas
       <span><b>4,5 en Google Maps</b> · 58 reseñas</span>
     </a>
   </div>
-  <div class="portada-foto" aria-roledescription="carrusel" aria-label="El salón montado">
+  <div class="portada-foto" role="region" aria-roledescription="carrusel" aria-label="El salón montado">
     <figure class="hueco hueco-alto activo" data-slide>
       <span class="hueco-tag">Foto del negocio</span>
       <figcaption>El salón montado para una boda, vista completa</figcaption>
@@ -82,7 +82,7 @@ Fotos: ninguna todavía. Cada hueco dice qué foto va. Las de 15 años y fiestas
       <span class="hueco-tag">Foto del negocio</span>
       <figcaption>La pista de baile con luces</figcaption>
     </figure>
-    <div class="puntos" role="group" aria-label="Elegir foto"></div>
+    <div class="puntos" role="group" aria-label="Elegir foto"><button type="button" class="pausa" id="pausa" aria-pressed="false">Pausar</button></div>
   </div>
 </section>
 
@@ -129,7 +129,7 @@ Fotos: ninguna todavía. Cada hueco dice qué foto va. Las de 15 años y fiestas
   <div class="bloque-cab">
     <p class="antetitulo">Paquetes</p>
     <h2>Dos planes para empezar</h2>
-    <p>Los nombres son los de sus historias destacadas. Lo que incluye cada uno y el precio los completa el salón.</p>
+    <p>Plan 15 años y full party. Lo que incluye cada uno y el precio, <span class="pc">por confirmar</span>.</p>
   </div>
   <div class="paquetes">
     <article class="paquete">
@@ -157,7 +157,7 @@ Fotos: ninguna todavía. Cada hueco dice qué foto va. Las de 15 años y fiestas
       <a class="btn btn-oro" href="#cotizar" data-paquete="Full party">Pedir el full party</a>
     </article>
   </div>
-  <p class="nota-clara">¿Ninguno te calza? Cotiza a la medida en el formulario.</p>
+  <p class="nota-clara">¿Ninguno te calza? Cuéntanos lo que buscas en el formulario.</p>
 </section>
 
 <section id="espacio" class="bloque">
@@ -211,7 +211,7 @@ Fotos: ninguna todavía. Cada hueco dice qué foto va. Las de 15 años y fiestas
   <form class="cotizar" id="formCotizar" novalidate>
     <label class="campo">
       <span>Tipo de fiesta</span>
-      <select name="tipo" id="fTipo">
+      <select name="tipo" id="fTipo" aria-describedby="formError">
         <option value="">Elige una</option>
         <option>Boda</option>
         <option>15 años</option>
@@ -222,7 +222,7 @@ Fotos: ninguna todavía. Cada hueco dice qué foto va. Las de 15 años y fiestas
     </label>
     <label class="campo">
       <span>Fecha</span>
-      <input type="date" name="fecha" id="fFecha">
+      <input type="date" name="fecha" id="fFecha" aria-describedby="formError">
     </label>
     <label class="campo">
       <span>Invitados (aproximado)</span>
@@ -265,12 +265,12 @@ Fotos: ninguna todavía. Cada hueco dice qué foto va. Las de 15 años y fiestas
     <article class="aliado">
       <figure class="hueco"><span class="hueco-tag">Foto del proveedor</span><figcaption>Plataforma 360 en el salón</figcaption></figure>
       <h3>Plataforma 360</h3>
-      <p>Videos en giro para que los invitados se lleven su recuerdo. Proveedor <span class="pc">por confirmar</span>.</p>
+      <p>Videos en giro para los invitados. Proveedor <span class="pc">por confirmar</span>.</p>
     </article>
     <article class="aliado">
       <figure class="hueco"><span class="hueco-tag">Foto del proveedor</span><figcaption>Fotografía del evento</figcaption></figure>
       <h3>Fotografía</h3>
-      <p>Fotos de la fiesta de principio a fin. Proveedor <span class="pc">por confirmar</span>.</p>
+      <p>Fotos de tu fiesta. Proveedor <span class="pc">por confirmar</span>.</p>
     </article>
   </div>
 </section>
@@ -279,20 +279,20 @@ Fotos: ninguna todavía. Cada hueco dice qué foto va. Las de 15 años y fiestas
   <div class="bloque-cab">
     <p class="antetitulo">Reseñas</p>
     <h2>Lo que comentan en Google</h2>
-    <p>Tres temas que salen en las 58 reseñas, y lo que respondemos.</p>
+    <p>Tres temas que salen en las 58 reseñas.</p>
   </div>
   <div class="temas">
     <article class="tema">
       <h3>Los eventos</h3>
-      <p>Las reseñas hablan de las fiestas que se hicieron aquí. Las fotos de esas fiestas están en la galería de arriba.</p>
+      <p>Las reseñas hablan de las fiestas que se hicieron aquí. Aquí irán fotos de esas fiestas, con permiso de las familias.</p>
     </article>
     <article class="tema">
       <h3>El estacionamiento</h3>
-      <p>En las reseñas se menciona que hay pocos puestos. Tenemos <span class="pc">por confirmar</span> puestos, y si se llenan puedes estacionar en <span class="pc">por confirmar</span>.</p>
+      <p>En las reseñas se menciona que hay pocos puestos. Puestos propios: <span class="pc">por confirmar</span>. Dónde estacionar cerca: <span class="pc">por confirmar</span>.</p>
     </article>
     <article class="tema">
       <h3>Los baños</h3>
-      <p>También salen en las reseñas. El salón tiene <span class="pc">por confirmar</span> baños. Aquí iría una foto actual.</p>
+      <p>También salen en las reseñas. Cantidad de baños: <span class="pc">por confirmar</span>. Aquí iría una foto actual.</p>
     </article>
   </div>
   <p class="fuente">Fuente: ficha de Google Maps del salón, 4,5 de 5 con 58 reseñas, consultada el 10 de diciembre de 2026. El salón responde sus reseñas.</p>
@@ -308,7 +308,7 @@ Fotos: ninguna todavía. Cada hueco dice qué foto va. Las de 15 años y fiestas
       <p>Puestos propios <span class="pc">por confirmar</span>. Si se llenan, aquí iría dónde estacionar cerca.</p>
       <div class="botones">
         <a class="btn btn-oro" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%B3n%20de%20Fiesta%20La%20Chinita%20Maracaibo" target="_blank" rel="noopener">Abrir en Google Maps</a>
-        <a class="btn btn-claro" href="https://wa.me/?text=Hola%2C%20quiero%20visitar%20el%20sal%C3%B3n%20La%20Chinita%20antes%20de%20reservar." target="_blank" rel="noopener">Pedir una visita</a>
+        <a class="btn btn-claro" href="https://wa.me/?text=Hola%2C%20quiero%20visitar%20el%20sal%C3%B3n%20La%20Chinita%20antes%20de%20reservar." target="_blank" rel="noopener">Preguntar por una visita</a>
       </div>
     </div>
     <figure class="hueco hueco-oscuro"><span class="hueco-tag">Foto del negocio</span><figcaption>La fachada, para reconocerla al llegar</figcaption></figure>

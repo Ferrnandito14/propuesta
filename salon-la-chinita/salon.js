@@ -18,14 +18,20 @@
   function ver(i){
     actual=(i+slides.length)%slides.length;
     slides.forEach(function(s,k){s.classList.toggle('activo',k===actual);s.setAttribute('aria-hidden',k===actual?'false':'true');});
-    $$('button',puntos).forEach(function(b,k){b.setAttribute('aria-current',k===actual?'true':'false');});
+    $$('button:not(.pausa)',puntos).forEach(function(b,k){b.setAttribute('aria-current',k===actual?'true':'false');});
   }
   slides.forEach(function(s,k){
     var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(k+1)+' de '+slides.length);
-    b.addEventListener('click',function(){ver(k);reiniciar();});puntos.appendChild(b);
+    b.addEventListener('click',function(){ver(k);reiniciar();});puntos.insertBefore(b,$('#pausa'));
   });
-  function reiniciar(){clearInterval(timer);if(!quieto)timer=setInterval(function(){ver(actual+1)},7000);}
-  ver(0);reiniciar();
+  var pausa=$('#pausa'),pausado=quieto;
+  function reiniciar(){clearInterval(timer);if(!pausado)timer=setInterval(function(){ver(actual+1)},7000);}
+  function marcarPausa(){pausa.setAttribute('aria-pressed',pausado);pausa.textContent=pausado?'Reanudar':'Pausar';}
+  pausa.addEventListener('click',function(){pausado=!pausado;marcarPausa();reiniciar();});
+  var caja=$('.portada-foto');
+  caja.addEventListener('mouseenter',function(){clearInterval(timer)});caja.addEventListener('mouseleave',reiniciar);
+  caja.addEventListener('focusin',function(){clearInterval(timer)});caja.addEventListener('focusout',reiniciar);
+  marcarPausa();ver(0);reiniciar();
 
   /* Pestañas de la galería */
   var tabs=$$('[role=tab]');
@@ -105,7 +111,7 @@
 
   /* Cotización: arma el mensaje de WhatsApp */
   var form=$('#formCotizar'),vista=$('#vistaMsg'),err=$('#formError');
-  var hoy=new Date();fFecha.min=iso(hoy);
+  var hoy=new Date();fFecha.min=iso(hoy)>'2027-01-01'?iso(hoy):'2027-01-01';fFecha.max='2027-12-31';
   function mensaje(){
     var tipo=$('#fTipo').value,fecha=fFecha.value,inv=$('#fInvitados').value.trim(),paq=$('#fPaquete').value,nom=$('#fNombre').value.trim();
     var extras=$$('input[name=extra]:checked',form).map(function(c){return c.value});
@@ -127,8 +133,8 @@
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!$('#fTipo').value&&!fFecha.value){err.textContent='Elige al menos el tipo de fiesta o la fecha.';err.hidden=false;$('#fTipo').focus();return;}
-    if(fFecha.value&&fFecha.value<iso(hoy)){err.textContent='Esa fecha ya pasó. Elige una a partir de hoy.';err.hidden=false;fFecha.focus();return;}
-    err.hidden=true;
+    if(fFecha.value&&(fFecha.value<fFecha.min||fFecha.value>fFecha.max)){err.textContent='Elige una fecha de 2027: es la agenda que está abierta.';err.hidden=false;fFecha.setAttribute('aria-invalid','true');fFecha.focus();return;}
+    err.hidden=true;fFecha.removeAttribute('aria-invalid');
     window.open('https://wa.me/?text='+encodeURIComponent(mensaje()),'_blank','noopener');
   });
   $$('[data-paquete]').forEach(function(a){a.addEventListener('click',function(){$('#fPaquete').value=a.dataset.paquete;if(a.dataset.paquete==='Plan 15 años')$('#fTipo').value='15 años';armar();});});
