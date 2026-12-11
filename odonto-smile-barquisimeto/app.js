@@ -30,7 +30,7 @@
       est.textContent=quedan<=2?'Vence pronto':'Vigente';
       est.className='estado'+(quedan<=2?' pronto':'');
       q.textContent=quedan===0?'Último día: hoy':quedan===1?'Queda 1 día':'Quedan '+quedan+' días';
-      var tit=$('.ticket-t',t).textContent.trim();
+      var tit=$('.ticket-t',t).textContent.trim()+($('.ejemplo:not(.real)',t)?' (de ejemplo)':'');
       if(vigentes.indexOf(tit)<0)vigentes.push(tit);
     }
   });
@@ -86,7 +86,9 @@
     var a=$('#enviar');
     a.href='https://wa.me/?text='+encodeURIComponent(m);
     a.setAttribute('aria-disabled',listo?'false':'true');
+    if(listo)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1');
   }
+  $('#enviar').addEventListener('click',function(e){if(this.getAttribute('aria-disabled')==='true')e.preventDefault()});
   armar();
   $('#formCita').addEventListener('submit',function(e){e.preventDefault()});
 

@@ -1,8 +1,8 @@
 /* © 2026 Fernando Romero. Propuesta Odonto Smile Barquisimeto. */
 :root{
   --petroleo:#0F3D3E;--petroleo-2:#175556;--tinta:#13201F;--gris:#55615F;--gris-2:#8A9593;
-  --crema:#F7F1E6;--papel:#FFFDF8;--sol:#F6C25B;--sol-2:#E9A92C;--menta:#D6EFE6;--verde:#1C7C54;
-  --rojo:#B5462E;--linea:rgba(19,32,31,.14);--wa:#1E8E50;
+  --crema:#F7F1E6;--papel:#FFFDF8;--sol:#F6C25B;--sol-2:#E9A92C;--menta:#D6EFE6;--verde:#176B48;
+  --rojo:#9E3A24;--linea:rgba(19,32,31,.14);--wa:#177A44;
   --r:22px;--r-s:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -12,7 +12,8 @@ html,body{overflow-x:clip}
 body{font-family:'Figtree',system-ui,sans-serif;font-size:16px;line-height:1.55;color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased}
 h1,h2,h3,.ticket-t,.sello-f{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--sol-2);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--petroleo);outline-offset:3px;border-radius:6px}
+.portada :focus-visible,.sec-oscura :focus-visible,.pie :focus-visible,.aviso-top :focus-visible{outline-color:var(--sol)}
 .wrap{max-width:1140px;margin:0 auto;padding:0 16px}
 @media(min-width:720px){.wrap{padding:0 28px}}
 .saltar{position:absolute;left:-999px;top:8px;background:var(--tinta);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
@@ -32,15 +33,15 @@ a{color:inherit}
 /* Barra */
 .barra{position:sticky;top:0;z-index:30;background:rgba(255,253,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
 .barra-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .marca svg{width:34px;height:34px;flex:none}
 .marca span{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px;line-height:1;letter-spacing:-.02em}
 .marca small{display:block;font-family:'Figtree',sans-serif;font-weight:500;font-size:12px;color:var(--gris);letter-spacing:.02em;margin-top:3px}
 .barra nav ul{display:none;list-style:none;gap:4px}
-.barra nav a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+.barra nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
 @media(hover:hover){.barra nav a:hover{background:var(--menta)}}
 @media(min-width:880px){.barra nav ul{display:flex}}
-.barra .btn{min-height:42px;padding:0 18px;font-size:14px}
+.barra .btn{min-height:44px;padding:0 18px;font-size:14px}
 
 /* Etiquetas */
 .etq{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--petroleo-2)}
@@ -89,8 +90,8 @@ a{color:inherit}
 .ticket-datos dd{font-weight:600;text-align:right}
 .ticket-datos small{display:block;font-weight:400;color:var(--gris);font-size:12.5px}
 .ticket.es-vencida{background:#F3F1EC}
-.ticket.es-vencida .ticket-t,.ticket.es-vencida .ticket-datos dd{color:#6B7472}
-.ticket.es-vencida .sello-q{align-self:flex-start;font:700 18px 'Bricolage Grotesque',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--rojo);border:3px solid var(--rojo);border-radius:8px;padding:2px 12px;transform:rotate(-4deg);opacity:.8;margin:4px 0 2px 4px}
+.ticket.es-vencida .ticket-t,.ticket.es-vencida .ticket-datos dd{color:#565F5D}
+.ticket.es-vencida .sello-q{align-self:flex-start;font:700 18px 'Bricolage Grotesque',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--rojo);border:3px solid var(--rojo);border-radius:8px;padding:2px 12px;transform:rotate(-4deg);margin:4px 0 2px 4px}
 
 /* Secciones */
 .sec{padding:72px 0}
@@ -189,7 +190,7 @@ details p{color:var(--gris);padding-bottom:16px;max-width:60ch}
 .pie a{color:#F6D48C}
 .aviso-pie{color:#fff}
 .legal{font-size:13px;color:#9AA6A4}
-.legal-l{display:inline-block;padding:6px 0}
+.legal-l,.pie-marca a{display:inline-block;padding:12px 0}
 
 /* Botón flotante */
 .flota{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 8px 22px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}
