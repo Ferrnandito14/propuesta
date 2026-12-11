@@ -37,26 +37,44 @@
     });
   });
 
-  // Agregar al calendario del teléfono (.ics, sin servidor)
+  // Agregar al calendario del teléfono (.ics, sin servidor). Caracas es UTC-4 todo el año.
   function dosDig(n) { return (n < 10 ? '0' : '') + n; }
-  function fechaIcs(s) { return s.replace(/[-:]/g, '') + '00'; }
+  function utc(s) {
+    var p = s.split(/[-T:]/).map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2], p[3] + 4, p[4]));
+    return d.getUTCFullYear() + dosDig(d.getUTCMonth() + 1) + dosDig(d.getUTCDate()) + 'T' + dosDig(d.getUTCHours()) + dosDig(d.getUTCMinutes()) + '00Z';
+  }
+  function esc(t) { return String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+  function plegar(linea) {
+    var bytes = new TextEncoder().encode(linea);
+    if (bytes.length <= 75) return linea;
+    var out = [], actual = '', n = 0, lim = 75;
+    Array.from(linea).forEach(function (ch) {
+      var b = new TextEncoder().encode(ch).length;
+      if (n + b > lim) { out.push(actual); actual = ' '; n = 1; lim = 75; }
+      actual += ch; n += b;
+    });
+    out.push(actual);
+    return out.join('\r\n');
+  }
   document.querySelectorAll('[data-ics]').forEach(function (b) {
     b.addEventListener('click', function () {
       var d = JSON.parse(b.getAttribute('data-ics'));
-      var ahora = new Date();
-      var sello = ahora.getUTCFullYear() + dosDig(ahora.getUTCMonth() + 1) + dosDig(ahora.getUTCDate()) + 'T000000Z';
-      var ics = [
+      var ahora = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+      var lineas = [
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vision al Mundo//Propuesta//ES',
         'BEGIN:VEVENT',
         'UID:' + d.id + '@visionalmundo-propuesta',
-        'DTSTAMP:' + sello,
-        'DTSTART;TZID=America/Caracas:' + fechaIcs(d.inicio),
-        'DTEND;TZID=America/Caracas:' + fechaIcs(d.fin),
-        'SUMMARY:' + d.titulo,
-        'LOCATION:Ministerio Internacional Visión al Mundo, avenida 5 de Julio, Puerto La Cruz',
-        'DESCRIPTION:' + (d.nota || ''),
-        'END:VEVENT', 'END:VCALENDAR'
-      ].join('\r\n');
+        'DTSTAMP:' + ahora,
+        'DTSTART:' + utc(d.inicio),
+        'DTEND:' + utc(d.fin)
+      ];
+      if (d.semanal) lineas.push('RRULE:FREQ=WEEKLY');
+      lineas.push('SUMMARY:' + esc(d.titulo),
+        'LOCATION:' + esc('Ministerio Internacional Visión al Mundo, avenida 5 de Julio, Puerto La Cruz'),
+        'DESCRIPTION:' + esc(d.nota),
+        'END:VEVENT', 'END:VCALENDAR');
+      var ics = lineas.map(plegar).join('\r\n') + '\r\n';
       var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
       var a = document.createElement('a');
       a.href = url; a.download = d.id + '.ics';

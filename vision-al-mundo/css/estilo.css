@@ -23,7 +23,8 @@ p+p{margin-top:12px}
 @media (min-width:700px){.wrap{padding:0 28px}}
 .saltar{position:absolute;left:-999px;top:8px;background:var(--tinta);color:#fff;padding:10px 14px;border-radius:10px;z-index:99}
 .saltar:focus{left:8px}
-:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--azul-osc);outline-offset:3px;border-radius:6px}
+.hero :focus-visible,.cab-pag :focus-visible,.sec.oscura :focus-visible,.pie :focus-visible,.aviso-prop :focus-visible{outline-color:var(--sol)}
 
 /* Aviso de propuesta */
 .aviso-prop{background:var(--tinta);color:#E8ECF5;font-size:13.5px;line-height:1.45;text-align:center;padding:8px 16px}
@@ -96,8 +97,8 @@ p+p{margin-top:12px}
 .hueco svg{width:34px;height:34px;opacity:.6}
 .hueco b{font-size:15px}
 .hueco span{font-size:13.5px;color:var(--gris);max-width:30ch}
-.hero .hueco{border-color:rgba(255,255,255,.35);background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 12px,rgba(255,255,255,.08) 12px 24px);color:#fff}
-.hero .hueco span{color:#C9D1E3}
+.hero .hueco,.sec.oscura .hueco{border-color:rgba(255,255,255,.35);background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 12px,rgba(255,255,255,.08) 12px 24px);color:#fff}
+.hero .hueco span,.sec.oscura .hueco span{color:#C9D1E3}
 .hueco.ancho{aspect-ratio:16/9}
 .hueco.bajo{aspect-ratio:auto;min-height:160px}
 
@@ -117,7 +118,8 @@ p+p{margin-top:12px}
 .sec.oscura .horarios li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
 
 /* Cifras en frase */
-.cifra{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(40px,7vw,64px);line-height:1;color:var(--sol);font-weight:700}
+.cifra{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(40px,7vw,64px);line-height:1;color:#9A5F0E;font-weight:700}
+.sec.oscura .cifra,.hero .cifra{color:var(--sol)}
 
 /* Fichas del calendario */
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
@@ -180,6 +182,6 @@ p+p{margin-top:12px}
 .pie .demo{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px}
 
 /* WhatsApp flotante */
-.wa-flot{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border-radius:999px;background:#1E8E4E;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.wa-flot{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border-radius:999px;background:#177A42;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .wa-flot svg{width:22px;height:22px}
 @media (max-width:420px){.wa-flot span{display:none}.wa-flot{padding:0 15px}}

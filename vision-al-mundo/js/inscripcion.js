@@ -85,6 +85,7 @@
     tr.appendChild(celda(efectivo ? 'No aplica' : ref.value.trim()));
     var est = document.createElement('td');
     est.innerHTML = '<span class="sello s-rev">Por verificar</span> <button type="button" class="verificar">Marcar verificado</button>';
+    est.querySelector('.verificar').setAttribute('aria-label', 'Marcar verificado: ' + nombre);
     tr.appendChild(est);
     tbody.insertBefore(tr, tbody.firstChild);
     contar();
@@ -104,6 +105,10 @@
     ok.appendChild(p); ok.appendChild(a);
     ok.classList.add('ver');
     ok.focus();
+    form.reset();
+    vista.removeAttribute('src');
+    vista.style.display = 'none';
+    actualizar();
   });
 
   actualizar();

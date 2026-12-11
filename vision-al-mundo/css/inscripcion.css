@@ -31,3 +31,5 @@ tr:last-child td{border-bottom:0}
 
 .acepto{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
 .acepto input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--azul)}
+.campo[hidden]{display:none}
+.verificar{font:600 13px 'Inter',sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--linea);background:var(--crema);color:var(--tinta);cursor:pointer;margin-left:6px}
