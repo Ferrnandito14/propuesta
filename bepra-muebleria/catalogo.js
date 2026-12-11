@@ -1,0 +1,199 @@
+/* © 2026 Fernando Romero. Propuesta de diseño para Mueblería Bepra.
+   Catálogo y pedido por WhatsApp, sin servidor. Los productos viven en productos.json.
+   El número de WhatsApp queda vacío (wa.me/?text=): lo pone el negocio si acepta. */
+(function () {
+  'use strict';
+  var WA = 'https://wa.me/?text=';
+  var ICO_FOTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-7 7"/></svg>';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+    });
+  }
+  function hueco(texto, clase) {
+    return '<div class="hueco ' + (clase || '') + '" role="img" aria-label="Espacio para foto del negocio: ' + esc(texto) + '">' +
+      ICO_FOTO + '<b>Foto del negocio</b><span>' + esc(texto) + '</span></div>';
+  }
+  function waTexto(lineas) { return WA + encodeURIComponent(lineas.join('\n')); }
+  function msgModelo(p) {
+    return waTexto([
+      'Hola, Bepra. Vi su catálogo y me interesa este modelo:',
+      '- ' + p.nombre + ' (ref. ' + p.ref + ')',
+      '¿Me pueden indicar precio, medidas y tiempo de entrega?',
+      'Ciudad de entrega: '
+    ]);
+  }
+
+  /* Menú del teléfono */
+  var abrir = document.querySelector('.abrir'), movil = document.getElementById('menuMovil');
+  if (abrir && movil) {
+    abrir.addEventListener('click', function () {
+      var ver = movil.classList.toggle('ver');
+      abrir.setAttribute('aria-expanded', ver ? 'true' : 'false');
+    });
+  }
+
+  /* Aparición suave al bajar */
+  var aparecen = document.querySelectorAll('.aparece');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ver'); io.unobserve(e.target); } });
+    }, {rootMargin: '0px 0px -8% 0px'});
+    aparecen.forEach(function (el) { io.observe(el); });
+  } else {
+    aparecen.forEach(function (el) { el.classList.add('ver'); });
+  }
+
+  /* Formularios que arman el mensaje de WhatsApp */
+  function armarForm(form, armar) {
+    var previa = form.querySelector('.previa');
+    function actualizar() { if (previa) previa.textContent = armar().join('\n'); }
+    form.addEventListener('input', actualizar);
+    form.addEventListener('change', actualizar);
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      window.open(waTexto(armar()), '_blank', 'noopener');
+    });
+    actualizar();
+  }
+  function val(form, nombre) {
+    var el = form.elements[nombre];
+    if (!el) return '';
+    if (el.length && !el.tagName) {
+      var marcados = [];
+      Array.prototype.forEach.call(el, function (x) { if (x.checked) marcados.push(x.value); });
+      return marcados.join(', ');
+    }
+    return (el.value || '').trim();
+  }
+
+  var cotizar = document.getElementById('cotizar');
+  if (cotizar) {
+    armarForm(cotizar, function () {
+      var l = ['Hola, Bepra. Quiero cotizar un mueble a medida.'];
+      var tipo = val(cotizar, 'tipo'), espacio = val(cotizar, 'espacio');
+      var an = val(cotizar, 'ancho'), al = val(cotizar, 'alto'), fo = val(cotizar, 'fondo');
+      if (tipo) l.push('- Mueble: ' + tipo);
+      if (espacio) l.push('- Espacio: ' + espacio);
+      if (an || al || fo) l.push('- Medidas aproximadas: ' + [an && 'ancho ' + an + ' cm', al && 'alto ' + al + ' cm', fo && 'fondo ' + fo + ' cm'].filter(Boolean).join(', '));
+      var mat = val(cotizar, 'material'); if (mat) l.push('- Material o acabado: ' + mat);
+      var ref = val(cotizar, 'referencia'); if (ref) l.push('- Referencia: ' + ref);
+      var ciu = val(cotizar, 'ciudad'); if (ciu) l.push('- Ciudad de entrega: ' + ciu);
+      l.push('Les envío fotos del espacio por aquí.');
+      return l;
+    });
+  }
+
+  /* Datos del catálogo */
+  var grilla = document.getElementById('grilla');
+  var ficha = document.getElementById('ficha');
+  var cats = document.getElementById('cats');
+  if (!grilla && !ficha && !cats) return;
+
+  fetch('productos.json').then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function (d) {
+    var nombreCat = {};
+    d.categorias.forEach(function (c) { nombreCat[c.id] = c.nombre; });
+
+    function tarjeta(p) {
+      return '<article class="prod">' + hueco(p.foto) +
+        '<div class="prod-info"><span class="cat-n">' + esc(nombreCat[p.cat]) + ' · ref. ' + esc(p.ref) + '</span>' +
+        '<h3><a href="mueble.html?m=' + encodeURIComponent(p.id) + '" style="text-decoration:none">' + esc(p.nombre) + '</a></h3>' +
+        '<span class="marca-ej">Modelo de ejemplo</span>' +
+        '<p>' + esc(p.resumen) + '</p>' +
+        '<div class="precio"><span>Precio</span><b>' + esc(p.precio) + '</b></div>' +
+        '<div class="prod-acc"><a class="btn linea" href="mueble.html?m=' + encodeURIComponent(p.id) + '">Ver ficha</a>' +
+        '<a class="btn wa" href="' + msgModelo(p) + '" target="_blank" rel="noopener">Pedir este modelo</a></div>' +
+        '</div></article>';
+    }
+
+    /* Inicio: categorías con su conteo */
+    if (cats) {
+      cats.querySelectorAll('[data-cat]').forEach(function (a) {
+        var n = d.productos.filter(function (p) { return p.cat === a.getAttribute('data-cat'); }).length;
+        var s = a.querySelector('small');
+        if (s) s.textContent = n + (n === 1 ? ' modelo de ejemplo' : ' modelos de ejemplo');
+      });
+    }
+
+    /* Catálogo con filtros */
+    if (grilla) {
+      var filtros = document.getElementById('filtros');
+      var inicial = new URLSearchParams(location.search).get('cat');
+      if (!nombreCat[inicial]) inicial = 'todo';
+      var btns = '<button type="button" data-f="todo">Todo</button>' + d.categorias.map(function (c) {
+        return '<button type="button" data-f="' + esc(c.id) + '">' + esc(c.nombre) + '</button>';
+      }).join('');
+      filtros.innerHTML = btns;
+      function pintar(f) {
+        filtros.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === f ? 'true' : 'false'); });
+        var lista = d.productos.filter(function (p) { return f === 'todo' || p.cat === f; });
+        grilla.innerHTML = lista.length ? lista.map(tarjeta).join('') : '<p class="vacio">No hay modelos en esta categoría todavía.</p>';
+        var cuenta = document.getElementById('cuenta');
+        if (cuenta) cuenta.textContent = lista.length + (lista.length === 1 ? ' modelo' : ' modelos') + (f === 'todo' ? '' : ' en ' + nombreCat[f]);
+      }
+      filtros.addEventListener('click', function (ev) {
+        var b = ev.target.closest('button'); if (!b) return;
+        var f = b.getAttribute('data-f');
+        pintar(f);
+        var u = new URL(location.href);
+        if (f === 'todo') u.searchParams.delete('cat'); else u.searchParams.set('cat', f);
+        history.replaceState(null, '', u);
+      });
+      pintar(inicial);
+    }
+
+    /* Ficha de mueble */
+    if (ficha) {
+      var id = new URLSearchParams(location.search).get('m');
+      var p = d.productos.filter(function (x) { return x.id === id; })[0] || d.productos[0];
+      document.title = p.nombre + ' | Mueblería Bepra';
+      document.getElementById('migaNombre').textContent = p.nombre;
+      var migaCat = document.getElementById('migaCat');
+      migaCat.textContent = nombreCat[p.cat];
+      migaCat.href = 'catalogo.html?cat=' + encodeURIComponent(p.cat);
+      ficha.innerHTML =
+        '<div class="galeria">' + hueco(p.foto, 'alto') +
+        '<div class="min">' + hueco('Detalle 1') + hueco('Detalle 2') + hueco('En el espacio') + '</div></div>' +
+        '<div><span class="etq">' + esc(nombreCat[p.cat]) + ' · ref. ' + esc(p.ref) + '</span>' +
+        '<h1>' + esc(p.nombre) + '</h1><span class="marca-ej">Modelo de ejemplo</span>' +
+        '<p class="lead" style="margin-top:14px">' + esc(p.resumen) + '</p>' +
+        '<table class="tabla"><tbody>' +
+        '<tr><th scope="row">Medidas</th><td><em class="pendiente">' + esc(p.medidas) + '</em></td></tr>' +
+        '<tr><th scope="row">Materiales</th><td><em class="pendiente">' + esc(p.material) + '</em></td></tr>' +
+        '<tr><th scope="row">Variantes</th><td><em class="pendiente">' + esc(p.variantes) + '</em></td></tr>' +
+        '<tr><th scope="row">Precio</th><td><b>' + esc(p.precio) + '</b></td></tr>' +
+        '<tr><th scope="row">Tiempo de entrega</th><td><em class="pendiente">' + esc(p.entrega) + '</em></td></tr>' +
+        '</tbody></table>' +
+        '<form class="form" id="pedir" novalidate>' +
+        '<h2 style="font-size:24px;margin:0">Pedir este modelo</h2>' +
+        '<div class="dos"><div class="campo"><label for="pMedida">Medida o tamaño que busca</label><input id="pMedida" name="medida" autocomplete="off" placeholder="Ej.: cama matrimonial, 2 m de largo"></div>' +
+        '<div class="campo"><label for="pColor">Color o acabado</label><input id="pColor" name="color" autocomplete="off" placeholder="Ej.: madera clara"></div></div>' +
+        '<div class="campo"><label for="pCiudad">Ciudad de entrega</label><input id="pCiudad" name="ciudad" autocomplete="address-level2" placeholder="Ej.: San Cristóbal"></div>' +
+        '<div class="campo"><span style="font-size:14px;font-weight:500">Mensaje que se enviará</span><div class="previa" aria-live="polite"></div></div>' +
+        '<button class="btn wa" type="submit">' + '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>Enviar por WhatsApp</button>' +
+        '<p class="nota">Se abre WhatsApp con el mensaje listo. Las fotos del espacio se pueden adjuntar en el chat.</p>' +
+        '</form></div>';
+      var pedir = document.getElementById('pedir');
+      armarForm(pedir, function () {
+        var l = ['Hola, Bepra. Vi su catálogo y me interesa este modelo:', '- ' + p.nombre + ' (ref. ' + p.ref + ')'];
+        var m = val(pedir, 'medida'), c = val(pedir, 'color'), ci = val(pedir, 'ciudad');
+        if (m) l.push('- Medida: ' + m);
+        if (c) l.push('- Color o acabado: ' + c);
+        l.push('- Ciudad de entrega: ' + (ci || ''));
+        l.push('¿Me pueden indicar precio y tiempo de entrega?');
+        return l;
+      });
+      var otros = document.getElementById('otros');
+      if (otros) {
+        otros.innerHTML = d.productos.filter(function (x) { return x.id !== p.id; }).slice(0, 3).map(tarjeta).join('');
+      }
+    }
+  }).catch(function () {
+    var donde = grilla || ficha;
+    if (donde) donde.innerHTML = '<p class="vacio">No se pudo cargar el catálogo. Recarga la página.</p>';
+  });
+})();

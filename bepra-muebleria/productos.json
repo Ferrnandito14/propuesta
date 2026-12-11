@@ -1,0 +1,90 @@
+{
+  "nota": "Catálogo de la propuesta. Los muebles son de ejemplo: nombre de categoría real (de su Instagram y la ficha), pero medidas, materiales, variantes y precios están por confirmar con Bepra. Cada foto se reemplaza por una de su Instagram con crédito.",
+  "categorias": [
+    {"id": "sofas", "nombre": "Sofás"},
+    {"id": "cuarto", "nombre": "Juegos de cuarto"},
+    {"id": "mesas", "nombre": "Mesas"},
+    {"id": "madera", "nombre": "Revestimientos y puertas"},
+    {"id": "comercial", "nombre": "Hoteles y comercios"}
+  ],
+  "productos": [
+    {
+      "id": "juego-de-cuarto",
+      "ref": "BEP-01",
+      "nombre": "Juego de cuarto",
+      "cat": "cuarto",
+      "resumen": "El mueble por el que más les preguntan en los comentarios. Las piezas que trae el juego están por confirmar con Bepra.",
+      "medidas": "Por confirmar (tamaño de cama y de cada pieza)",
+      "material": "Madera, tipo y acabado por confirmar",
+      "variantes": "Por confirmar (tamaños de cama, colores)",
+      "precio": "A consultar",
+      "entrega": "Por confirmar",
+      "foto": "Juego de cuarto del video donde preguntan el precio"
+    },
+    {
+      "id": "sofa",
+      "ref": "BEP-02",
+      "nombre": "Sofá",
+      "cat": "sofas",
+      "resumen": "Sofá fabricado en su taller. Número de puestos, tela y color por confirmar.",
+      "medidas": "Por confirmar (largo, fondo y alto)",
+      "material": "Estructura y tela por confirmar",
+      "variantes": "Por confirmar (puestos, telas, colores)",
+      "precio": "A consultar",
+      "entrega": "Por confirmar",
+      "foto": "Sofá terminado, de frente y con buena luz"
+    },
+    {
+      "id": "mesa-de-comedor",
+      "ref": "BEP-03",
+      "nombre": "Mesa de comedor",
+      "cat": "mesas",
+      "resumen": "Mesa en madera. Tamaño y número de puestos por confirmar.",
+      "medidas": "Por confirmar (largo, ancho y alto)",
+      "material": "Madera, tipo y acabado por confirmar",
+      "variantes": "Por confirmar (4, 6 u 8 puestos, forma)",
+      "precio": "A consultar",
+      "entrega": "Por confirmar",
+      "foto": "Mesa de comedor completa, vista desde arriba o en ángulo"
+    },
+    {
+      "id": "revestimiento-de-madera",
+      "ref": "BEP-04",
+      "nombre": "Revestimiento de madera",
+      "cat": "madera",
+      "resumen": "Paneles de madera para paredes de sala, cuarto o local. Se cotiza por medida.",
+      "medidas": "Según la pared del cliente",
+      "material": "Madera, tipo y acabado por confirmar",
+      "variantes": "Por confirmar (listones, paneles, tonos)",
+      "precio": "A consultar (por metro, por confirmar)",
+      "entrega": "Por confirmar, incluye instalación por confirmar",
+      "foto": "Pared revestida terminada"
+    },
+    {
+      "id": "puerta-oculta",
+      "ref": "BEP-05",
+      "nombre": "Puerta oculta en madera",
+      "cat": "madera",
+      "resumen": "Puerta que queda integrada en el revestimiento de la pared. Se hace a la medida del vano.",
+      "medidas": "Según el vano del cliente",
+      "material": "Madera, tipo y herrajes por confirmar",
+      "variantes": "Por confirmar",
+      "precio": "A consultar",
+      "entrega": "Por confirmar, incluye instalación por confirmar",
+      "foto": "Puerta oculta cerrada y abierta (dos fotos o un video corto)"
+    },
+    {
+      "id": "mobiliario-comercial",
+      "ref": "BEP-06",
+      "nombre": "Mobiliario para hotel o comercio",
+      "cat": "comercial",
+      "resumen": "Muebles y revestimientos para habitaciones de hotel, recepciones y locales. Se cotiza por proyecto.",
+      "medidas": "Según el proyecto",
+      "material": "Por confirmar según el proyecto",
+      "variantes": "Por proyecto",
+      "precio": "A consultar por proyecto",
+      "entrega": "Por confirmar según el proyecto",
+      "foto": "Proyecto de hotel o comercio terminado (sin personas)"
+    }
+  ]
+}
