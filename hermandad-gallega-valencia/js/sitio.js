@@ -37,7 +37,7 @@
       vi.src=a.getAttribute("href");vi.alt=im?im.alt:"";vp.textContent=a.getAttribute("data-visor");v.classList.add("abierto");vb.focus();
     })});
     vb.addEventListener("click",cerrar);v.addEventListener("click",function(e){if(e.target===v)cerrar()});
-    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&v.classList.contains("abierto"))cerrar()});
+    document.addEventListener("keydown",function(e){if(!v.classList.contains("abierto"))return;if(e.key==="Escape")cerrar();if(e.key==="Tab"){e.preventDefault();vb.focus()}});
   }
 
   /* Formularios que arman el mensaje de WhatsApp (módulo 1) */
