@@ -137,7 +137,7 @@ figure .credito,.credito{font-size:.75rem;color:var(--gris);padding:6px 2px 0}
 @media (max-width:640px){.mosaico{grid-template-columns:repeat(2,1fr)}}
 
 /* Huecos y marcas */
-.hueco{background:repeating-linear-gradient(135deg,#eef2f7 0 12px,#e4eaf2 12px 24px);color:var(--gris);display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/3;font-weight:700;font-size:.95rem;padding:12px;border:2px dashed #b8c4d3}
+.hueco{background:repeating-linear-gradient(135deg,#eef2f7 0 12px,#e4eaf2 12px 24px);color:var(--gris);display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/3;font-weight:700;font-size:.95rem;padding:12px;border:2px dashed #b8c4d3}
 .hueco small{display:block;font-weight:400}
 .marca-ej{display:inline-block;background:#fff4d6;color:#7a5410;border:1px solid #ecd08f;border-radius:6px;font-size:.75rem;font-weight:700;padding:1px 7px;vertical-align:middle;white-space:nowrap}
 .nota{background:#fff4d6;border:1px solid #ecd08f;border-radius:10px;padding:12px 14px;font-size:.92rem;color:#5c4210}

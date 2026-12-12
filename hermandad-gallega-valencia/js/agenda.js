@@ -47,7 +47,7 @@
         '<h3>'+esc(e.t)+'</h3><p class="meta">'+esc(e.cat)+' · '+esc(e.lugar)+'</p>'+
         '<details><summary>Ver ficha</summary><p style="margin-top:8px">'+esc(e.txt)+'</p>'+
         (e.enlace?'<p><a href="'+raiz+e.enlace+'">'+esc(e.enlaceTxt)+'</a></p>':'')+
-        (e.fuente?'<p class="meta">Fuente: <a href="'+e.fuente+'" rel="noopener">noticia en hermandadgallega.net</a></p>':'')+
+        (e.fuente?'<p class="meta">Nota original en la web del club.</p>':'')+
         '</details></div></article>';
     }).join("")||'<p>No hay eventos con ese estado.</p>';
   }
