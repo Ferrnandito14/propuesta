@@ -1,4 +1,7 @@
 /* © 2026 Fernando Romero. Propuesta Odonto Smile Barquisimeto. */
+/* Tipografías locales (licencia SIL Open Font License), subconjunto latino. */
+@font-face{font-family:"Bricolage Grotesque";src:url(fuentes/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Figtree";src:url(fuentes/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{
   --petroleo:#0F3D3E;--petroleo-2:#175556;--tinta:#13201F;--gris:#55615F;--gris-2:#8A9593;
   --crema:#F7F1E6;--papel:#FFFDF8;--sol:#F6C25B;--sol-2:#E9A92C;--menta:#D6EFE6;--verde:#176B48;
@@ -129,6 +132,7 @@ a{color:inherit}
 .pasos li:before{content:counter(p);grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sol);font:700 20px 'Bricolage Grotesque',sans-serif}
 .pasos b{font-size:18px}
 .pasos span{color:var(--gris)}
+.por-conf{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:#7A4E00;background:#FCEBC6;border:1px dashed #C98A12;border-radius:999px;padding:5px 12px}
 .nota-conf{font-size:14px;color:var(--gris);border-left:3px solid var(--sol);padding-left:12px;margin-top:16px}
 @media(min-width:880px){.cuotas-grid .nota-conf{grid-column:2}}
 

@@ -29,10 +29,24 @@ Idea central: cada promoción es una tarjeta con fecha de inicio, fecha de fin y
 Distinto de odontologia-gran-caracas (blanco clínico, Inter, azul): aquí verde petróleo, crema y amarillo de sello, letra Bricolage Grotesque y Figtree.
 Sin web, sin ficha de Google y sin fotos descargables desde la nube: las fotos van como huecos marcados «Foto del negocio».
 Sin promesas médicas. Sin antes y después. Sin datos de pacientes.
+Tipografías alojadas en fuentes/ (Bricolage Grotesque y Figtree, licencia SIL Open Font License), sin llamadas a Google Fonts.
+
+CÓMO CAMBIAR LA PROMOCIÓN DE EJEMPLO POR UNA REAL
+Cada promoción es un <article class="ticket"> con dos fechas en formato AAAA-MM-DD:
+  data-ini = día en que se publica; data-fin = último día en que vale.
+app.js calcula el estado solo: Vigente, Vence pronto (2 días o menos) o Vencida (después de data-fin),
+ordena las vencidas al final y pone las vigentes como opción en el formulario de cita.
+1. En la tarjeta de la portada (class="ticket ticket-hero") y en la primera de #promociones:
+   cambiar data-fin="auto" por la fecha real (ej. data-fin="2027-01-15"); en la de #promociones,
+   también data-ini="auto" por la fecha de publicación. "auto" solo existe para el ejemplo.
+2. Cambiar el título (.ticket-t), el texto (.ticket-d) y el precio ("por confirmar" por el precio real).
+3. Quitar la etiqueta <span class="ejemplo">De ejemplo</span> o "Promoción de ejemplo".
+4. En los dos botones "Quiero esta promoción", poner en data-promo-elegir el mismo título de la tarjeta.
+5. Para agregar otra promoción, copiar un <article class="ticket"> dentro de #listaPromos con sus fechas.
+   Las vencidas pueden quedarse: salen en gris con el sello VENCIDA. Borrarlas cuando ya no sirvan.
 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -175,6 +189,7 @@ Sin promesas médicas. Sin antes y después. Sin datos de pacientes.
     <div>
       <p class="etq">Financiamiento</p>
       <h2>Paga en cuotas con Cashea</h2>
+      <p class="por-conf">Por confirmar qué tratamientos aplican</p>
       <p class="lead">El consultorio anuncia financiamiento con Cashea, la app venezolana de compra en cuotas.</p>
     </div>
     <ol class="pasos">
