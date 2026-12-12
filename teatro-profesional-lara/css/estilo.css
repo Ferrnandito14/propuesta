@@ -258,3 +258,11 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .arch-fila{display:flex;gap:14px;align-items:flex-start}
 .arch-fila p{margin-bottom:.4em}
 .fecha-caja.mas{background:var(--panel);border:1px dashed var(--oro)}
+/* Galería: crédito debajo de la foto */
+.foto.en-galeria{aspect-ratio:auto;background:transparent;border:0;border-radius:0;overflow:visible}
+.foto.en-galeria .ver-foto,.foto.en-galeria > img{display:block;aspect-ratio:1/1;height:auto;border-radius:var(--radio);overflow:hidden;border:1px solid var(--linea)}
+.foto.en-galeria img{aspect-ratio:1/1}
+.foto.en-galeria figcaption{position:static;background:none;padding:6px 2px 0;color:var(--suave);font-size:.74rem;line-height:1.35}
+.foto.en-galeria figcaption a{color:var(--suave)}
+.foto figcaption{pointer-events:none}
+.foto figcaption a{pointer-events:auto}
