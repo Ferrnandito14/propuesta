@@ -27,8 +27,8 @@
 <meta property="og:site_name" content="Propuesta de diseño para Digitaxis">
 <meta name="theme-color" content="#0E0E0E">
 <link rel="icon" href="f/logo.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="fuentes/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- cabecera:fin -->
 <!--
 Notas de la propuesta (11 dic 2026):
@@ -38,9 +38,13 @@ Datos públicos del negocio: 24/7, Caracas y Maiquetía, corporativo, VIP, con m
 Lo demás (flota, rutas, pagos, espera, equipaje) va marcado «por confirmar».
 Módulo de reserva: reserva.js y reserva.css (reutilizables en otras propuestas).
 -->
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="reserva.css">
 <style>
+/* Fuentes alojadas en la carpeta (Barlow y Barlow Condensed, licencia SIL OFL 1.1), subconjunto latino */
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/barlow-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/barlow-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/barlow-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-display:swap;src:url(fuentes/barlow-condensed-800-italic.woff2) format('woff2')}
 :root{
   --negro:#0E0E0E;--carbon:#1A1A1A;--blanco:#FFFFFF;--papel:#F6F4F0;--tinta:#151515;--gris:#5A5A5A;--gris-osc:#A8A8A8;
   --naranja:#FF6A00;--naranja-osc:#A84300;--amarillo:#FFB400;--linea:#E2DED7;
@@ -76,7 +80,7 @@ section{padding:72px 0}
 .franja .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;min-height:42px;padding-top:6px;padding-bottom:6px;text-align:center}
 .franja a{font-weight:600;display:inline-block;padding:4px 2px}
 .franja a:focus-visible{outline-color:#111}
-.estado{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:#111;color:var(--amarillo)}
+.estado{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:#111;color:var(--amarillo)}
 
 /* Cabecera */
 .top{position:sticky;top:0;z-index:40;background:rgba(14,14,14,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--blanco)}
@@ -409,13 +413,13 @@ footer a{color:var(--blanco)}
   <div class="wrap duo">
     <article class="bloque oscuro" id="corporativo">
       <h3>Servicio corporativo</h3>
-      <p>Para empresas que mueven a su gente por Caracas o reciben visitantes en Maiquetía. Pide una cotización y Digitaxis te responde por WhatsApp.</p>
+      <p>Traslados ejecutivos para empresas: personal en Caracas y visitantes que llegan por Maiquetía. La cotización se pide con el formulario y Digitaxis responde por WhatsApp.</p>
       <ul class="lista">
-        <li>Traslados del equipo y de visitantes <span class="marca-ej">Por confirmar</span></li>
+        <li>Traslados del personal y de visitantes <span class="marca-ej">Por confirmar</span></li>
         <li>Facturación a la empresa <span class="marca-ej">Por confirmar</span></li>
         <li>Viajes recurrentes con horario fijo <span class="marca-ej">Por confirmar</span></li>
       </ul>
-      <div class="acciones"><a class="btn btn-naranja" href="#reservar" data-reserva="servicio=Corporativo">Pedir cotización</a></div>
+      <div class="acciones"><a class="btn btn-naranja" href="#reservar" data-reserva="servicio=Corporativo">Solicitar cotización</a></div>
     </article>
     <article class="bloque claro sobre-claro" id="mascotas">
       <h3>Con mascotas</h3>
