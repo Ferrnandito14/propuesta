@@ -244,3 +244,17 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .cita{margin:0 0 18px;padding:18px 22px;border-left:4px solid var(--telon-2);background:var(--panel);border-radius:0 var(--radio) var(--radio) 0}
 .cita p{font-family:var(--titulo);font-size:1.35rem;line-height:1.3;margin-bottom:.5em}
 .cita footer{font-size:.88rem;color:var(--suave)}
+
+/* Afiches y galería con fotos del teatro */
+.foto.en-tarjeta{aspect-ratio:4/5}
+.foto.en-tarjeta img,.foto.en-ficha img{object-fit:contain;object-position:50% 50%}
+.foto.en-heroe img{object-position:50% 50%}
+.foto.en-galeria{aspect-ratio:1/1}
+.foto.en-galeria img{object-position:50% 35%}
+.foto .ver-foto{display:block;height:100%}
+.foto .ver-foto img{transition:transform .3s ease}
+.foto .ver-foto:hover img{transform:scale(1.03)}
+.foto.mini{width:96px;flex:0 0 96px;aspect-ratio:4/5;border-radius:8px}
+.arch-fila{display:flex;gap:14px;align-items:flex-start}
+.arch-fila p{margin-bottom:.4em}
+.fecha-caja.mas{background:var(--panel);border:1px dashed var(--oro)}
