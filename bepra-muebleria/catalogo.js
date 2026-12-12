@@ -43,6 +43,15 @@
     });
   }
 
+  /* Botón flotante de WhatsApp: aparece al bajar, para no tapar la portada */
+  var flota = document.querySelector('.flota');
+  if (flota) {
+    var conPortada = !!document.querySelector('.portada');
+    var revisar = function () { flota.classList.toggle('ver', !conPortada || window.scrollY > window.innerHeight * 0.6); };
+    window.addEventListener('scroll', revisar, {passive: true});
+    revisar();
+  }
+
   /* Aparición suave al bajar */
   var aparecen = document.querySelectorAll('.aparece');
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

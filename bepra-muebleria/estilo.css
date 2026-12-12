@@ -1,4 +1,6 @@
 /* © 2026 Fernando Romero. Propuesta de diseño para Mueblería Bepra. */
+@font-face{font-family:"Fraunces";src:url(fuentes/fraunces-latin.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Inter";src:url(fuentes/inter-latin.woff2) format("woff2");font-weight:400 600;font-display:swap}
 :root{
   --nogal:#3B2A20;--nogal-2:#5A4030;--roble:#B9875A;--arena:#EFE6D8;--lino:#F8F4EC;
   --tinta:#221A15;--roble-osc:#8A5A2E;--gris:#6E6258;--linea:rgba(34,26,21,.14);--verde:#2F5D4A;
@@ -181,6 +183,10 @@ fieldset.campo{border:0;padding:0}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:24px;color:var(--roble)}
 .faq details[open] summary::after{content:"−"}
+.legal{max-width:760px}
+.legal h2{font-size:26px;margin:36px 0 10px}
+.legal p,.legal li{color:var(--gris);margin-bottom:10px}
+.legal ul{padding-left:20px}
 .faq details p{padding:0 0 18px;color:var(--gris);max-width:70ch}
 
 /* Llamada final */
@@ -203,8 +209,10 @@ footer a:hover{text-decoration:underline}
 /* Botón flotante de WhatsApp */
 .flota{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:100px;background:var(--verde);color:#fff;text-decoration:none;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.22)}
 .flota svg{width:20px;height:20px}
+.flota{opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility .25s}
+.flota.ver{opacity:1;visibility:visible;transform:none}
 
 /* Aparición suave */
 .aparece{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .aparece.ver{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aparece{opacity:1;transform:none;transition:none}.cat,.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aparece{opacity:1;transform:none;transition:none}.cat,.btn,.flota{transition:none}}
