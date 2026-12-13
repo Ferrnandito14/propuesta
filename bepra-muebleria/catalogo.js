@@ -115,12 +115,25 @@
   }).then(function (d) {
     var nombreCat = {};
     d.categorias.forEach(function (c) { nombreCat[c.id] = c.nombre; });
+    var F = d.fotos || {};
+
+    /* Foto real con su crédito, o hueco marcado si todavía no hay */
+    function foto(id, clase, textoHueco, eager, corto) {
+      var f = F[id];
+      if (!f) return hueco(textoHueco || 'Foto por confirmar', clase);
+      return '<figure class="foto ' + (clase || '') + '"><img src="f/' + esc(id) + '.webp" alt="' + esc(f.alt) + '"' +
+        (eager ? '' : ' loading="lazy"') + ' decoding="async"' + (f.pos ? ' style="object-position:' + esc(f.pos) + '"' : '') + '>' +
+        '<figcaption><a href="' + esc(f.fuente) + '" target="_blank" rel="noopener"' + (corto ? ' aria-label="Foto: Mueblería Bepra, Instagram ' + esc(f.fecha) + '">Foto: Bepra' : '>Foto: Mueblería Bepra, Instagram ' + esc(f.fecha)) + '</a></figcaption></figure>';
+    }
+    function marca(p) {
+      return p.estado === 'real' ? '<span class="marca-real">De su Instagram</span>' : '<span class="marca-ej">Modelo de ejemplo</span>';
+    }
 
     function tarjeta(p) {
-      return '<article class="prod">' + hueco(p.foto) +
+      return '<article class="prod">' + foto(p.fotos[0], '', p.hueco) +
         '<div class="prod-info"><span class="cat-n">' + esc(nombreCat[p.cat]) + ' · ref. ' + esc(p.ref) + '</span>' +
         '<h3><a href="mueble.html?m=' + encodeURIComponent(p.id) + '" style="text-decoration:none">' + esc(p.nombre) + '</a></h3>' +
-        '<span class="marca-ej">Modelo de ejemplo</span>' +
+        marca(p) +
         '<p>' + esc(p.resumen) + '</p>' +
         '<div class="precio"><span>Precio</span><b>' + esc(p.precio) + '</b></div>' +
         '<div class="prod-acc"><a class="btn linea" href="mueble.html?m=' + encodeURIComponent(p.id) + '">Ver ficha</a>' +
@@ -133,7 +146,7 @@
       cats.querySelectorAll('[data-cat]').forEach(function (a) {
         var n = d.productos.filter(function (p) { return p.cat === a.getAttribute('data-cat'); }).length;
         var s = a.querySelector('small');
-        if (s) s.textContent = n + (n === 1 ? ' modelo de ejemplo' : ' modelos de ejemplo');
+        if (s) s.textContent = n + (n === 1 ? ' modelo' : ' modelos');
       });
     }
 
@@ -179,10 +192,11 @@
       migaCat.textContent = nombreCat[p.cat];
       migaCat.href = 'catalogo.html?cat=' + encodeURIComponent(p.cat);
       ficha.innerHTML =
-        '<div class="galeria">' + hueco(p.foto, 'alto') +
-        '<div class="min">' + hueco('Detalle 1') + hueco('Detalle 2') + hueco('En el espacio') + '</div></div>' +
+        '<div class="galeria">' + foto(p.fotos[0], 'alto', p.hueco, true) +
+        (p.fotos.length > 1 ? '<div class="min">' + p.fotos.slice(1).map(function (x) { return foto(x, '', '', false, true); }).join('') + '</div>' : '') +
+        '<p class="nota">' + (p.estado === 'real' ? 'Más fotos y video de este modelo por confirmar con Bepra.' : 'Foto por confirmar con Bepra.') + '</p></div>' +
         '<div><span class="etq">' + esc(nombreCat[p.cat]) + ' · ref. ' + esc(p.ref) + '</span>' +
-        '<h1>' + esc(p.nombre) + '</h1><span class="marca-ej">Modelo de ejemplo</span>' +
+        '<h1>' + esc(p.nombre) + '</h1>' + marca(p) +
         '<p class="lead" style="margin-top:14px">' + esc(p.resumen) + '</p>' +
         '<table class="tabla"><tbody>' +
         '<tr><th scope="row">Medidas</th><td><em class="pendiente">' + esc(p.medidas) + '</em></td></tr>' +
@@ -217,6 +231,6 @@
     }
   }).catch(function () {
     var donde = grilla || ficha;
-    if (donde) donde.innerHTML = '<p class="vacio">No se pudo cargar el catálogo. Recarga la página.</p>';
+    if (donde) donde.innerHTML = '<p class="vacio">No se pudo cargar el catálogo. Recargue la página.</p>';
   });
 })();

@@ -1,90 +1,135 @@
 {
-  "nota": "Catálogo de la propuesta. Los muebles son de ejemplo: nombre de categoría real (de su Instagram y la ficha), pero medidas, materiales, variantes y precios están por confirmar con Bepra. Cada foto se reemplaza por una de su Instagram con crédito.",
+  "nota": "Catálogo de la propuesta. Los muebles marcados \"real\" salen de publicaciones de Instagram @bepramuebleria (vistas el 12/12/2026), con su foto y su enlace. Los marcados \"ejemplo\" son tipos de trabajo que Bepra hace pero sin foto todavía. Medidas, materiales no publicados, tiempos y precios están por confirmar con Bepra.",
+  "fotos": {
+    "juego-cuarto": {"alt": "Cama con cabecera de listones dorados, mesas de noche y cómoda en blanco", "fuente": "https://www.instagram.com/p/DQo6HX6DYUH/", "fecha": "04/11/2025"},
+    "detalle-cabecera": {"alt": "Detalle de una cabecera tapizada en tela clara con formas redondeadas", "fuente": "https://www.instagram.com/reel/De74UXzpSa0/", "fecha": "25/10/2026"},
+    "juego-sala-gris": {"alt": "Sofá modular blanco en L con cojines y mesa de centro en madera", "fuente": "https://www.instagram.com/p/DOi8QGtjdPj/", "fecha": "13/09/2025"},
+    "juego-sala-blanco": {"alt": "Juego de sala blanco con sofá, sillones y alfombra estampada", "fuente": "https://www.instagram.com/p/DOWPj1wjRv0/", "fecha": "08/09/2025"},
+    "sofa-dorado": {"alt": "Sofá y sillón blancos con estructura dorada en brazos y base", "fuente": "https://www.instagram.com/reel/DOCdZshDbCR/", "fecha": "31/08/2025"},
+    "detalle-sofa-curvo": {"alt": "Sofá curvo tapizado en verde con mesa auxiliar de madera", "fuente": "https://www.instagram.com/reel/DOR1zCuDYGO/", "fecha": "06/09/2025"},
+    "mesas": {"alt": "Mesa de comedor con tapa de vidrio, base de listones de madera y sillones tapizados", "fuente": "https://www.instagram.com/p/DdcUobVmppM/", "fecha": "18/09/2026", "pos": "center 40%"},
+    "sala-comedor": {"alt": "Comedor con mesa de vidrio y sillas tapizadas, junto a una sala", "fuente": "https://www.instagram.com/p/DgTDEacpZyc/", "fecha": "28/11/2026"},
+    "sala-exhibicion": {"alt": "Sala de exhibición de Bepra con el logo en la pared y sillas de comedor", "fuente": "https://www.instagram.com/p/DUROZxWkcPO/", "fecha": "02/02/2026"},
+    "closet-blanco": {"alt": "Clóset a medida en blanco con un módulo iluminado abierto", "fuente": "https://www.instagram.com/reel/DQb1gzfDa3m/", "fecha": "30/10/2025"},
+    "closet-luz": {"alt": "Clóset de piso a techo con vitrina iluminada", "fuente": "https://www.instagram.com/reel/DObedknDTiM/", "fecha": "10/09/2025"},
+    "cocina-detalle": {"alt": "Mesón de cocina claro con luz", "fuente": "https://www.instagram.com/reel/DgOYfBQTMEk/", "fecha": "27/11/2026"}
+  },
   "categorias": [
-    {"id": "sofas", "nombre": "Sofás"},
-    {"id": "cuarto", "nombre": "Juegos de cuarto"},
-    {"id": "mesas", "nombre": "Mesas"},
-    {"id": "madera", "nombre": "Revestimientos y puertas"},
-    {"id": "comercial", "nombre": "Hoteles y comercios"}
+    {"id": "sofas", "nombre": "Salas y sofás", "foto": "juego-sala-blanco"},
+    {"id": "cuarto", "nombre": "Juegos de cuarto", "foto": "juego-cuarto"},
+    {"id": "mesas", "nombre": "Comedores y mesas", "foto": "sala-comedor"},
+    {"id": "closets", "nombre": "Clósets y cocinas", "foto": "closet-luz"},
+    {"id": "madera", "nombre": "Revestimientos y puertas", "hueco": "Pared en madera o puerta oculta"},
+    {"id": "comercial", "nombre": "Hoteles y comercios", "hueco": "Proyecto de hotel o local"}
   ],
   "productos": [
     {
-      "id": "juego-de-cuarto",
-      "ref": "BEP-01",
-      "nombre": "Juego de cuarto",
-      "cat": "cuarto",
-      "resumen": "Juego de cuarto fabricado en nuestro taller. Las piezas que trae el juego están por confirmar con Bepra.",
+      "id": "juego-de-cuarto", "ref": "BEP-01", "estado": "real", "nombre": "Juego de cuarto", "cat": "cuarto",
+      "resumen": "Cama con cabecera de listones dorados, dos mesas de noche y cómoda, en blanco, según las fotos de su Instagram.",
       "medidas": "Por confirmar (tamaño de cama y de cada pieza)",
-      "material": "Madera, tipo y acabado por confirmar",
+      "material": "Por confirmar",
       "variantes": "Por confirmar (tamaños de cama, colores)",
-      "precio": "A consultar",
-      "entrega": "Por confirmar",
-      "foto": "Juego de cuarto de su Instagram"
+      "precio": "A consultar", "entrega": "Por confirmar",
+      "fotos": ["juego-cuarto"]
     },
     {
-      "id": "sofa",
-      "ref": "BEP-02",
-      "nombre": "Sofá",
-      "cat": "sofas",
-      "resumen": "Sofá fabricado en nuestro taller. Número de puestos, tela y color por confirmar.",
-      "medidas": "Por confirmar (largo, fondo y alto)",
-      "material": "Estructura y tela por confirmar",
-      "variantes": "Por confirmar (puestos, telas, colores)",
-      "precio": "A consultar",
-      "entrega": "Por confirmar",
-      "foto": "Sofá terminado, de frente y con buena luz"
+      "id": "sofa-modular", "ref": "BEP-02", "estado": "real", "nombre": "Sofá modular con mesa de centro", "cat": "sofas",
+      "resumen": "Sofá modular en L, en blanco, con cojines y mesa de centro en madera.",
+      "medidas": "Por confirmar (módulos y largo total)",
+      "material": "Tela y estructura por confirmar",
+      "variantes": "Por confirmar (módulos, telas, colores)",
+      "precio": "A consultar", "entrega": "Por confirmar",
+      "fotos": ["juego-sala-gris"]
     },
     {
-      "id": "mesa-de-comedor",
-      "ref": "BEP-03",
-      "nombre": "Mesa de comedor",
-      "cat": "mesas",
-      "resumen": "Mesa en madera. Tamaño y número de puestos por confirmar.",
-      "medidas": "Por confirmar (largo, ancho y alto)",
-      "material": "Madera, tipo y acabado por confirmar",
-      "variantes": "Por confirmar (4, 6 u 8 puestos, forma)",
-      "precio": "A consultar",
-      "entrega": "Por confirmar",
-      "foto": "Mesa de comedor completa, vista desde arriba o en ángulo"
+      "id": "juego-de-sala-blanco", "ref": "BEP-03", "estado": "real", "nombre": "Juego de sala blanco", "cat": "sofas",
+      "resumen": "Sofá y sillones tapizados en blanco.",
+      "medidas": "Por confirmar",
+      "material": "Tela y estructura por confirmar",
+      "variantes": "Por confirmar (piezas del juego, colores)",
+      "precio": "A consultar", "entrega": "Por confirmar",
+      "fotos": ["juego-sala-blanco"]
     },
     {
-      "id": "revestimiento-de-madera",
-      "ref": "BEP-04",
-      "nombre": "Revestimiento de madera",
-      "cat": "madera",
+      "id": "sofa-detalles-dorados", "ref": "BEP-04", "estado": "real", "nombre": "Sofá blanco con detalles dorados", "cat": "sofas",
+      "resumen": "Sofá y sillón blancos con estructura dorada en brazos y base.",
+      "medidas": "Por confirmar",
+      "material": "Tela y acabado dorado por confirmar",
+      "variantes": "Por confirmar",
+      "precio": "A consultar", "entrega": "Por confirmar",
+      "fotos": ["sofa-dorado"]
+    },
+    {
+      "id": "sofa-curvo", "ref": "BEP-05", "estado": "real", "nombre": "Sofá curvo", "cat": "sofas",
+      "resumen": "Sofá de líneas curvas tapizado en verde, con mesa auxiliar de madera.",
+      "medidas": "Por confirmar",
+      "material": "Tela por confirmar; mesa en madera",
+      "variantes": "Por confirmar (colores de tela)",
+      "precio": "A consultar", "entrega": "Por confirmar",
+      "fotos": ["detalle-sofa-curvo"]
+    },
+    {
+      "id": "comedor-de-roble", "ref": "BEP-06", "estado": "real", "nombre": "Comedor con mesa de roble", "cat": "mesas",
+      "resumen": "Mesa en madera de roble con base arquitectónica y sillas tapizadas en tela antifluidos, según su publicación del 11 de diciembre.",
+      "medidas": "Por confirmar (largo y número de puestos)",
+      "material": "Mesa en madera de roble; sillas tapizadas en tela antifluidos",
+      "variantes": "Por confirmar",
+      "precio": "A consultar", "entrega": "Por confirmar",
+      "fotos": [], "hueco": "Comedor de roble de su publicación del 11/12/2026"
+    },
+    {
+      "id": "mesas-de-comedor", "ref": "BEP-07", "estado": "real", "nombre": "Mesas de comedor", "cat": "mesas",
+      "resumen": "Algunas de las mesas que han vendido, con sillas tapizadas y distintas bases.",
+      "medidas": "Por confirmar (número de puestos)",
+      "material": "Por confirmar",
+      "variantes": "Por confirmar (forma, tapa de vidrio o madera)",
+      "precio": "A consultar", "entrega": "Por confirmar",
+      "fotos": ["sala-comedor", "mesas"]
+    },
+    {
+      "id": "closet-a-medida", "ref": "BEP-08", "estado": "real", "nombre": "Clóset a medida", "cat": "closets",
+      "resumen": "Clósets de piso a techo hechos a la medida del espacio, también para espacios reducidos. Uno de ellos lleva vitrina iluminada.",
+      "medidas": "Según el espacio del cliente",
+      "material": "Por confirmar",
+      "variantes": "Por confirmar (puertas, iluminación, colores)",
+      "precio": "A consultar", "entrega": "Por confirmar, incluye instalación por confirmar",
+      "fotos": ["closet-luz", "closet-blanco"]
+    },
+    {
+      "id": "cocina-y-meson", "ref": "BEP-09", "estado": "real", "nombre": "Cocina y mesón", "cat": "closets",
+      "resumen": "Cocinas y mesones a medida, como este mesón claro con luz.",
+      "medidas": "Según el espacio del cliente",
+      "material": "Por confirmar (tipo de mesón)",
+      "variantes": "Por confirmar",
+      "precio": "A consultar", "entrega": "Por confirmar, incluye instalación por confirmar",
+      "fotos": ["cocina-detalle"]
+    },
+    {
+      "id": "revestimiento-de-madera", "ref": "BEP-10", "estado": "ejemplo", "nombre": "Revestimiento de madera", "cat": "madera",
       "resumen": "Paneles de madera para paredes de sala, cuarto o local. Se cotiza por medida.",
       "medidas": "Según la pared del cliente",
       "material": "Madera, tipo y acabado por confirmar",
       "variantes": "Por confirmar (listones, paneles, tonos)",
-      "precio": "A consultar (por metro, por confirmar)",
-      "entrega": "Por confirmar, incluye instalación por confirmar",
-      "foto": "Pared revestida terminada"
+      "precio": "A consultar (por metro, por confirmar)", "entrega": "Por confirmar, incluye instalación por confirmar",
+      "fotos": [], "hueco": "Pared revestida terminada"
     },
     {
-      "id": "puerta-oculta",
-      "ref": "BEP-05",
-      "nombre": "Puerta oculta en madera",
-      "cat": "madera",
+      "id": "puerta-oculta", "ref": "BEP-11", "estado": "ejemplo", "nombre": "Puerta oculta en madera", "cat": "madera",
       "resumen": "Puerta que queda integrada en el revestimiento de la pared. Se hace a la medida del vano.",
       "medidas": "Según el vano del cliente",
       "material": "Madera, tipo y herrajes por confirmar",
       "variantes": "Por confirmar",
-      "precio": "A consultar",
-      "entrega": "Por confirmar, incluye instalación por confirmar",
-      "foto": "Puerta oculta cerrada y abierta (dos fotos o un video corto)"
+      "precio": "A consultar", "entrega": "Por confirmar, incluye instalación por confirmar",
+      "fotos": [], "hueco": "Puerta oculta cerrada y abierta"
     },
     {
-      "id": "mobiliario-comercial",
-      "ref": "BEP-06",
-      "nombre": "Mobiliario para hotel o comercio",
-      "cat": "comercial",
+      "id": "mobiliario-comercial", "ref": "BEP-12", "estado": "ejemplo", "nombre": "Mobiliario para hotel o comercio", "cat": "comercial",
       "resumen": "Muebles y revestimientos para habitaciones de hotel, recepciones y locales. Se cotiza por proyecto.",
       "medidas": "Según el proyecto",
       "material": "Por confirmar según el proyecto",
       "variantes": "Por proyecto",
-      "precio": "A consultar por proyecto",
-      "entrega": "Por confirmar según el proyecto",
-      "foto": "Proyecto de hotel o comercio terminado (sin personas)"
+      "precio": "A consultar por proyecto", "entrega": "Por confirmar según el proyecto",
+      "fotos": [], "hueco": "Proyecto de hotel o comercio terminado (sin personas)"
     }
   ]
 }
