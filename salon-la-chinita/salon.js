@@ -117,12 +117,12 @@
   function mensaje(){
     var tipo=$('#fTipo').value,fecha=fFecha.value,inv=$('#fInvitados').value.trim(),paq=$('#fPaquete').value,nom=$('#fNombre').value.trim();
     var extras=$$('input[name=extra]:checked',form).map(function(c){return c.value});
-    var l=['Hola, quiero cotizar una fiesta en el Salón La Chinita.'];
-    l.push('Tipo de fiesta: '+(tipo||'por definir'));
+    var l=['Hola, quiero cotizar un evento en el Salón La Chinita.'];
+    l.push('Tipo de evento: '+(tipo||'por definir'));
     l.push('Fecha: '+(fecha?largo(deIso(fecha)):'por definir'));
     l.push('Invitados: '+(inv||'por definir'));
     l.push('Paquete: '+(paq||'aún no sé'));
-    if(extras.length)l.push('Quiero sumar: '+extras.join(' y ').toLowerCase());
+    if(extras.length)l.push('Quiero sumar: '+(extras.length>1?extras.slice(0,-1).join(', ')+' y '+extras[extras.length-1]:extras[0]));
     if(nom)l.push('Mi nombre: '+nom);
     l.push('¿Está libre esa fecha y qué incluye?');
     return l.join('\n');
