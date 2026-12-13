@@ -13,15 +13,15 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Digitaxis: traslados 24/7 en Caracas y a Maiquetía">
+<meta property="og:image:alt" content="Digitaxis: traslados 24/7 en Caracas y a Maiquetía. Dos conductores cargan maletas en un vehículo.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TaxiService", "name": "Digitaxis", "description": "Traslados 24/7 en la Gran Caracas y al Aeropuerto de Maiquetía: ejecutivos, corporativos, VIP y con mascota.", "areaServed": "Caracas, Venezuela", "url": "https://ferrnandito14.github.io/propuesta/digitaxis/", "image": "https://ferrnandito14.github.io/propuesta/digitaxis/f/og.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TaxiService", "name": "Digitaxis", "description": "Traslados 24/7 en la Gran Caracas y a los aeropuertos de Maiquetía y Valencia: ejecutivos, corporativos, VIP y con mascota.", "areaServed": "Caracas, Venezuela", "url": "https://ferrnandito14.github.io/propuesta/digitaxis/", "image": "https://ferrnandito14.github.io/propuesta/digitaxis/f/og.jpg"}</script>
 <!-- compartir:fin -->
 <title>Digitaxis | Traslados 24/7 en Caracas y a Maiquetía</title>
-<meta name="description" content="Traslados 24/7 en la Gran Caracas y al Aeropuerto de Maiquetía. Elige fecha, hora y vehículo, y la reserva llega completa por WhatsApp.">
+<meta name="description" content="Traslados 24/7 en la Gran Caracas y a los aeropuertos de Maiquetía y Valencia. Elige fecha, hora y vehículo, y la reserva llega completa por WhatsApp.">
 <!-- cabecera:inicio -->
 <meta property="og:title" content="Digitaxis | Traslados 24/7 en Caracas y a Maiquetía">
-<meta property="og:description" content="Elige fecha, hora y vehículo, y la reserva llega completa por WhatsApp.">
+<meta property="og:description" content="Promoción Caracas ⇄ Maiquetía: sedán desde 30 $, camioneta desde 35 $ y van desde 50 $. Elige fecha, hora y vehículo, y la reserva llega completa por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_VE">
 <meta property="og:site_name" content="Propuesta de diseño para Digitaxis">
@@ -34,7 +34,8 @@
 Notas de la propuesta (11 dic 2026):
 Marca: logo DT negro con órbita sobre fondo naranja (foto de perfil pública de su Linktree). De ahí salen el negro, el naranja y el amarillo.
 Bio del Linktree: «Traslados Ejecutivos en toda la Gran Caracas, Aeropuerto de Maiquetia!». Enlaces: Cotizaciones y presupuestos, Servicios corporativos, Servicios express (todos a WhatsApp).
-Datos públicos del negocio: 24/7, Caracas y Maiquetía, corporativo, VIP, con mascotas; promoción sedán desde 30 $ y camioneta desde 35 $ del 10/12/2026 al 10/01/2027.
+Datos públicos del negocio (Instagram y Linktree, vistos el 12/12/2026): 24/7, Caracas y Maiquetía, Valencia, corporativo, VIP, pet friendly; promoción Caracas-Maiquetía sedán 30 $, camioneta 35 $ y van 50 $ del 10/12/2026 al 10/01/2027; formas de pago.
+Fotos: publicaciones de Instagram de Digitaxis (sedán, camioneta, van, equipaje y uniforme), recortadas.
 Lo demás (flota, rutas, pagos, espera, equipaje) va marcado «por confirmar».
 Módulo de reserva: reserva.js y reserva.css (reutilizables en otras propuestas).
 -->
@@ -205,11 +206,21 @@ footer a{color:var(--blanco)}
 
 /* El formulario toma los colores de la marca */
 .rwa{--rwa-acento:var(--naranja);--rwa-fondo:#fff;--rwa-borde:#8A847B;--rwa-texto:var(--tinta);--rwa-suave:var(--gris)}
+.foto-portada{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#222}
+.foto-portada img,.foto-bloque img{width:100%;height:100%;object-fit:cover}
+.foto-portada figcaption,.foto-bloque figcaption{position:absolute;right:8px;bottom:8px;font-size:12px;background:rgba(0,0,0,.65);color:#eee;padding:2px 8px;border-radius:999px}
+.foto-bloque{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+.vehiculo>img{width:100%;aspect-ratio:950/340;object-fit:cover;background:#ddd}
+@media(min-width:960px){.vehiculos{grid-template-columns:repeat(3,1fr)}}
+.credito{font-size:14px;color:var(--gris);margin-top:12px}
+.incluye{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:8px}
+.incluye li{font-size:15px;padding:4px 12px;border-radius:999px;border:1px solid #3a3a3a;color:#E0E0E0}
+.precio.ancho{grid-column:1/-1}
 </style>
 </head>
 <body>
 <div class="franja" role="region" aria-label="Promoción">
-  <div class="wrap"><span class="estado" data-promo-estado>Vigente</span><span>Promoción: sedán desde 30&nbsp;$ y camioneta desde 35&nbsp;$, <span data-promo-fin>hasta el 10 de enero de 2027</span> (rutas por confirmar).</span><a href="#promocion">Ver detalles</a></div>
+  <div class="wrap"><span class="estado" data-promo-estado>Vigente</span><span>Promoción Caracas ⇄ Maiquetía: sedán desde 30&nbsp;$, camioneta desde 35&nbsp;$ y van desde 50&nbsp;$, <span data-promo-fin>hasta el 10 de enero de 2027</span>.</span><a href="#promocion">Ver detalles</a></div>
 </div>
 
 <header class="top">
@@ -238,12 +249,12 @@ footer a{color:var(--blanco)}
       </div>
       <ul class="datos" aria-label="En resumen">
         <li>Las 24 horas, todos los días</li>
-        <li>Aeropuerto de Maiquetía</li>
+        <li>Aeropuertos de Maiquetía y Valencia</li>
         <li>Corporativo y VIP</li>
         <li>Con mascotas</li>
       </ul>
     </div>
-    <div class="hueco" role="img" aria-label="Espacio para una foto del negocio: un vehículo de la flota"><div><b>Foto del negocio</b>Un vehículo de la flota, de frente o en el aeropuerto</div></div>
+    <figure class="foto-portada"><img src="f/portada.webp" srcset="f/portada-800.webp 800w, f/portada.webp 1200w" sizes="(min-width:900px) 480px, 100vw" alt="Dos conductores de Digitaxis con uniforme cargan maletas en un vehículo" width="1200" height="900" fetchpriority="high"><figcaption>Foto: Digitaxis</figcaption></figure>
   </div>
 </section>
 
@@ -291,17 +302,18 @@ footer a{color:var(--blanco)}
         </div>
 
         <h3 class="paso-t"><i>3</i>El vehículo</h3>
-        <fieldset data-campo data-etiqueta="Vehículo" data-requerido data-error="Elige sedán o camioneta.">
+        <fieldset data-campo data-etiqueta="Vehículo" data-requerido data-error="Elige un vehículo.">
           <legend>Vehículo</legend>
           <div class="rwa-opciones">
-            <label><input type="radio" name="vehiculo" value="Sedán"><span>Sedán<small>Promoción desde 30&nbsp;$, rutas por confirmar</small></span></label>
-            <label><input type="radio" name="vehiculo" value="Camioneta"><span>Camioneta<small>Promoción desde 35&nbsp;$, rutas por confirmar</small></span></label>
+            <label><input type="radio" name="vehiculo" value="Sedán"><span>Sedán<small>Maiquetía desde 30&nbsp;$</small></span></label>
+            <label><input type="radio" name="vehiculo" value="Camioneta"><span>Camioneta<small>Maiquetía desde 35&nbsp;$</small></span></label>
+            <label><input type="radio" name="vehiculo" value="Van"><span>Van<small>Grupos, Maiquetía desde 50&nbsp;$</small></span></label>
           </div>
         </fieldset>
         <div class="rwa-fila">
           <div data-campo data-etiqueta="Pasajeros" data-requerido data-error="Indica cuántas personas viajan." data-unidad="persona|personas">
             <label for="r-pasajeros">Pasajeros</label>
-            <input id="r-pasajeros" name="pasajeros" type="number" inputmode="numeric" min="1" max="12" value="1">
+            <input id="r-pasajeros" name="pasajeros" type="number" inputmode="numeric" min="1" max="20" value="1">
           </div>
           <div data-campo data-etiqueta="Equipaje" data-unidad="maleta|maletas">
             <label for="r-equipaje">Maletas</label>
@@ -348,13 +360,15 @@ footer a{color:var(--blanco)}
     <div>
       <p class="pre" style="color:var(--amarillo);font-weight:600;margin-bottom:10px"><span class="estado" data-promo-estado>Vigente</span></p>
       <h2 class="titulo" id="t-promo">Promoción de temporada</h2>
-      <p class="bajada">Del 10 de diciembre de 2026 al 10 de enero de 2027, publicada por Digitaxis en su Instagram.</p>
+      <p class="bajada">Traslados privados entre Caracas y el Aeropuerto de Maiquetía, de ida o de vuelta, del 10 de diciembre de 2026 al 10 de enero de 2027. La publicó Digitaxis en su Instagram.</p>
+      <ul class="incluye" aria-label="Qué incluye, según la publicación"><li>Conductores profesionales</li><li>Asistencia con el equipaje</li><li>Atención personalizada</li><li>Servicio 24/7</li><li>Reservas anticipadas</li></ul>
       <a class="btn btn-naranja" href="#reservar">Reservar con la promoción</a>
     </div>
     <div class="precios">
       <div class="precio"><p>Sedán</p><p class="monto"><small>desde</small>30 $</p></div>
       <div class="precio"><p>Camioneta</p><p class="monto"><small>desde</small>35 $</p></div>
-      <p class="vigencia"><span data-promo-quedan>Vence el 10 de enero de 2027.</span><span class="marca-ej">Rutas incluidas por confirmar</span></p>
+      <div class="precio ancho"><p>Van para grupos</p><p class="monto"><small>desde</small>50 $</p></div>
+      <p class="vigencia"><span data-promo-quedan>Vence el 10 de enero de 2027.</span></p>
     </div>
   </div>
 </section>
@@ -364,12 +378,12 @@ footer a{color:var(--blanco)}
     <h2 class="titulo" id="t-tarifas">Tarifas</h2>
     <p class="bajada">Solo mostramos los precios que Digitaxis ya publicó. El resto se cotiza por WhatsApp según el recorrido.</p>
     <table class="tabla">
-      <thead><tr><th scope="col">Recorrido</th><th scope="col">Sedán</th><th scope="col">Camioneta</th></tr></thead>
+      <thead><tr><th scope="col">Recorrido</th><th scope="col">Sedán</th><th scope="col">Camioneta</th><th scope="col">Van</th></tr></thead>
       <tbody>
-        <tr><td>Promoción de temporada<small>Hasta el 10 de enero de 2027. Rutas por confirmar.</small></td><td data-label="Sedán">Desde 30&nbsp;$</td><td data-label="Camioneta">Desde 35&nbsp;$</td></tr>
-        <tr><td>Caracas ⇄ Aeropuerto de Maiquetía<small>Tarifa regular por confirmar</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td></tr>
-        <tr><td>Traslados dentro de la Gran Caracas<small>Según el recorrido</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td></tr>
-        <tr><td>Corporativo y VIP<small>Condiciones por confirmar</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td></tr>
+        <tr><td>Caracas ⇄ Aeropuerto de Maiquetía<small>Promoción hasta el 10 de enero de 2027. Tarifa regular por confirmar.</small></td><td data-label="Sedán">Desde 30&nbsp;$</td><td data-label="Camioneta">Desde 35&nbsp;$</td><td data-label="Van">Desde 50&nbsp;$</td></tr>
+        <tr><td>Caracas ⇄ Aeropuerto de Valencia (Arturo Michelena)<small>Lo ofrecen en su Instagram</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
+        <tr><td>Traslados dentro de la Gran Caracas<small>Según el recorrido</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
+        <tr><td>Corporativo y VIP<small>Según el itinerario</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
       </tbody>
     </table>
     <p class="pie-tabla">Con las tarifas de Digitaxis, esta tabla se completa y el formulario puede mostrar el precio antes de enviar.</p>
@@ -379,30 +393,35 @@ footer a{color:var(--blanco)}
 <section id="vehiculos" aria-labelledby="t-vehiculos" style="padding-top:0">
   <div class="wrap">
     <h2 class="titulo" id="t-vehiculos">Vehículos</h2>
-    <p class="bajada">Sedán y camioneta, los dos de la promoción. Otros vehículos, modelos y capacidad por confirmar con Digitaxis.</p>
+    <p class="bajada">Sedán, camioneta y van, los tres de la promoción. Modelos, pasajeros y maletas por confirmar con Digitaxis.</p>
     <div class="vehiculos">
       <article class="vehiculo">
-        <div class="hueco" role="img" aria-label="Espacio para una foto del negocio: sedán de la flota"><div><b>Foto del negocio</b>Sedán de la flota</div></div>
-        <div class="t"><h3>Sedán</h3><p>Para traslados en la ciudad y al aeropuerto. Pasajeros y maletas: por confirmar.</p><p class="desde">Promoción desde 30 $</p></div>
+        <img src="f/sedan.webp" alt="Sedán plateado de Digitaxis" width="950" height="340" loading="lazy">
+        <div class="t"><h3>Sedán</h3><p>Para traslados en la ciudad y al aeropuerto. Pasajeros y maletas: por confirmar.</p><p class="desde">A Maiquetía desde 30&nbsp;$</p></div>
       </article>
       <article class="vehiculo">
-        <div class="hueco" role="img" aria-label="Espacio para una foto del negocio: camioneta de la flota"><div><b>Foto del negocio</b>Camioneta de la flota</div></div>
-        <div class="t"><h3>Camioneta</h3><p>Más espacio para grupos y equipaje. Pasajeros y maletas: por confirmar.</p><p class="desde">Promoción desde 35 $</p></div>
+        <img src="f/camioneta.webp" alt="Camioneta plateada de Digitaxis" width="950" height="340" loading="lazy">
+        <div class="t"><h3>Camioneta</h3><p>Más espacio para pasajeros y equipaje. Pasajeros y maletas: por confirmar.</p><p class="desde">A Maiquetía desde 35&nbsp;$</p></div>
+      </article>
+      <article class="vehiculo">
+        <img src="f/van.webp" alt="Van plateada de Digitaxis" width="950" height="340" loading="lazy">
+        <div class="t"><h3>Van</h3><p>Para grupos. Pasajeros y maletas: por confirmar.</p><p class="desde">A Maiquetía desde 50&nbsp;$</p></div>
       </article>
     </div>
+    <p class="credito">Fotos: Digitaxis, de sus publicaciones en Instagram.</p>
   </div>
 </section>
 
 <section id="servicios" aria-labelledby="t-servicios">
   <div class="wrap">
     <h2 class="titulo" id="t-servicios">Servicios</h2>
-    <p class="bajada">Traslados ejecutivos en toda la Gran Caracas y al Aeropuerto de Maiquetía, a cualquier hora.</p>
+    <p class="bajada">Traslados ejecutivos en toda la Gran Caracas y a los aeropuertos de Maiquetía y Valencia, a cualquier hora.</p>
     <div class="servicios">
-      <article class="serv"><h3>Aeropuerto</h3><p>Ida y vuelta entre Caracas y Maiquetía, de día o de madrugada.</p><a class="mas" href="#reservar" data-reserva="servicio=Aeropuerto">Reservar aeropuerto</a></article>
+      <article class="serv"><h3>Aeropuerto</h3><p>Ida y vuelta entre Caracas y Maiquetía, de día o de madrugada. También al Aeropuerto Arturo Michelena de Valencia.</p><a class="mas" href="#reservar" data-reserva="servicio=Aeropuerto">Reservar aeropuerto</a></article>
       <article class="serv"><h3>Ciudad</h3><p>Traslados dentro de la Gran Caracas, a cualquier hora.</p><a class="mas" href="#reservar" data-reserva="servicio=Ciudad">Reservar en la ciudad</a></article>
-      <article class="serv"><h3>Corporativo</h3><p>Traslados para el equipo y los visitantes de tu empresa.</p><a class="mas" href="#corporativo">Ver servicio corporativo</a></article>
+      <article class="serv"><h3>Corporativo</h3><p>Movilidad para el personal y los visitantes de una empresa, planificada por itinerario.</p><a class="mas" href="#corporativo">Ver servicio corporativo</a></article>
       <article class="serv"><h3>VIP</h3><p>Traslado ejecutivo. Qué incluye: por confirmar.</p><a class="mas" href="#reservar" data-reserva="servicio=VIP">Reservar VIP</a></article>
-      <article class="serv"><h3>Con mascotas</h3><p>Tu mascota viaja contigo. Avísalo al reservar.</p><a class="mas" href="#mascotas">Cómo viajan</a></article>
+      <article class="serv"><h3>Con mascotas</h3><p>Digitaxis es pet friendly. Avísalo al reservar.</p><a class="mas" href="#mascotas">Cómo viajan</a></article>
       <article class="serv"><h3>Express</h3><p>Detalles del servicio express por confirmar.</p><a class="mas" href="#reservar">Pedir un traslado</a></article>
     </div>
   </div>
@@ -413,17 +432,21 @@ footer a{color:var(--blanco)}
   <div class="wrap duo">
     <article class="bloque oscuro" id="corporativo">
       <h3>Servicio corporativo</h3>
-      <p>Traslados ejecutivos para empresas: personal en Caracas y visitantes que llegan por Maiquetía. La cotización se pide con el formulario y Digitaxis responde por WhatsApp.</p>
+      <p>Movilidad corporativa para el personal y los visitantes de una empresa. La cotización se pide con el formulario y Digitaxis responde por WhatsApp.</p>
+      <figure class="foto-bloque"><img src="f/uniforme.webp" alt="Conductor de Digitaxis de espaldas, con el uniforme de la marca" width="1200" height="675" loading="lazy"><figcaption>Foto: Digitaxis</figcaption></figure>
       <ul class="lista">
-        <li>Traslados del personal y de visitantes <span class="marca-ej">Por confirmar</span></li>
+        <li>Conductores identificados y vehículos verificados</li>
+        <li>Planificación por itinerario</li>
+        <li>Conductores con uniforme y fichas técnicas</li>
+        <li>Seguimiento antes, durante y después del traslado</li>
+        <li>Hidratación a bordo en viajes fuera de Caracas</li>
         <li>Facturación a la empresa <span class="marca-ej">Por confirmar</span></li>
-        <li>Viajes recurrentes con horario fijo <span class="marca-ej">Por confirmar</span></li>
       </ul>
       <div class="acciones"><a class="btn btn-naranja" href="#reservar" data-reserva="servicio=Corporativo">Solicitar cotización</a></div>
     </article>
     <article class="bloque claro sobre-claro" id="mascotas">
       <h3>Con mascotas</h3>
-      <p>Digitaxis lleva mascotas. Al reservar, marca «Sí» en mascota y cuéntanos tamaño y si va en transportadora.</p>
+      <p>Digitaxis es pet friendly. Al reservar, marca «Sí» en mascota y cuéntanos tamaño y si va en transportadora. Condiciones por confirmar.</p>
       <div class="hueco" role="img" aria-label="Espacio para una foto del negocio: una mascota en un traslado"><div><b>Foto del negocio</b>Una mascota en un traslado de Digitaxis</div></div>
       <div class="acciones"><a class="btn btn-borde" href="#reservar" data-reserva="mascota=Sí">Reservar con mascota</a></div>
     </article>
@@ -435,10 +458,10 @@ footer a{color:var(--blanco)}
     <h2 class="titulo" id="t-preguntas">Preguntas frecuentes</h2>
     <div class="faq">
       <details><summary>¿Atienden de madrugada?</summary><p>Sí. Digitaxis trabaja las 24 horas, todos los días.</p></details>
-      <details><summary>¿Cómo se paga?</summary><p>Formas de pago por confirmar con Digitaxis.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Transferencia, pago móvil, divisas, Zelle, PayPal y Airtm, según sus publicaciones. Otras formas, por confirmar.</p></details>
       <details><summary>¿Me esperan si el vuelo se retrasa?</summary><p>Tiempo de espera por confirmar. Si vienes en avión, pon el número de vuelo al reservar.</p></details>
-      <details><summary>¿Cuántas maletas caben?</summary><p>Por confirmar según el vehículo. Si llevas mucho equipaje, elige camioneta e indícalo en el comentario.</p></details>
-      <details><summary>¿Hacen viajes fuera de Caracas?</summary><p>Por confirmar. Escríbelo en el comentario y Digitaxis te responde.</p></details>
+      <details><summary>¿Cuántas maletas caben?</summary><p>Por confirmar según el vehículo. Si llevas mucho equipaje, elige camioneta o van e indícalo en el comentario.</p></details>
+      <details><summary>¿Hacen viajes fuera de Caracas?</summary><p>Sí. Ofrecen, por ejemplo, traslados entre Caracas y el Aeropuerto Arturo Michelena de Valencia. Para otros destinos, escríbelo en el comentario.</p></details>
       <details><summary>¿La reserva queda confirmada al enviar el mensaje?</summary><p>No. El mensaje lleva todos los datos del traslado y Digitaxis te responde por WhatsApp.</p></details>
     </div>
   </div>
@@ -448,8 +471,8 @@ footer a{color:var(--blanco)}
 <footer>
   <div class="wrap">
     <a class="logo" href="#inicio"><img src="f/logo.webp" alt="" width="38" height="38">Digitaxis</a>
-    <p>Traslados 24/7 en la Gran Caracas y al Aeropuerto de Maiquetía. Instagram: <a href="https://www.instagram.com/digitaxis/" rel="noopener">@digitaxis</a></p>
-    <p>Logo tomado del perfil público de Digitaxis. Las fotos de la flota están pendientes.</p>
+    <p>Traslados 24/7 en la Gran Caracas y a los aeropuertos de Maiquetía y Valencia. Instagram: <a href="https://www.instagram.com/digitaxis/" rel="noopener">@digitaxis</a></p>
+    <p>Logo y fotos: Digitaxis, de su perfil y sus publicaciones públicas en Instagram.</p>
     <p class="aviso-prop">Propuesta de diseño de Fernando Romero, preparada con información y fotos públicas del negocio. No es el sitio oficial.</p>
   </div>
 </footer>
