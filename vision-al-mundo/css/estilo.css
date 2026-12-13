@@ -61,6 +61,7 @@ p+p{margin-top:12px}
 .franja a{flex:none;display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--tinta);font-size:14.5px;padding:6px 12px;border-radius:999px;background:var(--papel);border:1px solid rgba(233,162,59,.4);white-space:nowrap}
 .franja a b{font-weight:700}
 .franja a[hidden]{display:none}
+@media (min-width:1000px){.franja-in{flex-wrap:wrap;overflow:visible}}
 
 /* Botones y etiquetas */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--tinta);color:#fff;font:600 16px 'Inter',sans-serif;text-decoration:none;border:2px solid var(--tinta);cursor:pointer}

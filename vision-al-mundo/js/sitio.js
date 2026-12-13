@@ -103,8 +103,9 @@
       f.title = v.querySelector('.vt').textContent;
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
       f.allowFullscreen = true;
-      f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+      f.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:18px';
       v.replaceWith(f);
+      f.focus();
     });
   });
 })();
