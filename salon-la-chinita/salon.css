@@ -220,3 +220,17 @@ button.hueco:hover{border-color:var(--oro2)}
 .portada-foto .hueco{min-height:0}
 .llegar .hueco{aspect-ratio:4/3;min-height:0}
 .mosaico .hueco{aspect-ratio:16/10;min-height:0}
+
+/* Fotos reales del salón */
+.marca-logo{height:54px;width:auto}
+.pie-logo{height:64px;width:auto;margin:0 auto 12px}
+.hueco.foto{border:0;background:#2a1430;padding:0}
+.hueco.foto::before{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(20,8,22,.78),rgba(20,8,22,0));z-index:0;pointer-events:none}
+.hueco.foto figcaption,.hueco.foto .hueco-pie{margin:16px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.hueco-visor.foto{background:#000;aspect-ratio:auto;height:min(78vh,640px)}
+.hueco-visor img{object-fit:contain}
+.creditos{max-width:560px;margin:14px auto;font-size:13px;text-align:left}
+.creditos summary{cursor:pointer;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center}
+.creditos ul{padding-left:18px;margin:6px 0 0}
+.creditos li{margin:2px 0}
+.creditos a{padding:6px 0}

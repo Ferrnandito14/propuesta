@@ -51,8 +51,10 @@
   /* Visor de fotos (abre el hueco o la foto en grande) */
   var visor=$('#visor'),grupo=[],pos=0;
   function pintarVisor(){
-    var el=grupo[pos],pie=el.querySelector('.hueco-pie,figcaption');
+    var el=grupo[pos],pie=el.querySelector('.hueco-pie,figcaption'),img=el.querySelector('img'),vi=$('#visorImg');
     $('#visorPie').textContent=pie?pie.textContent:'';
+    if(img){vi.src=img.currentSrc||img.src;vi.alt=img.alt;vi.hidden=false;}else{vi.removeAttribute('src');vi.alt='';vi.hidden=true;}
+    $('#visorTag').hidden=!!img;$('.hueco-visor').classList.toggle('foto',!!img);
     $('#visorCont').textContent=(pos+1)+' de '+grupo.length;
   }
   $$('.galeria button.hueco').forEach(function(b){
