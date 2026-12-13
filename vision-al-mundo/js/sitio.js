@@ -19,6 +19,12 @@
     });
   }
 
+  // Franja: se ocultan los avisos cuya fecha ya pasó (hora de Caracas)
+  var hoy = new Date(Date.now() - 4 * 3600 * 1000).toISOString().slice(0, 10);
+  document.querySelectorAll('.franja a[data-fin]').forEach(function (a) {
+    if (a.getAttribute('data-fin') < hoy) a.hidden = true;
+  });
+
   // Filtros del calendario
   var filtros = document.querySelectorAll('.filtros button');
   var fichas = document.querySelectorAll('.ficha[data-tipo]');

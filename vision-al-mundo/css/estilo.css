@@ -60,6 +60,7 @@ p+p{margin-top:12px}
 .franja-tit{flex:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5A12}
 .franja a{flex:none;display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--tinta);font-size:14.5px;padding:6px 12px;border-radius:999px;background:var(--papel);border:1px solid rgba(233,162,59,.4);white-space:nowrap}
 .franja a b{font-weight:700}
+.franja a[hidden]{display:none}
 
 /* Botones y etiquetas */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--tinta);color:#fff;font:600 16px 'Inter',sans-serif;text-decoration:none;border:2px solid var(--tinta);cursor:pointer}
@@ -189,3 +190,15 @@ p+p{margin-top:12px}
 .wa-flot{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border-radius:999px;background:#177A42;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .wa-flot svg{width:22px;height:22px}
 @media (max-width:420px){.wa-flot span{display:none}.wa-flot{padding:0 15px}}
+
+/* Fotos de la iglesia (Instagram @visionalmundo) */
+.foto{margin:0;display:flex;flex-direction:column;gap:8px}
+.foto img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radio);background:#DCE3EF}
+.foto figcaption{font-size:13px;color:var(--gris)}
+.foto figcaption a{color:inherit}
+.foto.alta img{aspect-ratio:4/5}
+.foto.natural img{aspect-ratio:auto;max-width:440px}
+.foto.mini-foto img{aspect-ratio:16/10}
+.hero .foto img{aspect-ratio:4/5;max-height:72vh;background:#22304D}
+.hero .foto figcaption,.sec.oscura .foto figcaption{color:#AEB8CF}
+@media (min-width:900px){.hero .foto{justify-self:end;width:min(100%,440px)}}
