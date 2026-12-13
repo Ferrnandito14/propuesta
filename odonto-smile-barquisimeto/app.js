@@ -16,7 +16,7 @@
   /* 1. Promociones: fechas de ejemplo relativas a hoy, estado y orden */
   var vigentes=[];
   $$('.ticket').forEach(function(t){
-    var fin=t.dataset.fin==='auto'?sumar(6):leer(t.dataset.fin);
+    var fin=t.dataset.fin==='auto'?sumar(6):t.dataset.fin==='pasada'?sumar(-1):leer(t.dataset.fin);
     var ini=t.dataset.ini==='auto'?sumar(-1):(t.dataset.ini?leer(t.dataset.ini):null);
     var ff=$('[data-fecha-fin]',t),fi=$('[data-fecha-ini]',t);
     if(ff)ff.textContent=t.classList.contains('ticket-hero')?corta(fin):larga(fin);

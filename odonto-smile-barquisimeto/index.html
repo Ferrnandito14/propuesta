@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="copyright" content="© 2026 Fernando Romero. Todos los derechos reservados.">
 <title>Odonto Smile Barquisimeto | Promociones con fecha y citas</title>
-<meta name="description" content="Consultorio odontológico en Barquisimeto. Cada promoción dice hasta cuándo vale. Pide tu cita por WhatsApp.">
+<meta name="description" content="Consultorio odontológico en el C.C. Santiago Plaza, Barquisimeto. Cada promoción dice hasta cuándo vale. Pide tu cita por WhatsApp.">
 <meta property="og:title" content="Odonto Smile Barquisimeto | Promociones con fecha y citas">
 <meta property="og:description" content="Cada promoción dice hasta cuándo vale. Ortodoncia, implantes y pago en cuotas con Cashea. Pide tu cita por WhatsApp.">
 <meta property="og:type" content="website">
@@ -27,13 +27,16 @@ Notas de diseño (propuesta 06, 11 dic 2026):
 Problema que resuelve: en Instagram la promoción de ortodoncia del 12/10 decía «solo por esta semana» y la gente sigue preguntando cuál era la semana.
 Idea central: cada promoción es una tarjeta con fecha de inicio, fecha de fin y estado calculado (Vigente, Vence pronto, Vencida). Lo vigente va arriba; lo vencido queda abajo, en gris, para que nadie pida una oferta que ya pasó.
 Distinto de odontologia-gran-caracas (blanco clínico, Inter, azul): aquí verde petróleo, crema y amarillo de sello, letra Bricolage Grotesque y Figtree.
-Sin web, sin ficha de Google y sin fotos descargables desde la nube: las fotos van como huecos marcados «Foto del negocio».
+Sin web ni ficha de Google. Fotos y datos de su Instagram @odontosmilebqto, revisado el 12/12/2026 (material de la sesión local, con fuente en cada foto).
+Fotos usadas: cepillos de ortodoncia (publicación DKsl78xR5_F, 9/6/2025, solo manos), autoclave (reel DYyFCmluLrM, 26/5/2026, recortado sin el texto),
+logo recortado de su anuncio de ortodoncia del 9/7/2026 (DalqEq6vPWX, sin la cara de la modelo). Lo que falta va como hueco «Foto del negocio».
 Sin promesas médicas. Sin antes y después. Sin datos de pacientes.
 Tipografías alojadas en fuentes/ (Bricolage Grotesque y Figtree, licencia SIL Open Font License), sin llamadas a Google Fonts.
 
 CÓMO CAMBIAR LA PROMOCIÓN DE EJEMPLO POR UNA REAL
 Cada promoción es un <article class="ticket"> con dos fechas en formato AAAA-MM-DD:
   data-ini = día en que se publica; data-fin = último día en que vale.
+  Si una promoción ya terminó y su anuncio no tenía fecha de fin, se pone data-fin="pasada".
 app.js calcula el estado solo: Vigente, Vence pronto (2 días o menos) o Vencida (después de data-fin),
 ordena las vencidas al final y pone las vigentes como opción en el formulario de cita.
 1. En la tarjeta de la portada (class="ticket ticket-hero") y en la primera de #promociones:
@@ -56,7 +59,7 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
 <header class="barra">
   <div class="wrap barra-in">
     <a class="marca" href="#inicio" aria-label="Odonto Smile Barquisimeto, inicio">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0F3D3E"/><path d="M11 22c3 6 15 6 18 0" stroke="#F6C25B" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>
+      <img class="marca-logo" src="f/logo.webp" alt="" width="44" height="38">
       <span>Odonto Smile <small>Barquisimeto</small></span>
     </a>
     <nav aria-label="Secciones">
@@ -139,11 +142,26 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
           <span class="ejemplo real">Publicada en su Instagram</span>
         </div>
         <h3 class="ticket-t">Ortodoncia superior e inferior</h3>
-        <p class="ticket-d">Incluía panorámica y fotos. Financiamiento con Cashea. El anuncio decía «solo por esta semana».</p>
+        <p class="ticket-d">Incluía panorámica digital y sesión de fotos. Se podía pagar con Cashea. El anuncio decía «solo por esta semana».</p>
         <dl class="ticket-datos">
           <div><dt>Publicada</dt><dd>12 de octubre</dd></div>
           <div><dt>Vence</dt><dd>«Esta semana» <small>(fecha exacta por confirmar)</small></dd></div>
           <div><dt>Precio</dt><dd>70 $</dd></div>
+        </dl>
+        <p class="sello-q" data-quedan></p>
+      </article>
+
+      <article class="ticket" data-ini="2026-07-09" data-fin="pasada">
+        <div class="ticket-top">
+          <span class="estado" data-estado>Vencida</span>
+          <span class="ejemplo real">Publicada en su Instagram</span>
+        </div>
+        <h3 class="ticket-t">Instalación de ortodoncia con Cashea</h3>
+        <p class="ticket-d">La instalación incluía ortodoncia superior e inferior, consulta de valoración, tarjeta de citas y panorámica dental. Con Cashea, la inicial iba del 20 % al 60 % según el nivel.</p>
+        <dl class="ticket-datos">
+          <div><dt>Publicada</dt><dd>9 de julio</dd></div>
+          <div><dt>Vence</dt><dd>Sin fecha en el anuncio</dd></div>
+          <div><dt>Precio</dt><dd>No aparece en el anuncio</dd></div>
         </dl>
         <p class="sello-q" data-quedan></p>
       </article>
@@ -159,9 +177,9 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
     <p class="lead">Explicaciones cortas para que llegues a la consulta sabiendo qué preguntar. El plan y el precio de cada caso los define el especialista después de revisarte.</p>
     <div class="trats">
       <article class="trat">
-        <div class="hueco hueco-c"><span>Foto del negocio</span><small>Ortodoncia en el consultorio, sin pacientes identificables</small></div>
+        <figure class="foto foto-c"><img src="f/cepillos-ortodoncia.webp" alt="Estuches de cepillos de ortodoncia de colores sobre el mostrador del consultorio" width="900" height="1125" loading="lazy"><figcaption>Foto: <a href="https://www.instagram.com/p/DKsl78xR5_F/" target="_blank" rel="noopener">Instagram @odontosmilebqto</a></figcaption></figure>
         <h3>Ortodoncia</h3>
-        <p>Corrige la posición de los dientes y la mordida. El tipo de aparato lo indica el especialista según tu caso. La primera consulta suele incluir estudios, como la radiografía panorámica y fotos, para planificar el tratamiento.</p>
+        <p>Corrige la posición de los dientes y la mordida. El tipo de aparato lo indica el especialista según tu caso. En sus promociones, la instalación ha incluido consulta de valoración y panorámica dental.</p>
         <p class="precio">Precio regular: por confirmar</p>
         <a class="mas" href="#cita" data-trat-elegir="Ortodoncia">Pedir cita de ortodoncia</a>
       </article>
@@ -173,10 +191,12 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
         <a class="mas" href="#cita" data-trat-elegir="Implantes">Pedir cita de implantes</a>
       </article>
       <article class="trat trat-vacio">
-        <div class="hueco hueco-c"><span>Foto del negocio</span><small>Consultorio</small></div>
+        <div class="hueco hueco-c"><span>Foto del negocio</span><small>Sala de atención con el sillón</small></div>
         <h3>Otros tratamientos</h3>
-        <p>El consultorio anuncia más tratamientos además de ortodoncia e implantes. La lista completa queda por confirmar con ellos.</p>
-        <p class="precio">Lista por confirmar</p>
+        <ul class="otros">
+          <li>Limpieza</li><li>Resinas</li><li>Extracciones, incluidas cordales</li><li>Tratamiento de conducto</li><li>Prótesis</li>
+        </ul>
+        <p class="precio">Precios: por confirmar</p>
         <a class="mas" href="#cita" data-trat-elegir="Otro tratamiento">Preguntar por otro tratamiento</a>
       </article>
     </div>
@@ -189,15 +209,15 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
     <div>
       <p class="etq">Financiamiento</p>
       <h2>Paga en cuotas con Cashea</h2>
-      <p class="por-conf">Por confirmar qué tratamientos aplican</p>
-      <p class="lead">El consultorio anuncia financiamiento con Cashea, la app venezolana de compra en cuotas.</p>
+      <p class="lead">El consultorio anuncia que puedes pagar tus tratamientos en cuotas con Cashea, la app venezolana de compra en cuotas.</p>
+      <p class="fuente">Fuente: publicación de su Instagram del 13 de octubre de 2025.</p>
     </div>
     <ol class="pasos">
       <li><b>Tienes la app de Cashea</b><span>Con tu cuenta activa y un monto disponible.</span></li>
-      <li><b>Pagas una parte al inicio</b><span>La inicial y el número de cuotas los define Cashea según tu cuenta.</span></li>
+      <li><b>Pagas una parte al inicio</b><span>La inicial depende de tu nivel en Cashea. En sus promociones la han anunciado desde 0 % hasta 60 %.</span></li>
       <li><b>El resto, en cuotas</b><span>Las pagas desde la app, en las fechas que te indica.</span></li>
     </ol>
-    <p class="nota-conf">Qué tratamientos entran y las condiciones exactas: por confirmar con el consultorio.</p>
+    <p class="nota-conf">Las condiciones de cada momento (inicial por nivel y número de cuotas): por confirmar con el consultorio.</p>
   </div>
 </section>
 
@@ -208,8 +228,8 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
     <h2>Varios especialistas, un mismo local</h2>
     <p class="lead">Aquí van las fotos del consultorio y del equipo, solo con su permiso. En la propuesta no ponemos nombres.</p>
     <div class="equipo">
-      <div class="hueco"><span>Foto del negocio</span><small>Fachada o entrada del local en el centro comercial</small></div>
-      <div class="hueco"><span>Foto del negocio</span><small>Sala de atención con el sillón</small></div>
+      <figure class="foto"><img src="f/esterilizacion.webp" alt="Autoclave de esterilización del consultorio con la puerta abierta" width="640" height="440" loading="lazy"><figcaption>Esterilización del instrumental. Foto: <a href="https://www.instagram.com/reel/DYyFCmluLrM/" target="_blank" rel="noopener">Instagram @odontosmilebqto</a></figcaption></figure>
+      <div class="hueco"><span>Foto del negocio</span><small>Fachada o entrada del local en Santiago Plaza</small></div>
       <div class="hueco"><span>Foto del negocio</span><small>Especialista de ortodoncia (con permiso)</small></div>
       <div class="hueco"><span>Foto del negocio</span><small>Especialista de implantes (con permiso)</small></div>
     </div>
@@ -229,6 +249,7 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
         <div class="opciones" data-grupo="trat">
           <button type="button" aria-pressed="false" data-v="Ortodoncia">Ortodoncia</button>
           <button type="button" aria-pressed="false" data-v="Implantes">Implantes</button>
+          <button type="button" aria-pressed="false" data-v="Limpieza">Limpieza</button>
           <button type="button" aria-pressed="false" data-v="Otro tratamiento">Otro</button>
           <button type="button" aria-pressed="false" data-v="Una evaluación, no sé qué necesito">No sé, quiero una evaluación</button>
         </div>
@@ -285,16 +306,18 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
   <div class="wrap llegar-grid">
     <div>
       <p class="etq">Cómo llegar</p>
-      <h2>En un centro comercial de Barquisimeto</h2>
+      <h2>En el C.C. Santiago Plaza, Barquisimeto</h2>
       <dl class="llegar-datos">
-        <div><dt>Centro comercial</dt><dd>Nombre por confirmar</dd></div>
-        <div><dt>Local</dt><dd>Número y piso por confirmar</dd></div>
+        <div><dt>Centro comercial</dt><dd>C.C. Santiago Plaza</dd></div>
+        <div><dt>Local</dt><dd>1-11</dd></div>
+        <div><dt>Referencia</dt><dd>Carrera 19, esquina calle 14</dd></div>
         <div><dt>Horario</dt><dd>Por confirmar</dd></div>
         <div><dt>Contacto</dt><dd>WhatsApp (el número lo pone el consultorio)</dd></div>
       </dl>
+      <p class="fuente">Fuente: biografía y publicaciones de su Instagram.</p>
       <p class="nota-conf">Nota de la propuesta: conviene crear la ficha de Google del consultorio para que salga en Maps con su ubicación, horario y reseñas.</p>
     </div>
-    <div class="hueco hueco-mapa"><span>Mapa</span><small>Se agrega cuando el consultorio confirme la ubicación o cree su ficha de Google</small></div>
+    <div class="mapa-caja"><p><b>C.C. Santiago Plaza</b><br>Local 1-11 · Carrera 19 con calle 14<br>Barquisimeto, Lara</p><a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=C.C.%20Santiago%20Plaza%2C%20carrera%2019%20con%20calle%2014%2C%20Barquisimeto" target="_blank" rel="noopener">Abrir en Google Maps</a><small>El mapa con el pin exacto se agrega cuando el consultorio cree su ficha de Google.</small></div>
   </div>
 </section>
 
@@ -312,11 +335,15 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
       </details>
       <details>
         <summary>¿Qué incluía la promoción de ortodoncia de octubre?</summary>
-        <p>Ortodoncia superior e inferior por 70 $, con panorámica y fotos, y opción de pago con Cashea. Ya venció. Si quieres saber si habrá otra parecida, escríbele al consultorio.</p>
+        <p>Ortodoncia superior e inferior por 70 $, con panorámica digital y sesión de fotos, y opción de pago con Cashea. Ya venció. Si quieres saber si habrá otra parecida, escríbele al consultorio.</p>
       </details>
       <details>
         <summary>¿Puedo pagar en cuotas?</summary>
-        <p>El consultorio anuncia financiamiento con Cashea. Qué tratamientos entran y las condiciones están por confirmar.</p>
+        <p>Sí. El consultorio anuncia que sus tratamientos se pueden pagar en cuotas con Cashea. La inicial depende de tu nivel en la app.</p>
+      </details>
+      <details>
+        <summary>¿Dónde están?</summary>
+        <p>En el C.C. Santiago Plaza, local 1-11, carrera 19 esquina calle 14, Barquisimeto.</p>
       </details>
       <details>
         <summary>¿Necesito cita?</summary>

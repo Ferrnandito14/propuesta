@@ -200,3 +200,18 @@ details p{color:var(--gris);padding-bottom:16px;max-width:60ch}
 .flota{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 8px 22px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}
 .flota.ver{opacity:1;transform:none;pointer-events:auto;visibility:visible}
 @media(prefers-reduced-motion:reduce){.flota{transition:none}}
+
+/* Fotos del negocio con crédito */
+.foto{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--crema)}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+.foto figcaption{position:absolute;left:8px;right:8px;bottom:8px;font-size:12px;line-height:1.3;color:#fff;background:rgba(19,32,31,.72);border-radius:10px;padding:6px 10px}
+.foto figcaption a{color:#F6D48C;display:inline-block;padding:4px 0}
+.trat .foto-c{height:260px;margin-bottom:6px}
+.equipo .foto{aspect-ratio:3/4}
+.marca-logo{width:44px;height:38px;border-radius:8px;background:#000;object-fit:contain;flex:none}
+.otros{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0 6px}
+.otros li{font-size:14px;border:1px solid var(--linea);border-radius:999px;padding:4px 12px;background:var(--crema)}
+.fuente{font-size:13px;color:var(--gris);margin-top:10px}
+.mapa-caja{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.mapa-caja p{font-size:17px;line-height:1.45}
+.mapa-caja small{color:var(--gris);font-size:13px}
