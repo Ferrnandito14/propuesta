@@ -1,0 +1,4 @@
+Fuentes alojadas en la propia carpeta (subconjunto latino, formato WOFF2):
+- Fraunces (Undercase Type), licencia SIL Open Font License 1.1.
+- Inter (Rasmus Andersson), licencia SIL Open Font License 1.1.
+Descargadas de Google Fonts para no depender de servidores externos.
