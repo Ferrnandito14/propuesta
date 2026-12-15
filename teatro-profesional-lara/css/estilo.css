@@ -266,3 +266,6 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .foto.en-galeria figcaption a{color:var(--suave)}
 .foto figcaption{pointer-events:none}
 .foto figcaption a{pointer-events:auto}
+
+/* Pulido 14/12/2026 */
+[hidden]{display:none!important}

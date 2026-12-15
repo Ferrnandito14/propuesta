@@ -84,4 +84,8 @@
   document.querySelectorAll(".franja [data-fecha]").forEach(function (el) {
     if (hoy > dia(el.getAttribute("data-fecha"))) el.closest(".franja").hidden = true;
   });
+
+  // Textos que cambian después de una función
+  document.querySelectorAll("[data-hasta]").forEach(function (el) { el.hidden = hoy > dia(el.getAttribute("data-hasta")); });
+  document.querySelectorAll("[data-desde]").forEach(function (el) { el.hidden = hoy < dia(el.getAttribute("data-desde")); });
 })();
