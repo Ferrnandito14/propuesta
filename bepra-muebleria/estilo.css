@@ -238,3 +238,8 @@ footer a:hover{text-decoration:underline}
 .ig a{display:block;border-radius:var(--radio);overflow:hidden}
 .ig .foto{transition:transform .3s}
 .ig a:hover .foto{transform:scale(1.03)}
+
+/* Pulido 14/12/2026 */
+.hueco{border:0;background:#EADFD0}
+.hueco svg{display:none}
+.hueco.oscuro{background:#3D2C21}
