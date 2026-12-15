@@ -215,3 +215,11 @@ details p{color:var(--gris);padding-bottom:16px;max-width:60ch}
 .mapa-caja{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .mapa-caja p{font-size:17px;line-height:1.45}
 .mapa-caja small{color:var(--gris);font-size:13px}
+
+/* Pulido 14/12/2026 */
+.subr{background:none}
+
+/* Pulido 14/12/2026 */
+.hueco{border:0!important;background:#E5EFEC!important;color:#33524F}
+.hueco svg{display:none}
+.hero .hueco{background:rgba(255,255,255,.07)!important;color:#C9D8D6}
