@@ -224,3 +224,7 @@ footer.site .aviso{border-top:1px solid rgba(255,255,255,.18);margin-top:28px;pa
 .wa-flota:hover{color:#fff;background:#176f3c}
 @media (max-width:560px){.wa-flota span{display:none}.wa-flota{padding:14px}}
 .oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Pulido 14/12/2026 */
+.hueco{border:0;background:#E7EDF6}
+.hueco svg{display:none}
