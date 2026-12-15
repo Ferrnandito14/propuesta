@@ -266,3 +266,113 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .foto.en-galeria figcaption a{color:var(--suave)}
 .foto figcaption{pointer-events:none}
 .foto figcaption a{pointer-events:auto}
+
+/* ===== Estilo propio del teatro (15/12/2026): cartel, programa de mano y boleto ===== */
+:root{--radio:2px;--papel:#f1e4cf;--tinta:#2a1a14}
+/* Botones rectos, como un boleto; secundarios como enlace subrayado */
+.btn{border-radius:2px;letter-spacing:.04em}
+.btn:hover{transform:none}
+.btn-telon{background:var(--telon);color:#fff}
+.btn-telon:hover{background:#7a1324;color:#fff}
+.enlace{color:var(--oro-2);font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.enlace:hover{color:#fff}
+.acciones{align-items:center;gap:22px}
+nav.menu a{border-radius:2px}
+.filtros button{border-radius:2px}
+.franja .f-et{border-radius:2px}
+.menu-btn{border-radius:2px}
+/* Sin adornos de plantilla */
+.datos-rapidos li::before,.lista-check li::before{content:"–"}
+.sec-alt{border:0}
+.cab-pag{border-bottom:0}
+/* Héroe: el afiche manda, sin telón rayado ni velo */
+.heroe{background:#0e0809;border:0}
+.heroe::before{display:none}
+.heroe .wrap{padding-bottom:0;gap:24px}
+@media(min-width:900px){.heroe .wrap{grid-template-columns:1fr minmax(0,500px);align-items:end;padding-top:40px}}
+.heroe-txt{padding-bottom:56px}
+.heroe h1{font-size:clamp(3.4rem,12vw,8.4rem);line-height:.88;margin-bottom:.25em}
+.estreno-fecha{color:var(--oro-2);font-weight:600;font-size:1.05rem;margin-bottom:10px}
+.estreno-fecha .cuenta{display:inline;border:0;background:none;padding:0;margin:0}
+.estreno-fecha .cuenta b,.estreno-fecha .cuenta span{font:inherit;color:inherit}
+.por-conf{color:var(--suave);font-size:.95rem}
+.foto.en-heroe{border:0;border-radius:0;box-shadow:none;aspect-ratio:auto;max-height:none;background:none;overflow:visible}
+@media(min-width:900px){.foto.en-heroe{max-width:500px}}
+.foto.en-heroe figcaption{position:static;background:none;color:var(--suave);padding:6px 0 10px}
+.foto.en-heroe figcaption a{color:var(--suave)}
+/* Programa: funciones en lista con la fecha grande */
+.programa{padding:72px 0 56px}
+.nota-sec{color:var(--suave)}
+.funciones-lista{list-style:none;margin:26px 0 22px;padding:0;border-top:1px solid var(--linea)}
+.fila{display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--linea)}
+@media(min-width:700px){.fila{grid-template-columns:110px minmax(0,1fr) auto;gap:28px}}
+.fila .dia{margin:0;font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--suave);line-height:1}
+.fila .dia b{display:block;font:700 2.9rem var(--titulo);color:var(--texto);letter-spacing:0}
+@media(min-width:700px){.fila .dia b{font-size:3.8rem}}
+.fila h3{font-size:1.6rem;margin:2px 0 4px}
+.fila h3 a{color:var(--texto);text-decoration:none}
+.fila h3 a:hover{color:var(--oro-2)}
+.fila-txt p{color:var(--suave);margin:0;font-size:.95rem}
+.fila>.btn,.fila>.enlace{grid-column:2}
+@media(min-width:700px){.fila>.btn,.fila>.enlace{grid-column:auto}}
+.fila[data-estado="pasada"] .dia b{color:var(--suave)}
+.sello{background:none!important;border:0!important;padding:0;border-radius:0;letter-spacing:.06em;font-size:.76rem}
+.sello::before{width:7px;height:7px}
+/* Boleto: la reserva como una entrada con perforación */
+.boleto-sec{background:var(--telon);padding:56px 0}
+.boleto{position:relative;background:var(--papel);color:var(--tinta);padding:34px 28px 30px;max-width:980px;margin:0 auto;
+  -webkit-mask:radial-gradient(circle 14px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 14px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+@media(min-width:760px){.boleto{padding:40px 52px}}
+.boleto h2{color:var(--tinta)}
+.boleto .pasos{margin:8px 0 26px;gap:0;border-top:2px dashed rgba(42,26,20,.35)}
+.boleto .pasos li{background:none;border:0;border-radius:0;padding:18px 0 0}
+@media(min-width:760px){.boleto .pasos li{padding:20px 24px 0 0}.boleto .pasos li+li{padding-left:24px;border-left:2px dashed rgba(42,26,20,.25)}}
+.boleto .pasos li::before{width:auto;height:auto;background:none;border-radius:0;display:block;color:var(--telon);font:700 2.4rem var(--titulo);margin-bottom:4px;line-height:1}
+.boleto .pasos h3{color:var(--tinta)}
+.boleto .pasos p{color:#5a4334}
+.boleto .btn-oro{background:var(--telon);color:#fff}
+.boleto .btn-oro:hover{background:#7a1324}
+/* En escena: fotos de borde a borde */
+.escena{padding:72px 0 40px;background:#0e0809}
+.escena .galeria{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 14px}
+.escena .foto.en-galeria{border:0;display:flex;flex-direction:column}
+.escena .foto.en-galeria .ver-foto{border:0;border-radius:0;aspect-ratio:4/5;height:auto;overflow:hidden}
+.escena .foto.en-galeria img{aspect-ratio:auto;width:100%;height:100%;object-fit:cover}
+.escena .foto.en-galeria figcaption{padding:6px 16px 0;font-size:.72rem}
+@media(max-width:759px){.escena .galeria{grid-template-columns:1fr 1fr}.escena .galeria .foto:first-child{grid-column:span 2}.escena .galeria .foto:first-child .ver-foto{aspect-ratio:4/3}.escena .foto.en-galeria figcaption{padding:4px 10px 0;font-size:.68rem}}
+/* Público: una frase, sin fichas de números */
+.publico{padding:80px 0;text-align:center}
+.publico h2{font-size:clamp(2.2rem,6vw,4rem)}
+.publico .lead{margin:0 auto 1em}
+/* Escuela: papel de programa de mano */
+.escuela-sec{background:var(--papel);color:var(--tinta);padding:72px 0}
+.escuela-sec h2{color:var(--tinta)}
+.escuela-sec .lead{color:#5a4334}
+.escuela-sec .enlace{color:#7a1324}
+.hueco{border:0;border-radius:0;background:#e3cfb3;color:#6b5240}
+.hueco::before{display:none}
+.hueco b{color:#7a1324}
+/* Tarjetas de la cartelera y fichas: sin caja */
+.obra{background:none;border:0;border-radius:0;overflow:visible}
+.obra-cuerpo{padding:14px 0 0}
+.foto,.foto img{border-radius:0}
+.foto.en-tarjeta{border:0}
+.foto.en-tarjeta figcaption,.foto.en-ficha figcaption{position:static;background:none;color:var(--suave);padding:6px 0 0}
+.foto.en-tarjeta figcaption a,.foto.en-ficha figcaption a{color:var(--suave)}
+.foto.en-tarjeta,.foto.en-ficha{overflow:visible;background:none;border:0}
+.pasos li::before{border-radius:0}
+.fecha-caja{border-radius:0}
+.cita{border-radius:0;background:none;padding:6px 0 6px 22px}
+.tabla-datos{border-radius:0;background:none;padding:0;border:0;border-top:1px solid var(--linea);padding-top:16px}
+.form{border-radius:0}
+.cifra div{border-radius:0}
+/* Botón flotante sin tapar el afiche */
+.flota{border-radius:2px}
+.foto.en-tarjeta{aspect-ratio:auto}
+.foto.en-tarjeta img{aspect-ratio:4/5;object-fit:contain;background:#0c0708}
+.funciones li{background:none;border:0;border-radius:0;border-bottom:1px solid var(--linea);padding:14px 0}
+.funciones li:first-child{border-top:1px solid var(--linea)}
+.cuenta{border:0;background:none;padding:0;border-radius:0}
+.vacio{border:0;border-left:3px solid var(--linea);border-radius:0;padding:6px 0 6px 16px}
+.fecha-caja.mas{background:none}
