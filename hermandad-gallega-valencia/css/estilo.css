@@ -295,3 +295,13 @@ footer.site .fuentes{font-size:.82rem;color:#aebbc7;max-width:90ch}
 .noticia .ver a{text-decoration:none;font-weight:500}
 .noticia .mini img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:var(--piedra-2)}
 @media (max-width:760px){.noticia{grid-template-columns:1fr}.noticia .mini{max-width:320px;grid-row:2}}
+.tira.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tira.tres a{aspect-ratio:4/3}
+@media (max-width:640px){.tira.tres{grid-template-columns:1fr}.tira.tres a{aspect-ratio:16/10}}
+.grid>.tarjeta:not(:has(img)){order:2}
+@media (max-width:640px){
+  .franja .wrap{flex-wrap:nowrap;gap:8px}
+  .franja a.todo{display:none}
+  .franja a:first-of-type{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .franja b{flex:none}
+}
