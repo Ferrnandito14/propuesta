@@ -249,3 +249,26 @@ blockquote.tarj p:first-child{font-family:'Bricolage Grotesque',sans-serif;font-
 .palabra{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(52px,11vw,152px);line-height:.88;letter-spacing:-.05em;color:var(--sol-claro);max-width:11ch;margin-top:6px}
 .sec.blanca .cifra{color:var(--tinta)}
 .sec.oscura .btn.sol{color:var(--tinta)}
+/* Pantallas muy estrechas o con zoom alto */
+h1,h2,.palabra,.cifra{overflow-wrap:anywhere}
+.lado>*,.rej>*,.hero-in>*,.fichas>*{min-width:0}
+blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:14px;color:var(--gris)}
+@media (min-width:960px){.hero-foto{max-width:400px}}
+@media (max-width:360px){
+  .marca small{display:none}
+  .ficha{grid-template-columns:1fr}
+  .fecha{height:auto;flex-direction:row;gap:6px;justify-content:flex-start;padding:6px 10px;width:max-content}
+  .horas{grid-template-columns:repeat(3,1fr)}
+  .programa li{grid-template-columns:1fr}
+  .hero h1{font-size:40px}
+}
+@media (max-width:360px){
+  .mosaico{grid-template-columns:1fr}
+  .mosaico .foto:first-child{grid-row:auto}
+  .mini dl{grid-template-columns:1fr}
+  .mini dd{overflow-wrap:anywhere}
+}
+@media (max-width:280px){
+  .marca span{display:none}
+  .menu-btn{padding:0 10px}
+}
