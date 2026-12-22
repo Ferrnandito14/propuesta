@@ -61,6 +61,26 @@
       "alt": "Mesón de cocina claro con luz",
       "fuente": "https://www.instagram.com/reel/DgOYfBQTMEk/",
       "fecha": "27/11/2026"
+    },
+    "comedor-base-estriada": {
+      "alt": "Mesa de comedor con base de madera estriada, copas servidas y sillas tapizadas en claro",
+      "fuente": "https://www.instagram.com/p/DhGBlkhpUFo/",
+      "fecha": "18/12/2026"
+    },
+    "comedor-silla": {
+      "alt": "Silla de madera con respaldo ovalado y asiento tapizado en claro, junto a la mesa",
+      "fuente": "https://www.instagram.com/p/DhGBlkhpUFo/",
+      "fecha": "18/12/2026"
+    },
+    "comedor-copas": {
+      "alt": "Detalle de la mesa de madera servida con platos, individuales y copas",
+      "fuente": "https://www.instagram.com/p/DhGBlkhpUFo/",
+      "fecha": "18/12/2026"
+    },
+    "silla-respaldo-alto": {
+      "alt": "Silla tapizada en blanco con respaldo alto y remate dorado",
+      "fuente": "https://www.instagram.com/p/DhLjNf5kfsu/",
+      "fecha": "20/12/2026"
     }
   },
   "categorias": [
@@ -216,6 +236,46 @@
       ],
       "amb": [
         "sala"
+      ]
+    },
+    {
+      "id": "comedor-base-estriada",
+      "ref": "BEP-13",
+      "estado": "real",
+      "nombre": "Comedor de base estriada",
+      "cat": "mesas",
+      "amb": [
+        "comedor"
+      ],
+      "resumen": "Mesa con base de madera estriada y sillas de madera con asiento tapizado. Lo publicamos como disponible el 18 de diciembre.",
+      "medidas": "Por confirmar (largo y número de puestos)",
+      "material": "Madera; asientos tapizados",
+      "variantes": "Por confirmar",
+      "precio": "A consultar",
+      "entrega": "Por confirmar",
+      "fotos": [
+        "comedor-base-estriada",
+        "comedor-silla",
+        "comedor-copas"
+      ]
+    },
+    {
+      "id": "silla-cedro",
+      "ref": "BEP-14",
+      "estado": "real",
+      "nombre": "Silla de cedro macizo",
+      "cat": "mesas",
+      "amb": [
+        "comedor"
+      ],
+      "resumen": "Silla de respaldo alto tapizada, con remate dorado, de un comedor hecho a medida en cedro macizo.",
+      "medidas": "Por confirmar",
+      "material": "Cedro macizo; tapizado claro",
+      "variantes": "Por confirmar (tela y acabado)",
+      "precio": "A consultar",
+      "entrega": "Por confirmar",
+      "fotos": [
+        "silla-respaldo-alto"
       ]
     },
     {

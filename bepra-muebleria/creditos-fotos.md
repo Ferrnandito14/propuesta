@@ -1,6 +1,6 @@
 # Créditos de las fotos
 
-Todas las fotos son de Mueblería Bepra, tomadas de su Instagram público @bepramuebleria (vistas el 12/12/2026) para esta propuesta. En la web, cada foto lleva su crédito y enlace a la publicación. Recortes: cocina, cabecera, mesas y sala-comedor se recortaron para quitar el texto sobreimpreso; en la cocina también se quitó una mano al borde.
+Todas las fotos son de Mueblería Bepra, tomadas de su Instagram público @bepramuebleria (vistas el 12 y el 22/12/2026) para esta propuesta. En la web, cada foto lleva su crédito y enlace a la publicación. Recortes: cocina, cabecera, mesas y sala-comedor se recortaron para quitar el texto sobreimpreso; en la cocina también se quitó una mano al borde.
 
 | Archivo | Qué muestra | Publicación | Fecha |
 |---|---|---|---|
@@ -16,6 +16,10 @@ Todas las fotos son de Mueblería Bepra, tomadas de su Instagram público @bepra
 | f/closet-blanco.webp | Clóset a medida en blanco con un módulo iluminado abierto | https://www.instagram.com/reel/DQb1gzfDa3m/ | 30/10/2025 |
 | f/closet-luz.webp | Clóset de piso a techo con vitrina iluminada | https://www.instagram.com/reel/DObedknDTiM/ | 10/09/2025 |
 | f/cocina-detalle.webp | Mesón de cocina claro con luz | https://www.instagram.com/reel/DgOYfBQTMEk/ | 27/11/2026 |
+| f/comedor-base-estriada.webp | Mesa de comedor con base de madera estriada, copas servidas y sillas tapizadas en claro | https://www.instagram.com/p/DhGBlkhpUFo/ | 18/12/2026 |
+| f/comedor-silla.webp | Silla de madera con respaldo ovalado y asiento tapizado en claro, junto a la mesa | https://www.instagram.com/p/DhGBlkhpUFo/ | 18/12/2026 |
+| f/comedor-copas.webp | Detalle de la mesa de madera servida con platos, individuales y copas | https://www.instagram.com/p/DhGBlkhpUFo/ | 18/12/2026 |
+| f/silla-respaldo-alto.webp | Silla tapizada en blanco con respaldo alto y remate dorado | https://www.instagram.com/p/DhLjNf5kfsu/ | 20/12/2026 |
 | f/og.jpg | Tarjeta para redes con la foto del juego de cuarto | https://www.instagram.com/p/DQo6HX6DYUH/ | 04/11/2025 |
 
 Fuentes tipográficas: ver `fuentes/LEEME.txt`.
