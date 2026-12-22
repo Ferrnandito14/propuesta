@@ -285,3 +285,13 @@ footer.site .fuentes{font-size:.82rem;color:#aebbc7;max-width:90ch}
 @media print{.wa-flota,.franja,.aviso-top{display:none}}
 .tira a,.foto-r{background:var(--piedra-2)}
 .portada-foto .ctrl{top:14px;bottom:auto}
+/* Noticias en lista */
+.noticias{border-top:1px solid var(--tinta)}
+.noticia{display:grid;grid-template-columns:170px minmax(0,1fr) 220px;gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--linea);align-items:start}
+.noticia .cuando{margin:0;color:var(--azul);font-weight:500;font-size:.92rem}
+.noticia h3{margin:0 0 .35em}
+.noticia .texto p{color:var(--gris);margin:0 0 .4em}
+.noticia .ver{font-size:.92rem}
+.noticia .ver a{text-decoration:none;font-weight:500}
+.noticia .mini img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:var(--piedra-2)}
+@media (max-width:760px){.noticia{grid-template-columns:1fr}.noticia .mini{max-width:320px;grid-row:2}}
