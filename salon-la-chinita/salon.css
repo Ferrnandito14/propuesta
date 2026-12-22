@@ -227,3 +227,8 @@ button.foto{cursor:zoom-in;aspect-ratio:3/4}
 }
 @media(max-width:480px){.calendario{padding:14px}.cal-dias,.cal-grid{gap:3px}.cal-grid button,.cal-grid span{min-height:44px}}
 @media(max-width:360px){.cal-grid button,.cal-grid span{min-height:38px}}
+
+/* Cierre de calidad: prueba social tras la galería, descripción de cada plan */
+.resena{margin:28px 0 0;font:500 clamp(18px,2.2vw,22px)/1.45 var(--f-titulo);color:var(--suave);max-width:52ch}
+.resena b{color:var(--texto)}
+.plan p{color:var(--suave);margin:-4px 0 18px}
