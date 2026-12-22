@@ -1,12 +1,14 @@
 /* © 2026 Fernando Romero. Propuesta de diseño para el Salón de Fiesta La Chinita. */
 /* Fuentes alojadas en la carpeta (SIL Open Font License, ver fuentes/LICENCIA-*.txt) */
-@font-face{font-family:"Fraunces";src:url(fuentes/fraunces-wght.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Quicksand";src:url(fuentes/quicksand-wght.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Great Vibes";src:url(fuentes/greatvibes-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter";src:url(fuentes/inter-wght.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 :root{
-  --vino:#3B1E3F;--vino2:#52294F;--oro:#E2B866;--oro2:#C99A3E;--rosa:#F4DDD6;
-  --crema:#FBF6EF;--papel:#FFFFFF;--tinta:#2A1A2B;--gris:#6B5E68;--linea:#E8DDD6;
-  --radio:18px;--sombra:0 10px 30px rgba(59,30,63,.12);
-  --titulo:"Fraunces",Georgia,"Times New Roman",serif;--texto:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* Paleta sacada de sus fotos y su logo: noche índigo de sus montajes, violeta de las luces, champán de sus tortas, fucsia de sus luces y el blanco del logo */
+  --vino:#15104A;--vino2:#2B1F86;--oro:#EDCF8E;--oro2:#B8237A;--rosa:#E9E4FA;--fucsia:#B8237A;--fucsia-claro:#F59BCB;
+  --crema:#F6F4FC;--papel:#FFFFFF;--tinta:#17132E;--gris:#55506B;--linea:#DCD6EE;
+  --radio:18px;--sombra:0 10px 30px rgba(21,16,74,.12);
+  --titulo:"Quicksand",system-ui,-apple-system,"Segoe UI",sans-serif;--texto:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--script:"Great Vibes","Brush Script MT",cursive;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -22,7 +24,7 @@ a{color:inherit}
 .saltar:focus{left:8px}
 
 /* Cabecera */
-.cabecera{position:sticky;top:0;z-index:50;background:rgba(59,30,63,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.cabecera{position:sticky;top:0;z-index:50;background:rgba(21,16,74,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
 .cabecera-in{max-width:1160px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
 .marca-sello{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--oro);color:var(--vino);font:700 22px/1 var(--titulo)}
@@ -34,7 +36,7 @@ a{color:inherit}
 .menu a{text-decoration:none;padding:12px 12px;border-radius:999px;font-weight:600;font-size:15px}
 .menu a:hover{background:rgba(255,255,255,.1)}
 .menu .menu-cta{background:var(--oro);color:var(--vino)}
-.menu .menu-cta:hover{background:#ecc77e}
+.menu .menu-cta:hover{background:#F4DCA8}
 @media(max-width:820px){
   .menu-btn{display:block}
   .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--vino);padding:8px 16px 16px;gap:2px}
@@ -46,14 +48,14 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font:600 16px/1.2 var(--texto);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .12s ease,background .2s}
 .btn:active{transform:scale(.97)}
 .btn-oro{background:var(--oro);color:var(--vino)}
-.btn-oro:hover{background:#ecc77e}
+.btn-oro:hover{background:#F4DCA8}
 .btn-claro{background:transparent;border-color:currentColor}
 .btn-grande{width:100%;min-height:56px;font-size:18px}
 .botones{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 
 /* Portada */
 .portada{background:radial-gradient(120% 90% at 0% 0%,var(--vino2),var(--vino) 60%);color:#fff;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:56px max(16px,calc((100vw - 1160px)/2)) 84px}
-.antetitulo{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7A5410;margin-bottom:10px}
+.antetitulo{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8E1652;margin-bottom:10px}
 .portada .antetitulo,.bloque-oscuro .antetitulo{color:var(--oro)}
 .portada h1{font-size:clamp(44px,8vw,84px);margin-bottom:.25em}
 .portada h1 span{color:var(--oro);font-style:italic}
@@ -74,11 +76,11 @@ a{color:inherit}
 }
 
 /* Huecos de foto */
-.hueco{position:relative;margin:0;border-radius:var(--radio);overflow:hidden;min-height:180px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:var(--vino);text-align:left;font:inherit;border:2px dashed rgba(59,30,63,.28);
-  background:repeating-linear-gradient(135deg,rgba(226,184,102,.16) 0 14px,rgba(226,184,102,.04) 14px 28px),linear-gradient(160deg,#fff,var(--rosa))}
+.hueco{position:relative;margin:0;border-radius:var(--radio);overflow:hidden;min-height:180px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:var(--vino);text-align:left;font:inherit;border:2px dashed rgba(21,16,74,.28);
+  background:repeating-linear-gradient(135deg,rgba(237,207,142,.16) 0 14px,rgba(237,207,142,.04) 14px 28px),linear-gradient(160deg,#fff,var(--rosa))}
 .hueco-tag{position:absolute;top:12px;left:12px;background:var(--vino);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;padding:4px 10px;border-radius:999px}
 .hueco figcaption,.hueco-pie{font:600 15px/1.35 var(--texto);max-width:30ch}
-.portada .hueco,.hueco-oscuro{color:#fff;border-color:rgba(255,255,255,.35);background:repeating-linear-gradient(135deg,rgba(226,184,102,.18) 0 14px,rgba(226,184,102,.05) 14px 28px),linear-gradient(160deg,var(--vino2),#2a1430)}
+.portada .hueco,.hueco-oscuro{color:#fff;border-color:rgba(255,255,255,.35);background:repeating-linear-gradient(135deg,rgba(237,207,142,.18) 0 14px,rgba(237,207,142,.05) 14px 28px),linear-gradient(160deg,var(--vino2),#0E0A33)}
 .portada .hueco-tag,.hueco-oscuro .hueco-tag{background:var(--oro);color:var(--vino)}
 .hueco-alto{min-height:100%}
 button.hueco{cursor:zoom-in;width:100%}
@@ -91,8 +93,8 @@ button.hueco:hover{border-color:var(--oro2)}
 .bloque-oscuro{background:var(--vino);color:#fff}
 .bloque-oscuro .bloque-cab p:last-child{color:rgba(255,255,255,.8)}
 .bloque-crema{background:var(--papel)}
-.pc{display:inline-block;font-size:.82em;font-weight:600;background:#FFF1CC;color:#7A5410;padding:1px 8px;border-radius:999px;white-space:nowrap}
-.bloque-oscuro .pc{background:rgba(226,184,102,.2);color:var(--oro)}
+.pc{display:inline-block;font-size:.82em;font-weight:600;background:#FBE4F0;color:#8E1652;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.bloque-oscuro .pc{background:rgba(237,207,142,.2);color:var(--oro)}
 
 /* Pestañas y galería */
 .pestanas{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scrollbar-width:none}
@@ -108,7 +110,7 @@ button.hueco:hover{border-color:var(--oro2)}
 
 /* Paquetes */
 .paquetes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.paquete{background:rgba(255,255,255,.06);border:1px solid rgba(226,184,102,.35);border-radius:24px;padding:28px;display:flex;flex-direction:column}
+.paquete{background:rgba(255,255,255,.06);border:1px solid rgba(237,207,142,.35);border-radius:24px;padding:28px;display:flex;flex-direction:column}
 .paquete h3{font-size:30px;color:var(--oro)}
 .precio{font-size:17px}
 .paquete ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
@@ -126,7 +128,7 @@ button.hueco:hover{border-color:var(--oro2)}
 @media(max-width:720px){.datos{grid-template-columns:1fr 1fr}.mosaico{grid-template-columns:1fr}}
 
 /* Calendario */
-.aviso-ejemplo{background:#FFF1CC;color:#5C3F08;border-radius:12px;padding:12px 16px;max-width:640px;font-size:15px}
+.aviso-ejemplo{background:#FBE4F0;color:#6E1242;border-radius:12px;padding:12px 16px;max-width:640px;font-size:15px}
 .calendario{max-width:520px;background:var(--crema);border-radius:24px;padding:20px;box-shadow:var(--sombra)}
 .cal-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .cal-cab h3{margin:0;font-size:24px}
@@ -137,12 +139,12 @@ button.hueco:hover{border-color:var(--oro2)}
 .cal-grid button,.cal-grid span{aspect-ratio:1;min-height:44px;border-radius:12px;font:600 15px var(--texto);display:grid;place-items:center}
 .cal-grid button{border:1.5px solid var(--linea);background:var(--papel);color:var(--tinta);cursor:pointer}
 .cal-grid button:hover{border-color:var(--oro2)}
-.cal-grid button.ocupada{background:#E9E1E4;color:#6E6270;text-decoration:line-through;cursor:not-allowed;border-color:transparent}
+.cal-grid button.ocupada{background:#E4E0F0;color:#5E5876;text-decoration:line-through;cursor:not-allowed;border-color:transparent}
 .cal-grid button.elegida{background:var(--vino);color:#fff;border-color:var(--vino)}
 .cal-leyenda{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:14px;color:var(--gris)}
 .ley{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
 .ley-libre{background:var(--papel);border:1.5px solid var(--linea)}
-.ley-ocupada{background:#E9E1E4}
+.ley-ocupada{background:#E4E0F0}
 .ley-elegida{background:var(--vino)}
 .cal-elegida{margin:14px 0 0;font-weight:600}
 .cal-elegida a{color:var(--vino);display:inline-block;padding:12px 0}
@@ -153,7 +155,7 @@ button.hueco:hover{border-color:var(--oro2)}
 .campo-ancho{grid-column:1/-1}
 .campo legend{padding:0;margin-bottom:6px}
 .campo input,.campo select{font:400 16px var(--texto);min-height:48px;padding:10px 14px;border:1.5px solid #9C8C96;border-radius:12px;background:var(--crema);color:var(--tinta);width:100%}
-.campo input:focus,.campo select:focus{border-color:var(--vino);outline:none;box-shadow:0 0 0 3px rgba(226,184,102,.45)}
+.campo input:focus,.campo select:focus{border-color:var(--vino);outline:none;box-shadow:0 0 0 3px rgba(237,207,142,.45)}
 .check{display:inline-flex;align-items:center;gap:8px;font-weight:400;margin-right:20px;min-height:44px;cursor:pointer}
 .check input{width:20px;height:20px;accent-color:var(--vino)}
 .vista{background:var(--crema);border:1px dashed var(--linea);border-radius:14px;padding:14px}
@@ -178,7 +180,7 @@ button.hueco:hover{border-color:var(--oro2)}
 @media(max-width:720px){.llegar{grid-template-columns:1fr}}
 
 /* Pie */
-.pie{background:#24112A;color:rgba(255,255,255,.85);padding:40px 16px 96px;text-align:center;font-size:15px}
+.pie{background:#0B0826;color:rgba(255,255,255,.85);padding:40px 16px 96px;text-align:center;font-size:15px}
 .pie p{margin:0 0 8px}
 .pie a{display:inline-block;padding:12px 4px}
 .pie-marca b{font-family:var(--titulo);font-size:18px}
@@ -191,7 +193,7 @@ button.hueco:hover{border-color:var(--oro2)}
 
 /* Visor */
 .visor{border:0;padding:0;background:transparent;max-width:min(92vw,720px);width:100%}
-.visor::backdrop{background:rgba(20,8,22,.82)}
+.visor::backdrop{background:rgba(10,7,35,.82)}
 .visor-cuerpo{display:flex;flex-direction:column;gap:10px}
 .hueco-visor{aspect-ratio:4/3;min-height:0;cursor:default}
 .visor-bar{display:flex;align-items:center;gap:10px;color:#fff}
@@ -224,8 +226,8 @@ button.hueco:hover{border-color:var(--oro2)}
 /* Fotos reales del salón */
 .marca-logo{height:54px;width:auto}
 .pie-logo{height:64px;width:auto;margin:0 auto 12px}
-.hueco.foto{border:0;background:#2a1430;padding:0}
-.hueco.foto::before{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(to top,rgba(20,8,22,.9),rgba(20,8,22,.55) 45%,rgba(20,8,22,0));z-index:1;pointer-events:none}
+.hueco.foto{border:0;background:#0E0A33;padding:0}
+.hueco.foto::before{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(to top,rgba(10,7,35,.9),rgba(10,7,35,.55) 45%,rgba(10,7,35,0));z-index:1;pointer-events:none}
 .hueco.foto figcaption,.hueco.foto .hueco-pie{margin:16px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7);z-index:2}
 .hueco-visor.foto{background:#000;aspect-ratio:auto;height:min(78vh,640px)}
 .hueco-visor img{object-fit:contain}
@@ -238,3 +240,20 @@ button.hueco:hover{border-color:var(--oro2)}
 /* Pulido 14/12/2026 */
 h1 span{color:inherit;font-style:normal}
 .portada h1 span{color:inherit!important;font-style:normal!important}
+
+/* Identidad del salón (22/12/2026) */
+h1,h2,h3{letter-spacing:-.005em}
+h1,h2{font-weight:700}
+h3{font-weight:700}
+.antetitulo{font:400 34px/1 var(--script);letter-spacing:0;text-transform:none;color:var(--fucsia);margin-bottom:4px}
+.portada .antetitulo,.bloque-oscuro .antetitulo{color:var(--fucsia-claro)}
+.portada{background:radial-gradient(70% 60% at 85% 10%,rgba(184,35,122,.45),transparent 70%),radial-gradient(90% 80% at 0% 0%,#3A2BA8,transparent 60%),var(--vino)}
+.bloque-oscuro{background:radial-gradient(60% 50% at 100% 0%,rgba(184,35,122,.28),transparent 70%),var(--vino)}
+.paquete{border-color:rgba(237,207,142,.4)}
+.tema{border-top-color:var(--fucsia)}
+.pie{background:#0B0826}
+.pie .demo{color:var(--oro)}
+.marca-logo{filter:drop-shadow(0 0 10px rgba(245,155,203,.25))}
+.datos{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+@media(max-width:720px){.datos{grid-template-columns:1fr 1fr}.datos .dato:last-child:nth-child(odd){grid-column:span 2}}
+@media(max-width:560px){.galeria .hueco:last-of-type:nth-of-type(even){grid-column:span 2;aspect-ratio:4/3}}
