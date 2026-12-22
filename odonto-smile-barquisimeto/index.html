@@ -26,9 +26,10 @@
 CÓMO PUBLICAR UNA PROMOCIÓN REAL
 Cada promoción es un <article class="ticket"> con fechas AAAA-MM-DD: data-ini (publicada) y data-fin (último día que vale).
 app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone las vigentes como opción en el formulario.
-1. En la promoción de #listaPromos cambiar data-fin="auto" y data-ini="auto" por las fechas reales.
-2. Cambiar el título (.ticket-t) y el texto (.ticket-d); agregar el precio si lo tiene.
-3. Quitar <span class="ejemplo">De ejemplo</span> y poner el mismo título en data-promo-elegir del botón.
+1. En la promoción de #listaPromos quitar la clase "es-ejemplo", poner data-ini y data-fin con las fechas reales
+   y cambiar el estado a <span class="estado" data-estado>Vigente</span> (app.js lo recalcula).
+2. Cambiar el título (.ticket-t), el texto (.ticket-d) y el precio; vaciar .sello-q y añadirle data-quedan.
+3. Añadir el botón <a class="btn btn-negro" href="#cita" data-promo-elegir="(título)">Quiero esta promoción</a>.
 4. Cuando venza, mover el <article> a «Promociones anteriores» con la clase "ticket vieja" y data-fin con su fecha
    (o data-fin="pasada" si el anuncio no traía fecha de fin), y actualizar el número del resumen.
 -->
@@ -64,7 +65,7 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
 <section class="portada" id="inicio">
   <div class="wrap portada-grid">
     <div class="portada-txt">
-      <img class="portada-logo" src="f/logo.webp" alt="Odonto Smile Bqto" width="300" height="260">
+      <img class="portada-logo" src="f/logo-oro.webp" alt="Odonto Smile" width="320" height="253">
       <h1>Ortodoncia, implantes y limpieza en el C.C.&nbsp;Santiago&nbsp;Plaza</h1>
       <p class="sub">Consultorio odontológico en Barquisimeto, local 1-11. Puedes pagar tus tratamientos en cuotas con Cashea.</p>
       <div class="acciones">
@@ -115,18 +116,17 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
     <p class="lead">Cada promoción dice hasta qué día vale.</p>
 
     <div id="listaPromos">
-      <article class="ticket promo" data-fin="auto" data-ini="auto">
+      <article class="ticket promo es-ejemplo" data-fin="auto">
         <div class="promo-txt">
-          <p class="promo-top"><span class="estado" data-estado>Vigente</span> <span class="ejemplo">De ejemplo</span></p>
-          <h3 class="ticket-t">La promoción de esta semana</h3>
-          <p class="ticket-d">Así se ve una oferta publicada aquí: qué incluye, el precio y el último día en que vale.</p>
-          <p class="promo-pub">Publicada el <span data-fecha-ini>día de ejemplo</span></p>
-          <a class="btn btn-negro" href="#cita" data-promo-elegir="La promoción de esta semana (de ejemplo)">Quiero esta promoción</a>
+          <p class="promo-top"><span class="estado sin" data-estado>Ninguna vigente hoy</span></p>
+          <h3 class="ticket-t">Próxima promoción</h3>
+          <p class="ticket-d">Ahora no hay una promoción publicada. Cuando la haya, aparecerá aquí con lo que incluye, su precio y el último día en que vale, como en este sello de ejemplo.</p>
+          <a class="mas" href="https://www.instagram.com/odontosmilebqto/" target="_blank" rel="noopener">Ver sus publicaciones en Instagram</a>
         </div>
         <div class="sello" aria-label="Fecha de fin">
           <span class="sello-l">Vale hasta el</span>
-          <b class="sello-f" data-fecha-fin>Fecha de ejemplo</b>
-          <span class="sello-q" data-quedan></span>
+          <b class="sello-f" data-fecha-fin>28 dic.</b>
+          <span class="sello-q">Sello de ejemplo</span>
         </div>
       </article>
     </div>
@@ -135,7 +135,7 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
       <summary>Promociones anteriores, ya vencidas (2)</summary>
       <div class="anteriores-lista">
         <article class="ticket vieja" data-ini="2026-10-12" data-fin="2026-10-18">
-          <p class="promo-top"><span class="estado vencida" data-estado>Vencida</span> <span class="fuente-p">Publicada en su Instagram el 12 de octubre</span></p>
+          <p class="promo-top"><span class="estado vencida" data-estado>Vencida</span> <a class="fuente-p" href="https://www.instagram.com/p/DeZtHnPt8Ps/" target="_blank" rel="noopener">Publicada en su Instagram el 12 de octubre</a></p>
           <h3 class="ticket-t">Ortodoncia superior e inferior, 70 $</h3>
           <p class="ticket-d">Incluía panorámica digital y sesión de fotos. El anuncio decía «solo por esta semana».</p>
           <p class="sello-q" data-quedan hidden></p>
@@ -171,9 +171,13 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
     <div>
       <h2>La parte que no se ve</h2>
       <p class="lead">En su Instagram enseñan el autoclave donde esterilizan el instrumental. Lo llaman «la parte invisible de la odontología».</p>
+    </div>
+    <figure class="foto foto-equipo"><img src="f/equipo.webp" alt="Parte del equipo del consultorio, de pie frente a un árbol de Navidad" width="960" height="720" loading="lazy"><figcaption>Foto: <a href="https://www.instagram.com/p/Dg_Jdp3lFk3/" target="_blank" rel="noopener" aria-label="Fuente: publicación de Instagram de @odontosmilebqto">@odontosmilebqto</a></figcaption></figure>
+    <div>
+      <h3 class="equipo-t">Quiénes te atienden</h3>
+      <p class="lead">Atienden varios especialistas. Esta foto es de su compartir navideño de diciembre.</p>
       <dl class="datos-c">
         <div><dt>Dónde</dt><dd>C.C. Santiago Plaza, local 1-11</dd></div>
-        <div><dt>Quiénes</dt><dd>Varios especialistas</dd></div>
         <div><dt>Pago</dt><dd>En cuotas con Cashea</dd></div>
       </dl>
     </div>
@@ -212,7 +216,7 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
       </fieldset>
 
       <details class="mas-op">
-        <summary>Promoción y forma de pago (opcional)</summary>
+        <summary>Más detalles (opcional)</summary>
         <fieldset class="paso">
           <legend>¿Vienes por una promoción?</legend>
           <div class="opciones" data-grupo="promo" id="opPromo">
@@ -253,7 +257,7 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
       <h2 class="faq-t">Preguntas frecuentes</h2>
       <details>
         <summary>¿Cómo sé si una promoción sigue vigente?</summary>
-        <p>Mira el sello de la promoción: dice el último día en que vale y cuántos días quedan. Las que ya pasaron están en «Promociones anteriores».</p>
+        <p>Cada promoción lleva un sello con el último día en que vale. Las que ya pasaron están en «Promociones anteriores».</p>
       </details>
       <details>
         <summary>¿Puedo pagar en cuotas?</summary>
@@ -276,13 +280,13 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
 <footer class="pie">
   <div class="wrap pie-grid">
     <div>
-      <img class="pie-logo-img" src="f/logo.webp" alt="Odonto Smile Bqto" width="300" height="260" loading="lazy">
+      <img class="pie-logo-img" src="f/logo-oro.webp" alt="Odonto Smile" width="320" height="253" loading="lazy">
       <p>Instagram <a href="https://www.instagram.com/odontosmilebqto/" rel="noopener" target="_blank">@odontosmilebqto</a></p>
     </div>
     <div class="pie-notas">
       <p>La información de esta página es orientativa y no reemplaza la consulta con un especialista.</p>
       <p class="aviso-pie">Propuesta de diseño de Fernando Romero, preparada con información y fotos públicas del negocio. No es el sitio oficial.</p>
-      <p>Datos y fotos de su Instagram, revisado en diciembre de 2026; cada foto enlaza a su publicación. El logo sale de su <a href="https://www.instagram.com/p/DalqEq6vPWX/" rel="noopener" target="_blank">anuncio del 9 de julio de 2026</a>.</p>
+      <p>Datos y fotos de su Instagram, revisado en diciembre de 2026; cada foto enlaza a su publicación. El logo es el de su <a href="https://www.instagram.com/odontosmilebqto/" rel="noopener" target="_blank">perfil de Instagram</a>.</p>
       <p>Por confirmar con el consultorio: precios regulares, horario, seguros, condiciones actuales de Cashea y aviso legal.</p>
     </div>
   </div>

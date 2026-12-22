@@ -23,6 +23,7 @@
     if(fi&&ini)fi.textContent=larga(ini);
     var quedan=Math.round((fin-hoy)/DIA);
     var est=$('[data-estado]',t),q=$('[data-quedan]',t);
+    if(t.classList.contains('es-ejemplo')){if(ff)ff.textContent=corta(fin);return}
     if(quedan<0){
       est.textContent='Vencida';est.className='estado vencida';t.classList.add('es-vencida');
       q.textContent='Vencida';
@@ -39,6 +40,7 @@
 
   /* 2. Opciones de la cita */
   var opPromo=$('#opPromo');
+  if(!vigentes.length&&opPromo){var fp=opPromo.closest('fieldset');if(fp)fp.hidden=true}
   vigentes.forEach(function(v){
     var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.dataset.v=v;b.textContent=v;
     opPromo.insertBefore(b,opPromo.firstChild);
