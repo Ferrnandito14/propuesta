@@ -43,7 +43,7 @@ Fotos: de sus publicaciones de Instagram, con la fuente de cada una en el pie (C
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
     <nav id="menu" class="menu" aria-label="Secciones">
-      <a href="#fiestas">Fiestas</a>
+      <a href="#fiestas">Eventos</a>
       <a href="#paquetes">Paquetes</a>
       <a href="#fechas">Fechas</a>
       <a href="#llegar">Cómo llegar</a>
@@ -78,57 +78,31 @@ Fotos: de sus publicaciones de Instagram, con la fuente de cada una en el pie (C
 
 <section id="fiestas" class="bloque">
   <div class="bloque-cab">
-    <p class="antetitulo">Tipos de evento</p>
+    <p class="antetitulo">Lo que se celebra aquí</p>
     <h2>¿Qué vas a celebrar?</h2>
-    <p>Elige el tipo de evento para ver cómo se ha montado el salón.</p>
   </div>
-  <div class="pestanas" role="tablist" aria-label="Galería por tipo de evento">
-    <button role="tab" id="t-bodas" aria-controls="g-bodas" aria-selected="false" tabindex="-1">Bodas</button>
-    <button role="tab" id="t-quince" aria-controls="g-quince" aria-selected="true">15 años</button>
-    <button role="tab" id="t-revelacion" aria-controls="g-revelacion" aria-selected="false" tabindex="-1">Revelación de sexo</button>
-    <button role="tab" id="t-baby" aria-controls="g-baby" aria-selected="false" tabindex="-1">Baby shower</button>
-    <button role="tab" id="t-grad" aria-controls="g-grad" aria-selected="false" tabindex="-1">Graduaciones</button>
-    <button role="tab" id="t-conf" aria-controls="g-conf" aria-selected="false" tabindex="-1">Conferencias</button>
-  </div>
-
-  <div class="galeria" role="tabpanel" id="g-bodas" aria-labelledby="t-bodas" hidden>
-    <button class="hueco" type="button"><span class="hueco-tag">Foto del negocio</span><span class="hueco-pie">Ceremonia o recepción montada</span></button>
-    <button class="hueco" type="button"><span class="hueco-tag">Foto del negocio</span><span class="hueco-pie">Mesa de los novios</span></button>
-    <button class="hueco" type="button"><span class="hueco-tag">Foto del negocio</span><span class="hueco-pie">Torta y mesa de dulces</span></button>
-  </div>
-  <div class="galeria" role="tabpanel" id="g-quince" aria-labelledby="t-quince">
-    <button class="hueco foto" type="button"><img src="f/quince-montaje.webp" alt="Montaje de 15 años con pantallas de cielo estrellado, mesa temática y torta de varios pisos" width="720" height="1280" loading="lazy" decoding="async"><span class="hueco-pie">Montaje con pantallas y mesa temática</span></button>
+  <ul class="tipos" aria-label="Tipos de evento">
+    <li>Bodas</li><li>15 años</li><li>Revelación de sexo</li><li>Baby shower</li><li>Graduaciones</li><li>Conferencias</li>
+  </ul>
+  <div class="galeria" aria-label="Fotos de montajes del salón">
+    <button class="hueco foto" type="button"><img src="f/quince-montaje.webp" alt="Montaje de 15 años con pantallas de cielo estrellado, mesa temática y torta de varios pisos" width="720" height="1280" loading="lazy" decoding="async"><span class="hueco-pie">15 años: pantallas y mesa temática</span></button>
+    <button class="hueco foto" type="button"><img src="f/revelacion-globos.webp" alt="Arco de globos rosa, azul y crema con el letrero «Niño o Niña»" width="640" height="1136" loading="lazy" decoding="async"><span class="hueco-pie">Revelación de sexo</span></button>
+    <button class="hueco foto" type="button"><img src="f/graduacion-mesa.webp" alt="Mesa dulce de una graduación con torta negra, globos plateados y morados y letrero de neón" width="720" height="1280" loading="lazy" decoding="async"><span class="hueco-pie">Graduación: mesa dulce</span></button>
     <button class="hueco foto" type="button"><img src="f/torta-quince.webp" alt="Torta de 15 años blanca y dorada con rosas rojas y blancas" width="720" height="1280" loading="lazy" decoding="async"><span class="hueco-pie">Torta de 15 años</span></button>
-    <p class="nota-menores">En esta galería solo van fotos sin menores identificables, o con permiso de la familia.</p>
   </div>
-  <div class="galeria" role="tabpanel" id="g-revelacion" aria-labelledby="t-revelacion" hidden>
-    <button class="hueco foto" type="button"><img src="f/revelacion-globos.webp" alt="Arco de globos rosa, azul y crema con el letrero «Niño o Niña»" width="640" height="1136" loading="lazy" decoding="async"><span class="hueco-pie">Arco de globos «Niño o Niña»</span></button>
-    <button class="hueco" type="button"><span class="hueco-tag">Foto del negocio</span><span class="hueco-pie">Mesa principal</span></button>
-  </div>
-  <div class="galeria" role="tabpanel" id="g-baby" aria-labelledby="t-baby" hidden>
-    <button class="hueco" type="button"><span class="hueco-tag">Foto del negocio</span><span class="hueco-pie">Decoración del baby shower</span></button>
-    <button class="hueco" type="button"><span class="hueco-tag">Foto del negocio</span><span class="hueco-pie">Mesa de dulces y torta</span></button>
-  </div>
-  <div class="galeria" role="tabpanel" id="g-grad" aria-labelledby="t-grad" hidden>
-    <button class="hueco foto" type="button"><img src="f/graduacion-mesa.webp" alt="Mesa dulce de una graduación con torta negra, globos plateados y morados y letrero de neón" width="720" height="1280" loading="lazy" decoding="async"><span class="hueco-pie">Mesa dulce de una graduación</span></button>
-  </div>
-  <div class="galeria" role="tabpanel" id="g-conf" aria-labelledby="t-conf" hidden>
-    <button class="hueco" type="button"><span class="hueco-tag">Foto del negocio</span><span class="hueco-pie">El salón montado en auditorio</span></button>
-    <button class="hueco" type="button"><span class="hueco-tag">Foto del negocio</span><span class="hueco-pie">Mesa de ponentes</span></button>
-  </div>
+  <p class="nota-suave">Fotos de sus publicaciones de Instagram. Las de bodas, baby shower y conferencias las sumará el salón.</p>
 </section>
 
 <section id="paquetes" class="bloque bloque-oscuro">
   <div class="bloque-cab">
     <p class="antetitulo">Paquetes</p>
-    <h2>Dos planes para empezar</h2>
-    <p>Los dos planes que destacan en su Instagram. El precio y lo que entra en cada uno los confirma el salón.</p>
+    <h2>Plan 15 años y full party</h2>
+    <p>Los dos planes que destacan en su Instagram. El precio y lo que incluye cada uno se confirman al cotizar.</p>
   </div>
   <div class="paquetes">
     <article class="paquete">
       <h3>Plan 15 años</h3>
-      <p class="precio">Precio <span class="pc">por confirmar</span></p>
-      <p class="lista-tit">Por confirmar con el salón:</p>
+      <p class="lista-tit">Lo que confirma el salón</p>
       <ul>
         <li>Horas de salón</li>
         <li>Decoración</li>
@@ -140,8 +114,7 @@ Fotos: de sus publicaciones de Instagram, con la fuente de cada una en el pie (C
     </article>
     <article class="paquete">
       <h3>Full party</h3>
-      <p class="precio">Precio <span class="pc">por confirmar</span></p>
-      <p class="lista-tit">Por confirmar con el salón:</p>
+      <p class="lista-tit">Lo que confirma el salón</p>
       <ul>
         <li>Horas de salón</li>
         <li>Decoración</li>
@@ -156,21 +129,19 @@ Fotos: de sus publicaciones de Instagram, con la fuente de cada una en el pie (C
 </section>
 
 <section id="espacio" class="bloque">
-  <div class="bloque-cab">
-    <p class="antetitulo">El salón</p>
-    <h2>Aforo y espacios</h2>
-    <p>Cuántos invitados caben, dónde estacionar, cuántos baños hay y si la fiesta sigue cuando se va la luz.</p>
-  </div>
-  <div class="datos">
-    <div class="dato"><span class="dato-num pc">Por confirmar</span><span class="dato-txt">Invitados sentados</span></div>
-    <div class="dato"><span class="dato-num pc">Por confirmar</span><span class="dato-txt">Invitados de pie</span></div>
-    <div class="dato"><span class="dato-num pc">Por confirmar</span><span class="dato-txt">Puestos de estacionamiento</span></div>
-    <div class="dato"><span class="dato-num pc">Por confirmar</span><span class="dato-txt">Baños</span></div>
-    <div class="dato"><span class="dato-num pc">Por confirmar</span><span class="dato-txt">Planta eléctrica</span></div>
-  </div>
-  <div class="mosaico">
+  <div class="espacio">
     <figure class="hueco foto"><img src="f/salon-luces.webp" alt="Salón con luces fucsia, cortinas rojas y una torta de varios pisos al centro" width="900" height="496" loading="lazy" decoding="async"><figcaption>El salón con luces fucsia</figcaption></figure>
-    <figure class="hueco"><span class="hueco-tag">Foto del negocio</span><figcaption>La entrada</figcaption></figure>
+    <div>
+      <p class="antetitulo">El salón</p>
+      <h2>Antes de reservar</h2>
+      <p>Esto es lo que el salón confirma al cotizar:</p>
+      <ul class="confirmar">
+        <li>Cuántos invitados caben, sentados y de pie</li>
+        <li>Puestos de estacionamiento (las reseñas dicen que son pocos)</li>
+        <li>Cuántos baños hay</li>
+        <li>Si tiene planta eléctrica</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -258,68 +229,64 @@ Fotos: de sus publicaciones de Instagram, con la fuente de cada una en el pie (C
 
 <section id="aliados" class="bloque bloque-crema">
   <div class="bloque-cab">
-    <p class="antetitulo">Proveedores aliados</p>
-    <h2>Lo que puedes sumar a tu fiesta</h2>
+    <p class="antetitulo">Para sumar</p>
+    <h2>Lo que puedes agregar a tu fiesta</h2>
+    <p>El salón trabaja con proveedores que etiqueta en sus publicaciones.</p>
   </div>
   <div class="aliados">
     <article class="aliado">
       <figure class="hueco foto"><img src="f/cabina-espejada.webp" alt="Rótulo «Cabina espejada» sobre un fondo de luces" width="640" height="568" loading="lazy" decoding="async"><figcaption>Cabina espejada</figcaption></figure>
       <h3>Plataforma 360 y cabina espejada</h3>
-      <p>Videos en giro y fotos para los invitados. Proveedor <span class="pc">por confirmar</span>.</p>
+      <p>Videos en giro y fotos para los invitados.</p>
     </article>
     <article class="aliado">
       <figure class="hueco foto"><img src="f/pista-luces.webp" alt="Techo del salón con luces robóticas y láser morado sobre la pista" width="900" height="480" loading="lazy" decoding="async"><figcaption>Luces y láser en la pista</figcaption></figure>
       <h3>Robots y megatorre LED</h3>
-      <p>Show de luces en la pista. Proveedor <span class="pc">por confirmar</span>.</p>
-    </article>
-    <article class="aliado">
-      <figure class="hueco"><span class="hueco-tag">Foto del proveedor</span><figcaption>Fotografía y animación del evento</figcaption></figure>
-      <h3>Fotografía y animación</h3>
-      <p>Fotógrafos y animadores con los que trabaja el salón. Proveedores <span class="pc">por confirmar</span>.</p>
+      <p>Show de luces en la pista.</p>
     </article>
   </div>
+  <p class="nota-suave">También trabajan con fotógrafos y animadores. Los nombres de cada proveedor se confirman con el salón.</p>
 </section>
 
 <section id="resenas" class="bloque">
   <div class="bloque-cab">
     <p class="antetitulo">Reseñas</p>
-    <h2>Lo que comentan en Google</h2>
-    <p>Temas que salen en las 58 reseñas.</p>
+    <h2>4,5 en Google, con 58 reseñas</h2>
   </div>
   <div class="temas">
     <article class="tema">
       <h3>El servicio</h3>
-      <p>Las reseñas hablan bien del servicio y de los eventos que se hicieron aquí. El dueño responde las reseñas.</p>
+      <p>Las reseñas hablan bien del servicio y de los eventos que se hicieron aquí. El dueño las responde.</p>
     </article>
     <article class="tema">
-      <h3>El estacionamiento</h3>
-      <p>En las reseñas se menciona que hay pocos puestos. Puestos propios: <span class="pc">por confirmar</span>. Dónde estacionar cerca: <span class="pc">por confirmar</span>.</p>
+      <h3>La ubicación</h3>
+      <p>También comentan la ubicación y el público que va a los eventos.</p>
     </article>
     <article class="tema">
-      <h3>Los baños</h3>
-      <p>También salen en las reseñas. Cantidad de baños: <span class="pc">por confirmar</span>. Aquí iría una foto actual.</p>
+      <h3>Estacionamiento y baños</h3>
+      <p>Algunas reseñas mencionan pocos puestos para estacionar y hablan de los baños. Pregunta por los dos al cotizar.</p>
     </article>
   </div>
-  <p class="fuente">También comentan la ubicación y el público. Fuente: ficha de Google Maps del salón, 4,5 de 5 con 58 reseñas, consultada el 12 de diciembre de 2026.</p>
+  <p class="fuente">Fuente: ficha de Google Maps del salón, consultada el 12 de diciembre de 2026.</p>
 </section>
 
 <section id="llegar" class="bloque bloque-oscuro">
   <div class="llegar">
     <div>
       <p class="antetitulo">Cómo llegar</p>
-      <h2>Maracaibo, Zulia</h2>
-      <p>Av. 28 La Limpia, Maracaibo 4001.</p>
-      <h3>Horario de atención</h3>
-      <p>Lunes a viernes, de 9:00 a.m. a 5:00 p.m. Sábado, abierto las 24 horas. Domingo, cerrado. Así aparece en su ficha de Google Maps (14/12/2026), <span class="pc">por confirmar</span> con el salón.</p>
-      <h3>Estacionamiento</h3>
-      <p>Puestos propios <span class="pc">por confirmar</span>. Dónde estacionar cerca si se llenan: <span class="pc">por confirmar</span>.</p>
+      <h2>Av. 28 La Limpia, Maracaibo</h2>
       <div class="botones">
         <a class="btn btn-oro" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%B3n%20de%20Fiesta%20La%20Chinita%2C%20Av.%2028%20La%20Limpia%2C%20Maracaibo" target="_blank" rel="noopener">Abrir en Google Maps</a>
         <a class="btn btn-claro" href="https://wa.me/?text=Hola%2C%20quiero%20visitar%20el%20sal%C3%B3n%20La%20Chinita%20antes%20de%20reservar." target="_blank" rel="noopener">Preguntar por una visita</a>
       </div>
     </div>
-    <figure class="hueco hueco-oscuro"><span class="hueco-tag">Foto del negocio</span><figcaption>La fachada, para reconocerla al llegar</figcaption></figure>
+    <dl class="horario">
+      <dt>Lunes a viernes</dt><dd>9:00 a.m. a 5:00 p.m.</dd>
+      <dt>Sábado</dt><dd>Abierto las 24 horas</dd>
+      <dt>Domingo</dt><dd>Cerrado</dd>
+    </dl>
   </div>
+  <p class="nota-clara">Horario según su ficha de Google Maps (14/12/2026). Confírmalo con el salón antes de ir.</p>
 </section>
 
 </main>

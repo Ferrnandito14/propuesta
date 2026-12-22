@@ -149,4 +149,13 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});flota.classList.toggle('oculta',!!(vis.cotizar||vis.inicio));},{threshold:.15});
     io.observe($('#cotizar'));io.observe($('#inicio'));
   }
+
+  /* Aparición suave de los bloques (no se activa con reducir movimiento) */
+  if('IntersectionObserver' in window&&!quieto){
+    document.documentElement.classList.add('js-revelar');
+    var bloques=$$('.bloque-cab,.tipos,.galeria,.paquete,.espacio,.calendario,.cotizar,.aliado,.tema,.llegar');
+    bloques.forEach(function(b){b.classList.add('revelar');});
+    var ioR=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');ioR.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px'});
+    bloques.forEach(function(b){ioR.observe(b);});
+  }
 })();

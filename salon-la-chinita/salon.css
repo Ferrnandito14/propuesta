@@ -256,5 +256,32 @@ h3{font-weight:700}
 .marca-logo{filter:drop-shadow(0 0 10px rgba(245,155,203,.25))}
 .datos{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 @media(max-width:720px){.datos{grid-template-columns:1fr 1fr}.datos .dato:last-child:nth-child(odd){grid-column:span 2}}
-@media(max-width:560px){.galeria .hueco:last-of-type:nth-of-type(even){grid-column:span 2;aspect-ratio:4/3}}
 .lista-tit{font-size:14px;font-weight:600;color:var(--oro);margin:6px 0 2px}
+
+/* Versión para publicar (22/12/2026): sin huecos, por confirmar agrupado */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+.tipos{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:8px 10px}
+.tipos li{font:600 16px/1 var(--titulo);padding:10px 16px;border-radius:999px;background:var(--papel);border:1.5px solid var(--linea);color:var(--vino)}
+.galeria{grid-template-columns:repeat(4,minmax(0,1fr))}
+.galeria .hueco{aspect-ratio:3/4}
+@media(max-width:720px){.galeria{grid-template-columns:1fr 1fr}.galeria .hueco:first-child{grid-column:auto;aspect-ratio:3/4}}
+.nota-suave{font-size:14px;color:var(--gris);margin:16px 0 0;max-width:65ch}
+.bloque-oscuro .nota-suave,.nota-clara{color:rgba(255,255,255,.78);font-size:14px}
+.lista-tit{color:rgba(255,255,255,.72)!important;font-weight:500!important}
+.espacio{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.espacio .hueco{aspect-ratio:16/10;min-height:0}
+.confirmar{list-style:none;padding:0;margin:0}
+.confirmar li{padding:12px 0 12px 30px;border-top:1px solid var(--linea);position:relative}
+.confirmar li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;border:2px solid var(--fucsia)}
+@media(max-width:820px){.espacio{grid-template-columns:1fr;gap:24px}}
+.llegar{align-items:start}
+.horario{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 24px;background:rgba(255,255,255,.06);border:1px solid rgba(237,207,142,.3);border-radius:20px;padding:24px}
+.horario dt{font-weight:600;color:var(--oro)}
+.horario dd{margin:0}
+.llegar h2{font-size:clamp(28px,4.5vw,42px)}
+.temas .tema h3{font-size:20px}
+/* Aparición suave al entrar en pantalla */
+.js-revelar .revelar{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+.js-revelar .revelar.visto{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js-revelar .revelar{opacity:1;transform:none;transition:none}}
+.btn{transition:transform .16s var(--ease-out),background .2s ease}
