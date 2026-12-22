@@ -1,4 +1,4 @@
-/* Agenda de la propuesta. ej:true = fecha de ejemplo; pc:true = evento real con fecha por confirmar. Los demás salen de la web del club, su Instagram o la prensa (fuenteTxt). */
+/* Agenda de la propuesta. pc:true = evento real con fecha por confirmar. Los demás salen de la web del club, su Instagram o la prensa (fuenteTxt). */
 (function(){
   var EV=[
     {id:"fiesta-celeste",d:"2026-12-18",dia:"18",mes:"dic",t:"Fiesta Celeste del fútbol",estado:"anunciado",cat:"Deportes",lugar:"Salón de Usos Múltiples",
@@ -9,16 +9,12 @@
      txt:"Jueves a las 7:30 p.m., entrada libre para socios y público en general. El afiche no trae el día del mes.",fuente:"ig",fuenteTxt:"Fuente: afiche publicado en Instagram @hermandadgallegaoficial el 7 de diciembre de 2026.",img:"afiche-cierre-cultural",iw:540,ih:960,alt:"Afiche del cierre cultural Aires da Terra y Flamenco"},
     {id:"tenis-navidad",d:"2026-11-10",dia:"10",mes:"nov",t:"Copa Navidad de Tenis 2026",estado:"encurso",cat:"Deportes",lugar:"Canchas de tenis",
      txt:"Torneo de fin de año en las canchas del club. Fecha de cierre por confirmar. Aquí irían los cuadros y los resultados por categoría.",fuente:"ig",fuenteTxt:"Fuente: publicación en Instagram @hermandadgallegaoficial del 10 de noviembre de 2026.",img:"copa-navidad-tenis",iw:480,ih:480,alt:"Pieza de la Copa Navidad de tenis 2026"},
-    {id:"escuelas-2027",d:"2027-01-11",dia:"11",mes:"ene",t:"Inscripciones de las escuelas deportivas 2027",estado:"inscripcion",cat:"Deportes",lugar:"Secretaría de Deporte",ej:true,
-     txt:"Ajedrez, baloncesto, béisbol menor, karate, natación, patinaje artístico, voleibol y más. Requisitos y costos por confirmar con el club.",enlace:"deportes/#inscribirse",enlaceTxt:"Pedir información"},
-    {id:"aires-da-terra",d:"2027-03-20",dia:"20",mes:"mar",t:"Aniversario de la Agrupación Folklórica Aires da Terra",estado:"anunciado",cat:"Cultura",lugar:"Salón Balaídos",ej:true,
-     txt:"Aires da Terra nació en marzo de 1981. Aquí iría la semana de aniversario con muiñeiras, gaita y pandereta, y los horarios de cada presentación."},
     {id:"concierto-salsa",d:"2026-12-05",dia:"5",mes:"dic",t:"Concierto de salsa en el club",estado:"realizado",cat:"Club",lugar:"Club",
-     txt:"Noche de salsa en vivo para socios e invitados. El club publicó cómo se vivió el 7 de diciembre.",fuente:"ig",fuenteTxt:"Fuente: Instagram @hermandadgallegaoficial, 7 de diciembre de 2026."},
-    {id:"capilla",d:"2026-10-25",dia:"25",mes:"oct",t:"Primera piedra de la capilla del club",estado:"realizado",cat:"Fe y tradición",lugar:"Salón Balaídos",
+     txt:"Noche de salsa en vivo. El club publicó cómo se vivió el 7 de diciembre.",fuente:"ig",fuenteTxt:"Fuente: Instagram @hermandadgallegaoficial, 7 de diciembre de 2026."},
+    {id:"capilla",d:"2026-10-25",dia:"25",mes:"oct",t:"Primera piedra de la capilla del club",estado:"realizado",cat:"Fe y tradición",lugar:"Club",
      txt:"Tras la misa mensual del club se colocó la primera piedra de la Capilla de la Hermandad.",fuente:"https://fm.uc.edu.ve/2026/11/04/hermandad-gallega-de-valencia-iniciara-construccion-de-su-capilla/13/",fuenteTxt:"Fuente: Universitaria 104.5 FM (Universidad de Carabobo), 4 de noviembre de 2026."},
     {id:"deporcampus",d:"2026-07-20",dia:"20",mes:"jul",t:"DeporCampus 2026 del Deportivo de La Coruña",estado:"realizado",cat:"Deportes",lugar:"Canchas del club",
-     txt:"Del 20 al 24 de julio, más de 70 niños entrenaron con el campus del Deportivo de La Coruña, junto a la Hermandad Gallega de Venezuela (Caracas).",fuente:"http://noticiasenvenezuela.com/deporcampus-2026-finalizo-en-la-hermandad-gallega-de-valencia/",fuenteTxt:"Fuente: Noticias en Venezuela, julio de 2026."},
+     txt:"Del 20 al 24 de julio, más de 70 niños entrenaron con el campus del Deportivo de La Coruña, junto a la Hermandad de Caracas.",fuente:"http://noticiasenvenezuela.com/deporcampus-2026-finalizo-en-la-hermandad-gallega-de-valencia/",fuenteTxt:"Fuente: Noticias en Venezuela, julio de 2026."},
     {id:"ramos-2026",d:"2026-03-29",dia:"",mes:"2026",t:"Bendición de las palmas en el Salón Balaídos",estado:"realizado",cat:"Fe y tradición",lugar:"Salón Balaídos",
      txt:"El club abrió la Semana Santa con la bendición de las palmas y la misa en el Salón Balaídos. Asistieron más de 120 personas.",fuente:"https://hermandadgallega.net/post.php?p=196"},
     {id:"padel-2025",d:"2025-11-24",dia:"24",mes:"nov 2025",t:"6ta. Copa Navidad de Pádel HGV",estado:"realizado",cat:"Deportes",lugar:"Canchas de pádel",
@@ -43,7 +39,7 @@
   var fr=document.getElementById("franja-lista");
   if(fr){
     fr.innerHTML=EV.filter(function(e){return e.estado!=="realizado"}).sort(function(a,b){return a.d<b.d?-1:1}).map(function(e){
-      return '<a href="'+raiz+'agenda/#'+e.id+'">'+esc(e.dia+" "+e.mes)+' · '+esc(e.t)+(e.ej?' (ejemplo)':'')+(e.pc?' (fecha por confirmar)':'')+'</a>';
+      return '<a href="'+raiz+'agenda/#'+e.id+'">'+esc(e.estado==="encurso"?"En curso":(e.dia+" "+e.mes).trim())+' · '+esc(e.t)+(e.ej?' (ejemplo)':'')+(e.pc?' (fecha por confirmar)':'')+'</a>';
     }).join("");
   }
 
@@ -60,9 +56,9 @@
       return '<article class="evento" id="'+e.id+'"><div class="fecha"><b>'+esc(e.dia||"·")+'</b><span>'+esc(e.mes)+'</span></div><div class="info">'+
         '<span class="estado '+e.estado+'">'+NOMBRE[e.estado]+'</span> '+(e.ej?'<span class="marca-ej">Fecha de ejemplo</span>':'')+(e.pc?'<span class="marca-ej">Fecha por confirmar</span>':'')+
         '<h3>'+esc(e.t)+'</h3><p class="meta">'+esc(e.cat)+' · '+esc(e.lugar)+'</p>'+
+        (e.auto?'<p class="meta">La fecha ya pasó. El club confirmaría si se hizo y subiría las fotos.</p>':'')+
         '<details><summary>Ver ficha</summary><p style="margin-top:8px">'+esc(e.txt)+'</p>'+
         (e.enlace?'<p><a href="'+raiz+e.enlace+'">'+esc(e.enlaceTxt)+'</a></p>':'')+
-        (e.auto?'<p class="meta">La fecha ya pasó. El club confirmaría si se hizo y subiría las fotos.</p>':'')+
         (e.img?'<img src="'+raiz+'f/'+e.img+'.webp" alt="'+esc(e.alt)+'" width="'+e.iw+'" height="'+e.ih+'" loading="lazy" style="max-width:260px;border-radius:10px;margin:6px 0">':'')+
         (e.fuente?'<p class="meta">'+(/^https?:/.test(e.fuente)&&e.fuente.indexOf("hermandadgallega.net")<0?'<a href="'+e.fuente+'" rel="noopener">'+esc(e.fuenteTxt)+'</a>':esc(e.fuenteTxt||"Nota original en la web del club."))+'</p>':'')+
         '</details></div></article>';
@@ -76,5 +72,6 @@
     });
   });
   pinta("todos");
-  if(location.hash){var el=document.getElementById(location.hash.slice(1));if(el){var d=el.querySelector("details");if(d)d.open=true;el.scrollIntoView()}}
+  function abre(){if(!location.hash)return;var el=document.getElementById(location.hash.slice(1));if(el){var d=el.querySelector("details");if(d)d.open=true;el.scrollIntoView()}}
+  abre();window.addEventListener("hashchange",abre);
 })();

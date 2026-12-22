@@ -2,6 +2,13 @@
 (function(){
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Aparición suave de los bloques al bajar (no corre con «reducir movimiento») */
+  if(!reduce&&"IntersectionObserver" in window){
+    document.documentElement.classList.add("js-anim");
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visto");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+    Array.prototype.forEach.call(document.querySelectorAll("main section.bloque > .wrap"),function(el){el.classList.add("revela");io.observe(el)});
+  }
+
   /* Menú del teléfono */
   var b=document.querySelector(".burger"),m=document.getElementById("menu");
   if(b&&m){b.addEventListener("click",function(){var a=m.classList.toggle("abierto");b.setAttribute("aria-expanded",a?"true":"false")});}
@@ -19,8 +26,13 @@
     if(ctrl){Array.prototype.forEach.call(f,function(_,k){
       var bt=document.createElement("button");bt.type="button";bt.setAttribute("aria-label","Foto "+(k+1)+" de "+f.length);
       if(k===0)bt.setAttribute("aria-current","true");
-      bt.addEventListener("click",function(){ir(k);if(t){clearInterval(t);t=null}});ctrl.appendChild(bt);
+      bt.addEventListener("click",function(){ir(k);if(t){clearInterval(t);t=null;var q=ctrl.querySelector(".pausa");if(q){q.textContent="Reanudar";q.setAttribute("aria-pressed","true")}}});ctrl.appendChild(bt);
     });}
+    if(ctrl&&f.length>1&&!reduce){
+      var pb=document.createElement("button");pb.type="button";pb.className="pausa";pb.textContent="Pausar";pb.setAttribute("aria-pressed","false");
+      pb.addEventListener("click",function(){if(t){clearInterval(t);t=null;pb.textContent="Reanudar";pb.setAttribute("aria-pressed","true")}else{t=setInterval(function(){ir(i+1)},8000);pb.textContent="Pausar";pb.setAttribute("aria-pressed","false")}});
+      ctrl.appendChild(pb);
+    }
     window.addEventListener("load",function(){Array.prototype.forEach.call(hero.querySelectorAll("img[data-src]"),function(im){im.src=im.getAttribute("data-src");im.removeAttribute("data-src")})});
     if(!reduce&&f.length>1)t=setInterval(function(){ir(i+1)},8000);
   }
