@@ -237,7 +237,8 @@
         var c = controles(primero)[0];
         // Si el campo con error está dentro de un <details> cerrado, se abre.
         for (var d = primero.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
-        primero.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var suave = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+        primero.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'center' });
         if (c) c.focus({ preventScroll: true });
         return;
       }

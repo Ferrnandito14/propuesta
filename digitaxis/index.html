@@ -80,7 +80,7 @@ h2.display{font-size:clamp(38px,6vw,64px);margin-bottom:14px}
 .oscuro .bajada{color:var(--gris-claro)}
 
 /* Botones: pastilla; naranja solo para la acción principal */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid transparent;font:600 17px 'Barlow',sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s ease-out,background-color .2s,color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid transparent;font:600 17px 'Barlow',sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s ease-out}
 .btn:active{transform:scale(.97)}
 .btn-naranja{background:var(--naranja);color:#111}
 @media(hover:hover){.btn-naranja:hover{background:var(--amarillo)}}
@@ -245,7 +245,7 @@ footer a{color:var(--blanco)}
 .flota{position:fixed;right:14px;bottom:16px;z-index:45;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s ease-out,transform .2s ease-out}
 .flota.ver{opacity:1;transform:none;pointer-events:auto}
 @media(min-width:960px){.flota{display:none}}
-@media(prefers-reduced-motion:reduce){.flota{transition:opacity .2s}}
+@media(prefers-reduced-motion:reduce){.flota{transition:none;transform:none}.btn{transition:none}.btn:active{transform:none}}
 
 /* El formulario toma los colores de la marca */
 .rwa{--rwa-acento:var(--naranja);--rwa-fondo:#fff;--rwa-borde:#8A847B;--rwa-texto:var(--tinta);--rwa-suave:var(--gris)}
@@ -406,7 +406,7 @@ footer a{color:var(--blanco)}
           </div>
         </details>
         <button class="btn btn-naranja enviar-form" type="submit">Enviar reserva por WhatsApp</button>
-        <noscript><p class="sin-js">Para reservar, escribe a Digitaxis por WhatsApp con origen, destino, fecha, hora y vehículo.</p></noscript>
+        <noscript><p class="sin-js">Para reservar, <a href="https://wa.me/">abre WhatsApp</a> y escribe a Digitaxis origen, destino, fecha, hora y vehículo.</p></noscript>
       </form>
 
       <aside class="ticket oscuro" aria-labelledby="t-mensaje">
@@ -426,7 +426,7 @@ footer a{color:var(--blanco)}
     <p class="bajada">Lo que conviene saber antes de salir al aeropuerto. Confirma siempre con tu aerolínea.</p>
     <ul class="avisos">
       <li><b>Terminales temporales</b>Desde el 1 de septiembre de 2026, los vuelos nacionales e internacionales salen de terminales provisionales, después de los sismos del 24 de junio.</li>
-      <li><b>Llega con tiempo</b>El ministro de Transporte recomendó tres horas de antelación para vuelos internacionales y dos para nacionales.</li>
+      <li><b>Llega con tiempo</b>El ministro recomendó tres horas de antelación para vuelos internacionales y dos para nacionales.</li>
       <li><b>Aeropuerto en reparación</b>El ministro dijo esperar que alguna parte del aeropuerto funcione después del segundo semestre de 2027.</li>
     </ul>
     <p class="fuentes">Fuentes, revisadas el 22 de diciembre de 2026: <a href="https://www.elnacional.com/2026/09/aeropuerto-maiquetia-terminales-temporales-operaciones-vuelos-2026/" rel="noopener">El Nacional (01/09/2026)</a>, <a href="https://xn--eltequeo-j3a.com/maiquetia-opera-al-45-desde-terminales-temporales-y-apunta-a-recuperar-su-infraestructura-en-2027/" rel="noopener">El Tequeño (03/09/2026)</a> y <a href="https://eldiario.com/2026/12/11/aeropuerto-maiquetia-2027/" rel="noopener">elDiario (11/12/2026)</a>.</p>
