@@ -18,6 +18,21 @@
   document.addEventListener('click',function(e){var l=e.target.closest('a[href^="https://wa.me/"]');if(l)avisar(TXT_WA);});
   $$('a[aria-disabled=true]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();avisar('Documento por recibir de la Cámara. En la versión final aquí se descarga.');});});
 
+  /* Agenda por fecha: lo que ya pasó cambia solo a «Fecha pasada» y lo próximo va primero */
+  var hoy=new Date();hoy.setHours(0,0,0,0);
+  function fecha(el){var f=el.getAttribute('data-fecha');if(!f)return null;var p=f.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  $$('.lista-agenda').forEach(function(lista){
+    var fs=$$('.ficha',lista);
+    fs.forEach(function(x){var d=fecha(x),e=x.getAttribute('data-estado');
+      if(d&&d<hoy&&e!=='realizado'){x.setAttribute('data-estado','realizado');var t=$('[data-estado-txt]',x);if(t){t.className='estado e-realizado';t.textContent='Fecha pasada';}}});
+    function grupo(x){var d=fecha(x);if(!d)return 1;return d>=hoy?0:2;}
+    fs.sort(function(a,b){var ga=grupo(a),gb=grupo(b);if(ga!==gb)return ga-gb;var da=fecha(a),db=fecha(b);if(!da||!db)return 0;return ga===0?da-db:db-da;});
+    fs.forEach(function(x){lista.appendChild(x);});
+    var max=+lista.getAttribute('data-max')||0;
+    if(max){fs.forEach(function(x,i){x.hidden=i>=max;});}
+  });
+  var fr=$('.franja[data-fecha]');if(fr){var df=fecha(fr);if(df&&df<hoy)fr.hidden=true;}
+
   /* Filtros de la agenda */
   var chips=$$('[data-filtro]'),fichas=$$('.ficha[data-estado]');
   chips.forEach(function(c){c.addEventListener('click',function(){
