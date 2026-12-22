@@ -52,17 +52,6 @@
     revisar();
   }
 
-  /* Aparición suave al bajar */
-  var aparecen = document.querySelectorAll('.aparece');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ver'); io.unobserve(e.target); } });
-    }, {rootMargin: '0px 0px -8% 0px'});
-    aparecen.forEach(function (el) { io.observe(el); });
-  } else {
-    aparecen.forEach(function (el) { el.classList.add('ver'); });
-  }
-
   /* Formularios que arman el mensaje de WhatsApp */
   function armarForm(form, armar) {
     var previa = form.querySelector('.previa');
@@ -106,7 +95,7 @@
   /* Datos del catálogo */
   var grilla = document.getElementById('grilla');
   var ficha = document.getElementById('ficha');
-  var cats = document.getElementById('cats');
+  var cats = document.querySelector('.ambs');
   if (!grilla && !ficha && !cats) return;
 
   fetch('productos.json').then(function (r) {
@@ -126,11 +115,13 @@
         '<figcaption><a href="' + esc(f.fuente) + '" target="_blank" rel="noopener"' + (corto ? ' aria-label="Foto: Mueblería Bepra, Instagram ' + esc(f.fecha) + '">Foto: Bepra' : '>Foto: Mueblería Bepra, Instagram ' + esc(f.fecha)) + '</a></figcaption></figure>';
     }
     function marca(p) {
-      return p.estado === 'real' ? '<span class="marca-real">De su Instagram</span>' : '<span class="marca-ej">Modelo de ejemplo</span>';
+      if (p.estado === 'real') return '<span class="marca-real">Foto real</span>';
+      return '<span class="marca-ej">' + (p.estado === 'sinfoto' ? 'Foto por llegar' : 'Modelo de ejemplo') + '</span>';
     }
 
     function tarjeta(p) {
-      return '<article class="prod">' + foto(p.fotos[0], '', p.hueco) +
+      var conFoto = p.fotos && p.fotos.length;
+      return '<article class="prod' + (conFoto ? '' : ' sinfoto') + '">' + (conFoto ? foto(p.fotos[0]) : '') +
         '<div class="prod-info"><span class="cat-n">' + esc(nombreCat[p.cat]) + ' · ref. ' + esc(p.ref) + '</span>' +
         '<h3><a href="mueble.html?m=' + encodeURIComponent(p.id) + '" style="text-decoration:none">' + esc(p.nombre) + '</a></h3>' +
         marca(p) +
@@ -145,7 +136,7 @@
     if (cats) {
       document.querySelectorAll('[data-cat],[data-amb]').forEach(function (a) {
         var c = a.getAttribute('data-cat'), am = a.getAttribute('data-amb');
-        var n = d.productos.filter(function (p) { return c ? p.cat === c : (p.amb || []).indexOf(am) > -1; }).length;
+        var n = d.productos.filter(function (p) { return p.fotos.length && (c ? p.cat === c : (p.amb || []).indexOf(am) > -1); }).length;
         var s = a.querySelector('small');
         if (s) s.textContent = n + (n === 1 ? ' modelo' : ' modelos');
       });
@@ -178,10 +169,13 @@
           if (f === 'todo') return true;
           return estado.modo === 'amb' ? (p.amb || []).indexOf(f) > -1 : p.cat === f;
         });
-        grilla.innerHTML = lista.length ? lista.map(tarjeta).join('') : '<p class="vacio">No hay modelos aquí todavía.</p>';
+        var con = lista.filter(function (p) { return p.fotos.length; });
+        var sin = lista.filter(function (p) { return !p.fotos.length; });
+        grilla.innerHTML = (lista.length ? con.map(tarjeta).join('') : '<p class="vacio">No hay modelos aquí todavía.</p>') +
+          (sin.length ? '<div class="aparte"><h3>Sin foto todavía</h3><p class="nota">Trabajos que hacemos y que esta propuesta muestra sin foto, para no usar imágenes ajenas.</p><div class="grilla-sin">' + sin.map(tarjeta).join('') + '</div></div>' : '');
         var cuenta = document.getElementById('cuenta');
         var nombre = estado.modo === 'amb' ? nombreAmb[f] : nombreCat[f];
-        if (cuenta) cuenta.textContent = lista.length + (lista.length === 1 ? ' modelo' : ' modelos') + (f === 'todo' ? '' : (estado.modo === 'amb' ? ' para ' : ' en ') + nombre);
+        if (cuenta) cuenta.textContent = con.length + (con.length === 1 ? ' modelo con foto' : ' modelos con foto') + (sin.length ? ' y ' + sin.length + ' sin foto' : '') + (f === 'todo' ? '' : (estado.modo === 'amb' ? ' para ' : ' en ') + nombre);
         var u = new URL(location.href);
         u.searchParams.delete('cat'); u.searchParams.delete('amb');
         if (f !== 'todo') u.searchParams.set(estado.modo, f);
@@ -217,18 +211,18 @@
       migaCat.textContent = nombreCat[p.cat];
       migaCat.href = 'catalogo.html?cat=' + encodeURIComponent(p.cat);
       ficha.innerHTML =
-        '<div class="galeria">' + foto(p.fotos[0], 'alto', p.hueco, true) +
-        (p.fotos.length > 1 ? '<div class="min">' + p.fotos.slice(1).map(function (x) { return foto(x, '', '', false, true); }).join('') + '</div>' : '') +
-        '<p class="nota">' + (p.estado === 'real' ? 'Más fotos y video de este modelo por confirmar con Bepra.' : 'Foto por confirmar con Bepra.') + '</p></div>' +
-        '<div><span class="etq">' + esc(nombreCat[p.cat]) + ' · ref. ' + esc(p.ref) + '</span>' +
-        '<h1>' + esc(p.nombre) + '</h1>' + marca(p) +
+        '<div class="galeria">' + (p.fotos.length ? foto(p.fotos[0], 'alto', '', true) +
+          (p.fotos.length > 1 ? '<div class="min">' + p.fotos.slice(1).map(function (x) { return foto(x, '', '', false, true); }).join('') + '</div>' : '')
+          : '<div class="panel-sin"><img src="f/logo-bepra.svg" alt="" width="64" height="64"><p>Este modelo todavía no tiene foto en la propuesta.</p><p>Pida por WhatsApp fotos de trabajos como este.</p></div>') +
+        '</div>' +
+        '<div><h1>' + esc(p.nombre) + '</h1><p class="meta">' + esc(nombreCat[p.cat]) + ' · ref. ' + esc(p.ref) + '</p>' + marca(p) +
         '<p class="lead" style="margin-top:14px">' + esc(p.resumen) + '</p>' +
         '<table class="tabla"><tbody>' +
-        '<tr><th scope="row">Medidas</th><td><em class="pendiente">' + esc(p.medidas) + '</em></td></tr>' +
-        '<tr><th scope="row">Materiales</th><td><em class="pendiente">' + esc(p.material) + '</em></td></tr>' +
-        '<tr><th scope="row">Variantes</th><td><em class="pendiente">' + esc(p.variantes) + '</em></td></tr>' +
+        '<tr><th scope="row">Medidas</th><td class="pend">' + esc(p.medidas) + '</td></tr>' +
+        '<tr><th scope="row">Materiales</th><td class="pend">' + esc(p.material) + '</td></tr>' +
+        '<tr><th scope="row">Variantes</th><td class="pend">' + esc(p.variantes) + '</td></tr>' +
         '<tr><th scope="row">Precio</th><td><b>' + esc(p.precio) + '</b></td></tr>' +
-        '<tr><th scope="row">Tiempo de entrega</th><td><em class="pendiente">' + esc(p.entrega) + '</em></td></tr>' +
+        '<tr><th scope="row">Tiempo de entrega</th><td class="pend">' + esc(p.entrega) + '</td></tr>' +
         '</tbody></table>' +
         '<form class="form" id="pedir" novalidate>' +
         '<h2 style="font-size:24px;margin:0">Pedir este modelo</h2>' +
@@ -251,7 +245,7 @@
       });
       var otros = document.getElementById('otros');
       if (otros) {
-        otros.innerHTML = d.productos.filter(function (x) { return x.id !== p.id; }).slice(0, 3).map(tarjeta).join('');
+        otros.innerHTML = d.productos.filter(function (x) { return x.id !== p.id && x.fotos.length; }).sort(function (a, b) { return (b.cat === p.cat) - (a.cat === p.cat); }).slice(0, 3).map(tarjeta).join('');
       }
     }
   }).catch(function () {

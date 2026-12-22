@@ -1,5 +1,5 @@
 {
-  "nota": "Catálogo de la propuesta. Los muebles marcados \"real\" salen de publicaciones de Instagram @bepramuebleria (vistas el 12/12/2026), con su foto y su enlace. Los marcados \"ejemplo\" son tipos de trabajo que Bepra hace pero sin foto todavía. Medidas, materiales no publicados, tiempos y precios están por confirmar con Bepra.",
+  "nota": "Catálogo de la propuesta. Los muebles marcados \"real\" o \"sinfoto\" salen de publicaciones de Instagram @bepramuebleria (vistas el 12/12/2026), con su foto y su enlace. Los marcados \"ejemplo\" son tipos de trabajo que Bepra hace pero sin foto todavía. Medidas, materiales no publicados, tiempos y precios están por confirmar con Bepra.",
   "fotos": {
     "juego-cuarto": {
       "alt": "Cama con cabecera de listones dorados, mesas de noche y cómoda en blanco",
@@ -129,11 +129,11 @@
       "estado": "real",
       "nombre": "Juego de cuarto",
       "cat": "cuarto",
-      "resumen": "Cama con cabecera de listones dorados, dos mesas de noche y cómoda, en blanco, según las fotos de su Instagram.",
+      "resumen": "Cama con cabecera de listones dorados, dos mesas de noche y cómoda, en blanco.",
       "medidas": "Por confirmar (tamaño de cama y de cada pieza)",
       "material": "Por confirmar",
       "variantes": "Por confirmar (tamaños de cama, colores)",
-      "precio": "A consultar (no publicado)",
+      "precio": "A consultar",
       "entrega": "Por confirmar",
       "fotos": [
         "juego-cuarto"
@@ -152,7 +152,7 @@
       "medidas": "Por confirmar (módulos y largo total)",
       "material": "Tela y estructura por confirmar",
       "variantes": "Por confirmar (módulos, telas, colores)",
-      "precio": "A consultar (no publicado)",
+      "precio": "A consultar",
       "entrega": "Por confirmar",
       "fotos": [
         "juego-sala-gris"
@@ -171,7 +171,7 @@
       "medidas": "Por confirmar",
       "material": "Tela y estructura por confirmar",
       "variantes": "Por confirmar (piezas del juego, colores)",
-      "precio": "A consultar (no publicado)",
+      "precio": "A consultar",
       "entrega": "Por confirmar",
       "fotos": [
         "juego-sala-blanco"
@@ -190,7 +190,7 @@
       "medidas": "Por confirmar",
       "material": "Tela y acabado dorado por confirmar",
       "variantes": "Por confirmar",
-      "precio": "A consultar (no publicado)",
+      "precio": "A consultar",
       "entrega": "Por confirmar",
       "fotos": [
         "sofa-dorado"
@@ -209,7 +209,7 @@
       "medidas": "Por confirmar",
       "material": "Tela por confirmar; mesa en madera",
       "variantes": "Por confirmar (colores de tela)",
-      "precio": "A consultar (no publicado)",
+      "precio": "A consultar",
       "entrega": "Por confirmar",
       "fotos": [
         "detalle-sofa-curvo"
@@ -221,14 +221,14 @@
     {
       "id": "comedor-de-roble",
       "ref": "BEP-06",
-      "estado": "real",
+      "estado": "sinfoto",
       "nombre": "Comedor con mesa de roble",
       "cat": "mesas",
-      "resumen": "Mesa en madera de roble con base arquitectónica y sillas tapizadas en tela antifluidos, según su publicación del 11 de diciembre.",
+      "resumen": "Mesa en madera de roble con base arquitectónica y sillas tapizadas en tela antifluidos. Es el comedor que mostramos el 11 de diciembre.",
       "medidas": "Por confirmar (largo y número de puestos)",
       "material": "Mesa en madera de roble; sillas tapizadas en tela antifluidos",
       "variantes": "Por confirmar",
-      "precio": "A consultar (no publicado)",
+      "precio": "A consultar",
       "entrega": "Por confirmar",
       "fotos": [],
       "hueco": "Comedor de roble de su publicación del 11/12/2026",
@@ -242,11 +242,11 @@
       "estado": "real",
       "nombre": "Mesas de comedor",
       "cat": "mesas",
-      "resumen": "Algunas de las mesas que han vendido, con sillas tapizadas y distintas bases.",
+      "resumen": "Algunas de las mesas que hemos vendido, con sillas tapizadas y distintas bases.",
       "medidas": "Por confirmar (número de puestos)",
       "material": "Por confirmar",
       "variantes": "Por confirmar (forma, tapa de vidrio o madera)",
-      "precio": "A consultar (no publicado)",
+      "precio": "A consultar",
       "entrega": "Por confirmar",
       "fotos": [
         "sala-comedor",
@@ -266,7 +266,7 @@
       "medidas": "Según el espacio del cliente",
       "material": "Por confirmar",
       "variantes": "Por confirmar (puertas, iluminación, colores)",
-      "precio": "A consultar (no publicado)",
+      "precio": "A consultar",
       "entrega": "Por confirmar, incluye instalación por confirmar",
       "fotos": [
         "closet-luz",
@@ -286,7 +286,7 @@
       "medidas": "Según el espacio del cliente",
       "material": "Por confirmar (tipo de mesón)",
       "variantes": "Por confirmar",
-      "precio": "A consultar (no publicado)",
+      "precio": "A consultar",
       "entrega": "Por confirmar, incluye instalación por confirmar",
       "fotos": [
         "cocina-detalle"
@@ -305,7 +305,7 @@
       "medidas": "Según la pared del cliente",
       "material": "Madera, tipo y acabado por confirmar",
       "variantes": "Por confirmar (listones, paneles, tonos)",
-      "precio": "A consultar (no publicado) (por metro, por confirmar)",
+      "precio": "A consultar, por metro",
       "entrega": "Por confirmar, incluye instalación por confirmar",
       "fotos": [],
       "hueco": "Pared revestida terminada",
@@ -325,7 +325,7 @@
       "medidas": "Según el vano del cliente",
       "material": "Madera, tipo y herrajes por confirmar",
       "variantes": "Por confirmar",
-      "precio": "A consultar (no publicado)",
+      "precio": "A consultar",
       "entrega": "Por confirmar, incluye instalación por confirmar",
       "fotos": [],
       "hueco": "Puerta oculta cerrada y abierta",
@@ -344,7 +344,7 @@
       "medidas": "Según el proyecto",
       "material": "Por confirmar según el proyecto",
       "variantes": "Por proyecto",
-      "precio": "A consultar (no publicado) por proyecto",
+      "precio": "A consultar, por proyecto",
       "entrega": "Por confirmar según el proyecto",
       "fotos": [],
       "hueco": "Proyecto de hotel o comercio terminado (sin personas)",
