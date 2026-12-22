@@ -210,3 +210,6 @@ html:not(.js) .resumen{display:none}
 a.fuente-p{color:var(--gris);display:inline-flex;align-items:center;min-height:44px}
 .equipo-t{font-size:clamp(28px,3.6vw,40px)}
 @media(min-width:900px){.consultorio{row-gap:64px}}
+.sello-sin{font-size:clamp(30px,4vw,38px);line-height:1.1}
+html:not(.js) .form .lead{display:none}
+@media(prefers-reduced-motion:reduce){.opciones button,.dias button{transition:none}}
