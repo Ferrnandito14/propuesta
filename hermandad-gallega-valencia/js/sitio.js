@@ -9,6 +9,7 @@
   /* Menú del teléfono */
   var b=document.querySelector(".burger"),m=document.getElementById("menu");
   if(b&&m){b.addEventListener("click",function(){var a=m.classList.toggle("abierto");b.setAttribute("aria-expanded",a?"true":"false")});}
+  if(b&&m){document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("abierto")){m.classList.remove("abierto");b.setAttribute("aria-expanded","false");b.focus()}});}
 
   /* Carrusel de portada: cambia cada 8 segundos, se detiene con «reducir movimiento» */
   var hero=document.querySelector(".hero .fotos");

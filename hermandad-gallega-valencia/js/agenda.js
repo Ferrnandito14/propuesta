@@ -3,17 +3,17 @@
   var EV=[
     {id:"fiesta-celeste",d:"2026-12-18",dia:"18",mes:"dic",t:"Fiesta Celeste del fútbol",estado:"anunciado",cat:"Deportes",lugar:"Salón de Usos Múltiples",
      txt:"Fiesta de fin de año de la familia del fútbol del club, a las 5:30 p.m.",fuente:"ig",fuenteTxt:"Fuente: afiche publicado en Instagram @hermandadg_val el 11 de diciembre de 2026.",img:"afiche-fiesta-celeste",iw:640,ih:801,alt:"Afiche de la Fiesta Celeste del 18 de diciembre"},
-    {id:"fin-de-ano-tasca",d:"2026-12-30",dia:"",mes:"dic",t:"Gran Fiesta de Fin de Año en la Tasca Rías de Galicia",estado:"anunciado",cat:"Tasca",lugar:"Tasca Rías de Galicia",pc:true,hasta:"2026-12-31",
-     txt:"Anunciada por el club en diciembre. Aquí irían la fecha, la hora, la música y cómo se compran las entradas.",fuente:"ig",fuenteTxt:"Fuente: publicación en Instagram @hermandadgallegaoficial del 9 de diciembre de 2026.",enlace:"tasca/#reservar",enlaceTxt:"Reservar mesa"},
+    {id:"fin-de-ano-tasca",d:"2026-12-30",dia:"",mes:"fin de año",t:"Gran Fiesta de Fin de Año en la Tasca Rías de Galicia",estado:"anunciado",cat:"Tasca",lugar:"Tasca Rías de Galicia",pc:true,hasta:"2026-12-31",
+     txt:"Anunciada por el club en diciembre. Fecha y entradas por confirmar.",fuente:"ig",fuenteTxt:"Fuente: publicación en Instagram @hermandadgallegaoficial del 9 de diciembre de 2026.",enlace:"tasca/#reservar",enlaceTxt:"Reservar mesa"},
     {id:"cierre-cultural",d:"2026-12-10",dia:"",mes:"dic",t:"Cierre cultural: Aires da Terra y Flamenco",estado:"anunciado",cat:"Cultura",lugar:"Plaza de los Gallegos Ilustres",pc:true,hasta:"2026-12-17",
      txt:"Jueves a las 7:30 p.m., entrada libre para socios y público en general. El afiche no trae el día del mes.",fuente:"ig",fuenteTxt:"Fuente: afiche publicado en Instagram @hermandadgallegaoficial el 7 de diciembre de 2026.",img:"afiche-cierre-cultural",iw:540,ih:960,alt:"Afiche del cierre cultural Aires da Terra y Flamenco"},
     {id:"tenis-navidad",d:"2026-11-10",dia:"10",mes:"nov",t:"Copa Navidad de Tenis 2026",estado:"encurso",cat:"Deportes",lugar:"Canchas de tenis",
-     txt:"Torneo de fin de año en las canchas del club. Fecha de cierre por confirmar. Aquí irían los cuadros y los resultados por categoría.",fuente:"ig",fuenteTxt:"Fuente: publicación en Instagram @hermandadgallegaoficial del 10 de noviembre de 2026.",img:"copa-navidad-tenis",iw:480,ih:480,alt:"Pieza de la Copa Navidad de tenis 2026"},
+     txt:"Torneo de fin de año en las canchas del club. Arrancó en noviembre; fecha de cierre por confirmar.",fuente:"ig",fuenteTxt:"Fuente: publicación en Instagram @hermandadgallegaoficial del 10 de noviembre de 2026.",img:"copa-navidad-tenis",iw:480,ih:480,alt:"Pieza de la Copa Navidad de tenis 2026"},
     {id:"copa-baloncesto",d:"2026-12-21",dia:"21",mes:"dic",t:"Final de la Copa Navidad de Baloncesto",estado:"realizado",cat:"Deportes",lugar:"Canchas del club",
      txt:"Seis categorías y más de 24 equipos.",fuente:"https://www.instagram.com/p/DhNMIcxGPdi/",fuenteTxt:"Fuente: Instagram @hermandadgallegaoficial, 21 de diciembre de 2026.",img:"copa-navidad-baloncesto",iw:1200,ih:897,alt:"Equipo de baloncesto adulto con el trofeo"},
     {id:"finales-bolas",d:"2026-12-10",dia:"10",mes:"dic",t:"Finales de bolas criollas",estado:"realizado",cat:"Deportes",lugar:"Canchas de bolas criollas",
      txt:"Campeones: Valkirias en femenino y Vikingos en masculino. El 11 de diciembre hubo celebración junto al Salón Balaídos.",fuente:"https://www.instagram.com/p/Dg-g6nMGCmK/",fuenteTxt:"Fuente: Instagram @hermandadgallegaoficial, 15 de diciembre de 2026.",img:"bolas-criollas-femenino",iw:1200,ih:900,alt:"Equipo femenino de bolas criollas"},
-    {id:"concierto-salsa",d:"2026-12-05",dia:"5",mes:"dic",t:"Concierto de salsa en el club",estado:"realizado",cat:"Club",lugar:"Club",
+    {id:"concierto-salsa",d:"2026-12-05",dia:"5",mes:"dic",t:"Concierto de salsa en el club",estado:"realizado",cat:"Club",lugar:"Sede del club",
      txt:"Noche de salsa en vivo. El club publicó cómo se vivió el 7 de diciembre.",fuente:"ig",fuenteTxt:"Fuente: Instagram @hermandadgallegaoficial, 7 de diciembre de 2026."},
     {id:"capilla",d:"2026-10-25",dia:"25",mes:"oct",t:"Primera piedra de la capilla del club",estado:"realizado",cat:"Fe y tradición",lugar:"Club",
      txt:"Tras la misa mensual del club se colocó la primera piedra de la Capilla de la Hermandad.",fuente:"https://fm.uc.edu.ve/2026/11/04/hermandad-gallega-de-valencia-iniciara-construccion-de-su-capilla/13/",fuenteTxt:"Fuente: Universitaria 104.5 FM (Universidad de Carabobo), 4 de noviembre de 2026."},
@@ -43,7 +43,7 @@
   var fr=document.getElementById("franja-lista");
   if(fr){
     fr.innerHTML=EV.filter(function(e){return e.estado!=="realizado"}).sort(function(a,b){return a.d<b.d?-1:1}).map(function(e){
-      return '<a href="'+raiz+'agenda/#'+e.id+'">'+esc(e.estado==="encurso"?"En curso":(e.dia+" "+e.mes).trim())+' · '+esc(e.t)+(e.ej?' (ejemplo)':'')+(e.pc?' (fecha por confirmar)':'')+'</a>';
+      return '<a href="'+raiz+'agenda/#'+e.id+'">'+esc(e.estado==="encurso"?"Desde "+e.dia+" "+e.mes:(e.dia+" "+e.mes).trim())+' · '+esc(e.t)+(e.estado==="encurso"?" (cierre por confirmar)":"")+(e.ej?' (ejemplo)':'')+(e.pc?' (fecha por confirmar)':'')+'</a>';
     }).join("");
   }
 
