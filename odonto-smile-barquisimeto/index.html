@@ -84,23 +84,22 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
   <div class="wrap trat-grid">
     <div class="trat-intro">
       <h2>Tratamientos</h2>
-      <p class="lead">El plan y el precio de cada caso los define el especialista después de revisarte.</p>
+      <p class="lead">Los que el consultorio anuncia en su Instagram.</p>
     </div>
     <ul class="trat-lista">
       <li>
         <h3>Ortodoncia</h3>
-        <p>Corrige la posición de los dientes y la mordida. El tipo de aparato lo indica el especialista según tu caso. En sus promociones, la instalación ha incluido consulta de valoración y panorámica dental.</p>
+        <p>En sus promociones, la instalación ha incluido consulta de valoración y panorámica dental.</p>
         <a class="mas" href="#cita" data-trat-elegir="Ortodoncia">Pedir cita de ortodoncia</a>
       </li>
       <li>
         <h3>Implantes</h3>
-        <p>Reemplazan un diente que falta con una raíz artificial y una corona encima. Antes de indicarlo, el especialista evalúa el hueso y la salud de la encía.</p>
         <a class="mas" href="#cita" data-trat-elegir="Implantes">Pedir cita de implantes</a>
       </li>
       <li>
         <h3>Limpieza, resinas y extracciones</h3>
         <p>También extracción de cordales.</p>
-        <a class="mas" href="#cita" data-trat-elegir="Limpieza">Pedir cita de limpieza</a>
+        <a class="mas" href="#cita" data-trat-elegir="Limpieza, resinas o extracciones">Pedir cita para alguno de estos</a>
       </li>
       <li>
         <h3>Tratamiento de conducto y prótesis</h3>
@@ -113,7 +112,7 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
 <section class="sec sec-crema" id="promociones">
   <div class="wrap">
     <h2>Promociones</h2>
-    <p class="lead">Cada promoción dice hasta qué día vale.</p>
+    <p class="lead">Si hay una vigente, va primero. Las que ya pasaron quedan más abajo.</p>
 
     <div id="listaPromos">
       <article class="ticket promo es-ejemplo" data-fin="auto">
@@ -173,9 +172,6 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
     <div>
       <h3 class="equipo-t">Quiénes te atienden</h3>
       <p class="lead">Un equipo de varios especialistas. La foto es de su compartir navideño de diciembre.</p>
-      <dl class="datos-c">
-        <div><dt>Dónde</dt><dd>C.C. Santiago Plaza, local 1-11</dd></div>
-      </dl>
     </div>
   </div>
 </section>
@@ -185,14 +181,14 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
     <form class="form" id="formCita" novalidate>
       <h2>Pide tu cita</h2>
       <p class="lead">Elige el tratamiento y el día. Se abre WhatsApp con tu mensaje listo y el consultorio te confirma la hora.</p>
-      <noscript><p class="sin-js">Este formulario necesita JavaScript. Puedes escribir directo: <a href="https://wa.me/?text=Hola%2C%20quiero%20pedir%20una%20cita.">abrir WhatsApp</a>.</p></noscript>
+      <noscript><p class="sin-js"><a class="btn btn-wa" href="https://wa.me/?text=Hola%2C%20quiero%20pedir%20una%20cita.">Pide tu cita por WhatsApp</a></p></noscript>
 
       <fieldset class="paso">
         <legend>¿Qué tratamiento?</legend>
         <div class="opciones" data-grupo="trat">
           <button type="button" aria-pressed="false" data-v="Ortodoncia">Ortodoncia</button>
           <button type="button" aria-pressed="false" data-v="Implantes">Implantes</button>
-          <button type="button" aria-pressed="false" data-v="Limpieza">Limpieza</button>
+          <button type="button" aria-pressed="false" data-v="Limpieza, resinas o extracciones">Limpieza, resinas o extracciones</button>
           <button type="button" aria-pressed="false" data-v="Otro tratamiento">Otro</button>
           <button type="button" aria-pressed="false" data-v="Una evaluación, no sé qué necesito">No sé, quiero una evaluación</button>
         </div>
@@ -229,7 +225,7 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
       </details>
 
       <label class="campo" for="nombre">Tu nombre <span>(opcional)</span>
-        <input id="nombre" name="nombre" type="text" autocomplete="given-name" maxlength="40">
+        <input id="nombre" name="nombre" type="text" autocomplete="given-name" maxlength="80">
       </label>
     </form>
 
@@ -253,15 +249,11 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
       <h2 class="faq-t">Preguntas frecuentes</h2>
       <details>
         <summary>¿Cómo sé si una promoción sigue vigente?</summary>
-        <p>Cada promoción lleva un sello con el último día en que vale. Las que ya pasaron están en «Promociones anteriores».</p>
+        <p>Si hay una vigente, aparece primero en Promociones. Las que ya pasaron están en «Promociones anteriores».</p>
       </details>
       <details>
         <summary>¿Cómo pido una cita?</summary>
         <p>Desde esta página: eliges el tratamiento y el día, y el consultorio te confirma por WhatsApp.</p>
-      </details>
-      <details>
-        <summary>¿El precio de una promoción sirve para cualquier caso?</summary>
-        <p>No siempre. El especialista te revisa y te dice si la promoción aplica a tu caso y qué incluye.</p>
       </details>
     </div>
   </div>

@@ -13,7 +13,7 @@
   function $(s,c){return (c||document).querySelector(s)}
   function $$(s,c){return [].slice.call((c||document).querySelectorAll(s))}
 
-  /* 1. Promociones: fechas de ejemplo relativas a hoy, estado y orden */
+  /* 1. Promociones: estado según la fecha de fin y orden */
   var vigentes=[];
   $$('.ticket').forEach(function(t){
     var fin=t.dataset.fin==='auto'?sumar(6):t.dataset.fin==='pasada'?sumar(-1):leer(t.dataset.fin);
@@ -31,7 +31,7 @@
       est.textContent=quedan<=2?'Vence pronto':'Vigente';
       est.className='estado'+(quedan<=2?' pronto':'');
       q.textContent=quedan===0?'Último día: hoy':quedan===1?'Queda 1 día':'Quedan '+quedan+' días';
-      var tit=$('.ticket-t',t).textContent.trim()+($('.ejemplo:not(.real)',t)?' (de ejemplo)':'');
+      var tit=$('.ticket-t',t).textContent.trim();
       if(vigentes.indexOf(tit)<0)vigentes.push(tit);
     }
   });
@@ -46,11 +46,11 @@
     opPromo.insertBefore(b,opPromo.firstChild);
   });
   var dias=$('#dias');
-  for(var i=0;i<7;i++){
+  for(var i=1;i<=7;i++){
     var d=sumar(i),b=document.createElement('button');
-    b.type='button';b.setAttribute('aria-pressed','false');b.dataset.v=i===0?'hoy, '+larga(d):i===1?'mañana, '+larga(d):'el '+larga(d);
-    b.setAttribute('aria-label',(i===0?'hoy, ':'')+larga(d));
-    b.innerHTML=(i===0?'hoy':DCORTO[d.getDay()])+'<b>'+d.getDate()+'</b>'+MESES[d.getMonth()].slice(0,3);
+    b.type='button';b.setAttribute('aria-pressed','false');b.dataset.v=i===1?'mañana, '+larga(d):'el '+larga(d);
+    b.setAttribute('aria-label',(i===1?'mañana, ':'')+larga(d));
+    b.innerHTML=DCORTO[d.getDay()]+'<b>'+d.getDate()+'</b>'+MESES[d.getMonth()].slice(0,3);
     dias.appendChild(b);
   }
 
