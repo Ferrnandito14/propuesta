@@ -60,7 +60,8 @@
       filtros.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
       var vistos = 0;
       lista.forEach(function (o) {
-        var ver = f === "todas" || o.getAttribute("data-estado") === f;
+        var desde = o.getAttribute("data-desde");
+        var ver = (f === "todas" || o.getAttribute("data-estado") === f) && !(desde && hoy < dia(desde));
         o.hidden = !ver;
         if (ver) vistos++;
       });

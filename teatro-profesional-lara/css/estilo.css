@@ -1,21 +1,24 @@
 /* Teatro Profesional de Lara: propuesta de diseño */
 @font-face{font-family:"Bodoni Moda";src:url(../fuentes/bodonimoda-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Oswald";src:url(../fuentes/oswald-wght.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Figtree";src:url(../fuentes/figtree-wght.woff2) format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
 :root{
-  --fondo:#140c0e;
-  --fondo-2:#1e1215;
-  --panel:#26171b;
-  --linea:#3d272c;
-  --texto:#f4ece2;
-  --suave:#c9b9aa;
-  --telon:#a31d33;
-  --telon-2:#c42a43;
-  --oro:#e9b949;
-  --oro-2:#f5d27e;
+  /* Colores tomados del afiche de «Sin Paz»: madera oscura, ámbar, rojo de la rendija */
+  --fondo:#0e0804;
+  --fondo-2:#170c05;
+  --panel:#21130a;
+  --linea:#3d2412;
+  --texto:#f6e8d4;
+  --suave:#cfb596;
+  --telon:#b3171a;
+  --telon-2:#d42a22;
+  --oro:#ec9527;
+  --oro-2:#f6b765;
   --verde:#5fbf8a;
-  --radio:14px;
+  --radio:10px;
   --ancho:1160px;
-  --titulo:"Bodoni Moda",Georgia,"Times New Roman",serif;
+  --titulo:"Oswald","Arial Narrow",Impact,sans-serif;
+  --serif:"Bodoni Moda",Georgia,"Times New Roman",serif;
   --cuerpo:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
@@ -26,10 +29,10 @@ img{max-width:100%;height:auto;display:block}
 a{color:var(--oro-2)}
 a:hover{color:#fff}
 :focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:var(--titulo);font-weight:700;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
-h1{font-size:clamp(2.6rem,8vw,5.6rem)}
-h2{font-size:clamp(1.9rem,4.4vw,3rem)}
-h3{font-size:1.45rem}
+h1,h2,h3{font-family:var(--titulo);font-weight:600;line-height:1.02;margin:0 0 .45em;letter-spacing:.01em;text-transform:uppercase}
+h1{font-size:clamp(3rem,10vw,6.4rem);color:var(--oro);font-weight:700}
+h2{font-size:clamp(1.9rem,4.6vw,3.1rem)}
+h3{font-size:1.4rem;letter-spacing:.02em}
 p{margin:0 0 1em}
 .wrap{width:100%;max-width:var(--ancho);margin:0 auto;padding:0 16px}
 @media (min-width:700px){.wrap{padding:0 28px}}
@@ -269,3 +272,49 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
 /* Pulido 14/12/2026 */
 [hidden]{display:none!important}
+
+/* Identidad del teatro (diciembre 2026): madera, ámbar y rojo del afiche de «Sin Paz» */
+body{background:
+  linear-gradient(90deg,rgba(0,0,0,.35),transparent 18%,transparent 82%,rgba(0,0,0,.35)),
+  var(--fondo)}
+.marca{flex-direction:row;align-items:center;gap:12px}
+.monograma{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--oro);color:var(--oro);font:700 1.05rem/1 var(--titulo);letter-spacing:.06em;border-radius:4px}
+.marca-txt{display:flex;flex-direction:column;line-height:1.1}
+.marca .marca-txt b{font-family:var(--serif);font-size:.86rem;letter-spacing:.16em;text-transform:uppercase;color:var(--texto)}
+.marca .marca-txt span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oro)}
+@media (max-width:420px){.marca .marca-txt b{font-size:.74rem;letter-spacing:.1em}.monograma{width:40px;height:40px;font-size:.92rem}}
+.heroe{background:
+  radial-gradient(ellipse 22% 70% at 74% 45%,rgba(212,42,34,.42),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 140px),
+  linear-gradient(100deg,#120904 0%,#2a1407 40%,#3b1c08 62%,#1a0c05 100%)}
+.heroe::before{background:linear-gradient(90deg,rgba(14,8,4,.96) 0%,rgba(14,8,4,.86) 46%,rgba(14,8,4,.25) 100%)}
+.rotulo{font-family:var(--serif);letter-spacing:.2em;color:var(--oro-2)}
+.lead{color:var(--suave)}
+.btn{border-radius:4px;text-transform:uppercase;letter-spacing:.08em;font-family:var(--titulo);font-weight:600}
+.btn-oro{background:var(--oro);color:#1b0d03}
+.btn-oro:hover{background:var(--oro-2);color:#1b0d03}
+nav.menu a{border-radius:4px;text-transform:uppercase;letter-spacing:.08em;font-family:var(--titulo);font-weight:500;font-size:.98rem}
+.franja{background:linear-gradient(90deg,#8e1114,var(--telon) 50%,#8e1114)}
+.franja .f-et{color:#8e1114;border-radius:3px}
+.cuenta b{font-family:var(--titulo);color:var(--oro)}
+.cuenta{border-radius:6px}
+.pasos li::before{font-family:var(--titulo);background:var(--oro);color:#1b0d03;border-radius:4px}
+.fecha-caja b{font-family:var(--titulo)}
+.cifra b{font-family:var(--titulo);color:var(--oro)}
+.cita p{font-family:var(--serif);font-style:italic}
+.linea .anio{font-family:var(--titulo);letter-spacing:.06em}
+.obra,.form,.tabla-datos,.pasos li,.funciones li,.cifra div{border-radius:6px}
+.sello{border-radius:3px}
+.foto{border-radius:6px}
+.obra h3 a{color:var(--texto)}
+.hueco b{font-family:var(--titulo);text-transform:uppercase;letter-spacing:.04em}
+.form h2{font-size:1.7rem}
+footer.site h2{font-family:var(--titulo);letter-spacing:.06em}
+.proxima{border:1px dashed var(--oro)}
+.proxima .obra-cuerpo{justify-content:center}
+.h1{font-family:var(--titulo);font-weight:700;line-height:1.02;margin:0 0 .45em;text-transform:uppercase;font-size:clamp(2.6rem,8vw,5.2rem);color:var(--oro)}
+.obras .proxima{grid-column:1/-1}
+.proxima .obra-cuerpo{display:grid;gap:6px 20px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.proxima .obra-cuerpo{grid-template-columns:minmax(0,1fr) auto;align-items:center}.proxima .pie-obra{grid-column:2;grid-row:1/4;padding-top:0}}
+.proxima .sello{justify-self:start}
+.filtros button{border-radius:4px;font-family:var(--titulo);text-transform:uppercase;letter-spacing:.06em}
