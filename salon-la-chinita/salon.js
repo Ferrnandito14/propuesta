@@ -28,38 +28,22 @@
   function reiniciar(){clearInterval(timer);if(!pausado)timer=setInterval(function(){ver(actual+1)},7000);}
   function marcarPausa(){pausa.setAttribute('aria-pressed',pausado);pausa.textContent=pausado?'Reanudar':'Pausar';}
   pausa.addEventListener('click',function(){pausado=!pausado;marcarPausa();reiniciar();});
-  var caja=$('.portada-foto');
+  var caja=$('.carrusel');
   caja.addEventListener('mouseenter',function(){clearInterval(timer)});caja.addEventListener('mouseleave',reiniciar);
   caja.addEventListener('focusin',function(){clearInterval(timer)});caja.addEventListener('focusout',reiniciar);
   marcarPausa();ver(0);reiniciar();
 
-  /* Pestañas de la galería */
-  var tabs=$$('[role=tab]');
-  function elegirTab(t,foco){
-    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
-    if(foco)t.focus();
-  }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){elegirTab(t)});
-    t.addEventListener('keydown',function(e){
-      var n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
-      if(e.key==='Home')n=tabs[0];if(e.key==='End')n=tabs[tabs.length-1];
-      if(n){e.preventDefault();elegirTab(n,true);}
-    });
-  });
-
-  /* Visor de fotos (abre el hueco o la foto en grande) */
+  /* Visor de fotos */
   var visor=$('#visor'),grupo=[],pos=0;
   function pintarVisor(){
-    var el=grupo[pos],pie=el.querySelector('.hueco-pie,figcaption'),img=el.querySelector('img'),vi=$('#visorImg');
+    var el=grupo[pos],img=el.querySelector('img'),pie=el.querySelector('.foto-pie'),vi=$('#visorImg');
+    vi.src=img.currentSrc||img.src;vi.alt=img.alt;
     $('#visorPie').textContent=pie?pie.textContent:'';
-    if(img){vi.src=img.currentSrc||img.src;vi.alt=img.alt;vi.hidden=false;}else{vi.removeAttribute('src');vi.alt='';vi.hidden=true;}
-    $('#visorTag').hidden=!!img;$('.hueco-visor').classList.toggle('foto',!!img);
     $('#visorCont').textContent=(pos+1)+' de '+grupo.length;
   }
-  $$('.galeria button.hueco').forEach(function(b){
+  $$('.galeria button.foto').forEach(function(b){
     b.addEventListener('click',function(){
-      grupo=$$('button.hueco',b.parentElement);pos=grupo.indexOf(b);pintarVisor();
+      grupo=$$('button.foto',b.parentElement);pos=grupo.indexOf(b);pintarVisor();
       if(visor.showModal)visor.showModal();else visor.setAttribute('open','');
     });
   });
@@ -134,7 +118,7 @@
   });
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(!$('#fTipo').value&&!fFecha.value){err.textContent='Elige al menos el tipo de fiesta o la fecha.';err.hidden=false;$('#fTipo').focus();return;}
+    if(!$('#fTipo').value&&!fFecha.value){err.textContent='Elige al menos el tipo de evento o la fecha.';err.hidden=false;$('#fTipo').focus();return;}
     if(fFecha.value&&ocupadaEjemplo(deIso(fFecha.value))){err.textContent='Ese día aparece ocupado en el calendario de ejemplo. Elige otro o pregúntale al salón.';err.hidden=false;fFecha.setAttribute('aria-invalid','true');fFecha.focus();return;}
     if(fFecha.value&&(fFecha.value<fFecha.min||fFecha.value>fFecha.max)){err.textContent='Elige una fecha de 2027: es la agenda que está abierta.';err.hidden=false;fFecha.setAttribute('aria-invalid','true');fFecha.focus();return;}
     err.hidden=true;fFecha.removeAttribute('aria-invalid');
@@ -151,12 +135,4 @@
     io.observe($('#cotizar'));io.observe($('#inicio'));
   }
 
-  /* Aparición suave de los bloques (no se activa con reducir movimiento) */
-  if('IntersectionObserver' in window&&!quieto){
-    document.documentElement.classList.add('js-revelar');
-    var bloques=$$('.bloque-cab,.tipos,.galeria,.paquete,.espacio,.calendario,.cotizar,.aliado,.tema,.llegar');
-    bloques.forEach(function(b){b.classList.add('revelar');});
-    var ioR=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');ioR.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px'});
-    bloques.forEach(function(b){ioR.observe(b);});
-  }
 })();
