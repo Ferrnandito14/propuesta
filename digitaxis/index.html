@@ -34,7 +34,7 @@
 Notas de la propuesta (11 dic 2026):
 Marca: logo DT negro con órbita sobre fondo naranja (foto de perfil pública de su Linktree). De ahí salen el negro, el naranja y el amarillo.
 Bio del Linktree: «Traslados Ejecutivos en toda la Gran Caracas, Aeropuerto de Maiquetia!». Enlaces: Cotizaciones y presupuestos, Servicios corporativos, Servicios express (todos a WhatsApp).
-Datos públicos del negocio (Instagram y Linktree, vistos el 12/12/2026): 24/7, Caracas y Maiquetía, Valencia, corporativo, VIP, pet friendly; promoción Caracas-Maiquetía sedán 30 $, camioneta 35 $ y van 50 $ del 10/12/2026 al 10/01/2027; formas de pago.
+Datos públicos del negocio (Instagram y Linktree, vistos el 12/12/2026): 24/7, Caracas y Maiquetía, Valencia, corporativo, VIP, pet friendly; promoción «Fin de año 2026» Caracas-Maiquetía sedán 30 $, camioneta 35 $ y van 50 $ del 10/12/2026 al 10/01/2027; formas de pago.
 Fotos: publicaciones de Instagram de Digitaxis (sedán, camioneta, van, equipaje y uniforme), recortadas.
 Lo demás (flota, rutas, pagos, espera, equipaje) va marcado «por confirmar».
 Módulo de reserva: reserva.js y reserva.css (reutilizables en otras propuestas).
@@ -218,20 +218,49 @@ footer a{color:var(--blanco)}
 .precio.ancho{grid-column:1/-1}
 .portada h1 span{color:inherit}
 .nodo-franja{left:8px;bottom:8px;transform:none;font-size:11px;padding:6px 9px}
+/* Identidad de Digitaxis: nombre en dos tonos y boleto de su promoción de fin de año */
+.marca{font-family:'Barlow',sans-serif;font-style:normal;font-weight:600;text-transform:none;letter-spacing:-.01em;font-size:23px}
+.marca b{font-weight:600;color:var(--naranja)}
+.promo{background:var(--blanco);color:var(--tinta);background-image:radial-gradient(circle at 92% 8%,rgba(255,106,0,.10),transparent 40%)}
+.promo .bajada{color:var(--gris)}
+.pastilla{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--naranja);color:#111;font-weight:600;font-style:italic;border-radius:999px;padding:4px 14px 4px 4px;margin-bottom:16px}
+.ruta{font-family:'Barlow',sans-serif;font-weight:600;font-size:clamp(34px,5.2vw,56px);line-height:1.05;letter-spacing:-.02em;margin-bottom:12px}
+.ruta span{color:var(--naranja-osc)}
+.promo .incluye li{border-color:#D6D0C6;color:var(--tinta)}
+.boleto{display:grid;grid-template-columns:1fr 1fr;background:var(--naranja);color:#111;border-radius:18px;overflow:hidden}
+.tramo{padding:22px 20px}
+.tramo+.tramo:not(.ancho){border-left:2px dashed rgba(17,17,17,.45)}
+.tramo.ancho{grid-column:1/-1;border-top:2px dashed rgba(17,17,17,.45)}
+.tramo p{font-weight:600;display:flex;align-items:center;gap:6px}
+.tramo .monto{font-family:'Barlow',sans-serif;font-style:normal;font-weight:600;font-size:clamp(46px,8vw,66px);line-height:1;letter-spacing:-.03em;display:block}
+.tramo .monto small{font-size:.32em;margin-right:6px;font-weight:500;letter-spacing:0}
+.avion{width:18px;height:18px;transform:rotate(90deg);flex:none}
+.pie-boleto{grid-column:1/-1;background:#111;color:var(--amarillo);font-weight:600;font-size:14.5px;text-align:center;padding:9px 12px}
+.promo .vigencia{color:var(--gris);margin-top:12px}
+.aeropuerto{background:var(--papel)}
+.avisos{list-style:none;padding:0;display:grid;gap:14px}
+@media(min-width:860px){.avisos{grid-template-columns:repeat(3,1fr)}}
+.avisos li{background:var(--blanco);border:1px solid var(--linea);border-left:4px solid var(--naranja);border-radius:12px;padding:18px 18px 16px;color:var(--gris);font-size:16px}
+.avisos b{display:block;color:var(--tinta);font-size:18px;margin-bottom:4px}
+.avisos .f{display:block;margin-top:10px;font-size:14px}
+.avisos a{color:var(--naranja-osc);font-weight:600}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="franja" role="region" aria-label="Promoción">
-  <div class="wrap"><span class="estado" data-promo-estado>Vigente</span><span>Promoción Caracas ⇄ Maiquetía: sedán desde 30&nbsp;$, camioneta desde 35&nbsp;$ y van desde 50&nbsp;$, <span data-promo-fin>hasta el 10 de enero de 2027</span>.</span><a href="#promocion">Ver detalles</a></div>
+  <div class="wrap" data-promo-si><span class="estado" data-promo-estado>Vigente</span><span>Promoción Caracas ⇄ Maiquetía: sedán desde 30&nbsp;$, camioneta desde 35&nbsp;$ y van desde 50&nbsp;$, hasta el 10 de enero de 2027.</span><a href="#promocion">Ver detalles</a></div>
+  <div class="wrap" data-promo-no hidden><span>La promoción de fin de año terminó el 10 de enero de 2027. Las tarifas se cotizan por WhatsApp.</span><a href="#reservar">Pedir cotización</a></div>
 </div>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#inicio"><img src="f/logo.webp" alt="" width="38" height="38">Digitaxis</a>
+    <a class="logo" href="#inicio" aria-label="Digitaxis, inicio"><img src="f/logo.webp" alt="" width="38" height="38"><span class="marca">Digi<b>taxis</b></span></a>
     <nav aria-label="Principal"><ul class="menu">
       <li><a href="#tarifas">Tarifas</a></li>
       <li><a href="#vehiculos">Vehículos</a></li>
       <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#maiquetia">Maiquetía</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
     </ul></nav>
     <a class="btn btn-naranja" href="#reservar">Reservar</a>
@@ -288,6 +317,13 @@ footer a{color:var(--blanco)}
             <input id="r-destino" name="destino" autocomplete="off" placeholder="Ej.: Aeropuerto de Maiquetía">
           </div>
         </div>
+        <fieldset data-campo data-etiqueta="Tipo de vuelo" data-mostrar-si="servicio=Aeropuerto">
+          <legend>¿Vuelo nacional o internacional?<span class="rwa-ayuda">Cambia la hora a la que conviene salir</span></legend>
+          <div class="rwa-opciones">
+            <label><input type="radio" name="tipo_vuelo" value="Nacional"><span>Nacional</span></label>
+            <label><input type="radio" name="tipo_vuelo" value="Internacional"><span>Internacional</span></label>
+          </div>
+        </fieldset>
         <div data-campo data-etiqueta="Vuelo" data-mostrar-si="servicio=Aeropuerto">
           <label for="r-vuelo">Número de vuelo<span class="rwa-ayuda">Opcional. Sirve si te buscan a la llegada.</span></label>
           <input id="r-vuelo" name="vuelo" autocomplete="off" placeholder="Ej.: XX 1234">
@@ -307,9 +343,9 @@ footer a{color:var(--blanco)}
         <fieldset data-campo data-etiqueta="Vehículo" data-requerido data-error="Elige un vehículo.">
           <legend>Vehículo</legend>
           <div class="rwa-opciones">
-            <label><input type="radio" name="vehiculo" value="Sedán"><span>Sedán<small>Maiquetía desde 30&nbsp;$</small></span></label>
-            <label><input type="radio" name="vehiculo" value="Camioneta"><span>Camioneta<small>Maiquetía desde 35&nbsp;$</small></span></label>
-            <label><input type="radio" name="vehiculo" value="Van"><span>Van<small>Grupos, Maiquetía desde 50&nbsp;$</small></span></label>
+            <label><input type="radio" name="vehiculo" value="Sedán"><span>Sedán<small><span data-promo-si>Maiquetía desde 30&nbsp;$</span><span data-promo-no hidden>Tarifa a cotizar</span></small></span></label>
+            <label><input type="radio" name="vehiculo" value="Camioneta"><span>Camioneta<small><span data-promo-si>Maiquetía desde 35&nbsp;$</span><span data-promo-no hidden>Tarifa a cotizar</span></small></span></label>
+            <label><input type="radio" name="vehiculo" value="Van"><span>Van<small>Grupos. <span data-promo-si>Maiquetía desde 50&nbsp;$</span><span data-promo-no hidden>Tarifa a cotizar</span></small></span></label>
           </div>
         </fieldset>
         <div class="rwa-fila">
@@ -357,21 +393,37 @@ footer a{color:var(--blanco)}
   </div>
 </section>
 
-<section class="promo" id="promocion" aria-labelledby="t-promo">
+<section class="promo" id="promocion" aria-labelledby="t-promo" data-promo-si>
   <div class="wrap promo-caja">
     <div>
-      <p class="pre" style="color:var(--amarillo);font-weight:600;margin-bottom:10px"><span class="estado" data-promo-estado>Vigente</span></p>
-      <h2 class="titulo" id="t-promo">Promoción de temporada</h2>
-      <p class="bajada">Traslados privados entre Caracas y el Aeropuerto de Maiquetía, de ida o de vuelta, del 10 de diciembre de 2026 al 10 de enero de 2027. La publicó Digitaxis en su Instagram.</p>
+      <p class="pastilla"><span class="estado" data-promo-estado>Vigente</span> ¡Promoción fin de año 2026!</p>
+      <h2 class="ruta" id="t-promo">Caracas <span aria-label="ida y vuelta">⇄</span> Maiquetía</h2>
+      <p class="bajada">Traslados privados desde y hacia el aeropuerto, del 10 de diciembre de 2026 al 10 de enero de 2027. Así la publicó Digitaxis en su Instagram.</p>
       <ul class="incluye" aria-label="Qué incluye, según la publicación"><li>Conductores profesionales</li><li>Asistencia con el equipaje</li><li>Atención personalizada</li><li>Servicio 24/7</li><li>Reservas anticipadas</li></ul>
       <a class="btn btn-naranja" href="#reservar">Reservar con la promoción</a>
     </div>
-    <div class="precios">
-      <div class="precio"><p>Sedán</p><p class="monto"><small>desde</small>30 $</p></div>
-      <div class="precio"><p>Camioneta</p><p class="monto"><small>desde</small>35 $</p></div>
-      <div class="precio ancho"><p>Van para grupos</p><p class="monto"><small>desde</small>50 $</p></div>
+    <div>
+      <div class="boleto">
+        <div class="tramo"><p><svg class="avion" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor"/></svg> Sedán</p><p class="monto"><small>desde</small>30 $</p></div>
+        <div class="tramo"><p><svg class="avion" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor"/></svg> Camioneta</p><p class="monto"><small>desde</small>35 $</p></div>
+        <div class="tramo ancho"><p><svg class="avion" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor"/></svg> Van para grupos</p><p class="monto"><small>desde</small>50 $</p></div>
+        <p class="pie-boleto">Del 10 de diciembre de 2026 al 10 de enero de 2027</p>
+      </div>
       <p class="vigencia"><span data-promo-quedan>Vence el 10 de enero de 2027.</span></p>
     </div>
+  </div>
+</section>
+
+<section class="aeropuerto" id="maiquetia" aria-labelledby="t-maiquetia">
+  <div class="wrap">
+    <h2 class="titulo" id="t-maiquetia">Maiquetía hoy</h2>
+    <p class="bajada">Si vas al aeropuerto, ten en cuenta esto. Revisado el 22 de diciembre de 2026; confirma siempre con tu aerolínea.</p>
+    <ul class="avisos">
+      <li><b>Terminales temporales.</b> Desde el 1 de septiembre de 2026 los vuelos nacionales e internacionales salen de terminales provisionales, después de los sismos del 24 de junio.<span class="f"><a href="https://www.elnacional.com/2026/09/aeropuerto-maiquetia-terminales-temporales-operaciones-vuelos-2026/" rel="noopener">El Nacional, 01/09/2026</a> · <a href="https://xn--eltequeo-j3a.com/maiquetia-opera-al-45-desde-terminales-temporales-y-apunta-a-recuperar-su-infraestructura-en-2027/" rel="noopener">El Tequeño, 03/09/2026</a></span></li>
+      <li><b>Llega con tiempo.</b> El Ministerio de Transporte recomendó tres horas de antelación para vuelos internacionales y dos para nacionales.<span class="f"><a href="https://www.elnacional.com/2026/09/aeropuerto-maiquetia-terminales-temporales-operaciones-vuelos-2026/" rel="noopener">El Nacional, 01/09/2026</a></span></li>
+      <li><b>Terminal principal en reparación.</b> El ministro de Transporte estimó que alguna parte vuelva a funcionar a partir del segundo semestre de 2027.<span class="f"><a href="https://eldiario.com/2026/12/11/aeropuerto-maiquetia-2027/" rel="noopener">elDiario, 11/12/2026</a></span></li>
+    </ul>
+    <p class="pie-tabla">Al reservar, marca si tu vuelo es nacional o internacional: el dato va en el mensaje.</p>
   </div>
 </section>
 
@@ -382,7 +434,8 @@ footer a{color:var(--blanco)}
     <table class="tabla">
       <thead><tr><th scope="col">Recorrido</th><th scope="col">Sedán</th><th scope="col">Camioneta</th><th scope="col">Van</th></tr></thead>
       <tbody>
-        <tr><td>Caracas ⇄ Aeropuerto de Maiquetía<small>Promoción hasta el 10 de enero de 2027. Tarifa regular por confirmar.</small></td><td data-label="Sedán">Desde 30&nbsp;$</td><td data-label="Camioneta">Desde 35&nbsp;$</td><td data-label="Van">Desde 50&nbsp;$</td></tr>
+        <tr data-promo-si><td>Caracas ⇄ Aeropuerto de Maiquetía<small>Promoción hasta el 10 de enero de 2027. Tarifa regular por confirmar.</small></td><td data-label="Sedán">Desde 30&nbsp;$</td><td data-label="Camioneta">Desde 35&nbsp;$</td><td data-label="Van">Desde 50&nbsp;$</td></tr>
+        <tr data-promo-no hidden><td>Caracas ⇄ Aeropuerto de Maiquetía<small>La promoción terminó el 10 de enero de 2027. Tarifa regular por confirmar.</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
         <tr><td>Caracas ⇄ Aeropuerto de Valencia (Arturo Michelena)<small>Lo ofrecen en su Instagram</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
         <tr><td>Traslados dentro de la Gran Caracas<small>Según el recorrido</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
         <tr><td>Corporativo y VIP<small>Según el itinerario</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
@@ -395,19 +448,19 @@ footer a{color:var(--blanco)}
 <section id="vehiculos" aria-labelledby="t-vehiculos" style="padding-top:0">
   <div class="wrap">
     <h2 class="titulo" id="t-vehiculos">Vehículos</h2>
-    <p class="bajada">Sedán, camioneta y van, los tres de la promoción. Modelos, pasajeros y maletas por confirmar con Digitaxis.</p>
+    <p class="bajada">Sedán, camioneta y van, los tres que muestra Digitaxis en sus publicaciones. Modelos, pasajeros y maletas por confirmar.</p>
     <div class="vehiculos">
       <article class="vehiculo">
         <img src="f/sedan.webp" alt="Sedán plateado de Digitaxis" width="950" height="340" loading="lazy">
-        <div class="t"><h3>Sedán</h3><p>Para traslados en la ciudad y al aeropuerto. Pasajeros y maletas: por confirmar.</p><p class="desde">A Maiquetía desde 30&nbsp;$</p></div>
+        <div class="t"><h3>Sedán</h3><p>Para traslados en la ciudad y al aeropuerto. Pasajeros y maletas: por confirmar.</p><p class="desde"><span data-promo-si>A Maiquetía desde 30&nbsp;$ hasta el 10/01</span><span data-promo-no hidden>Tarifa a cotizar</span></p></div>
       </article>
       <article class="vehiculo">
         <img src="f/camioneta.webp" alt="Camioneta plateada de Digitaxis" width="950" height="340" loading="lazy">
-        <div class="t"><h3>Camioneta</h3><p>Más espacio para pasajeros y equipaje. Pasajeros y maletas: por confirmar.</p><p class="desde">A Maiquetía desde 35&nbsp;$</p></div>
+        <div class="t"><h3>Camioneta</h3><p>Más espacio para pasajeros y equipaje. Pasajeros y maletas: por confirmar.</p><p class="desde"><span data-promo-si>A Maiquetía desde 35&nbsp;$ hasta el 10/01</span><span data-promo-no hidden>Tarifa a cotizar</span></p></div>
       </article>
       <article class="vehiculo">
         <img src="f/van.webp" alt="Van plateada de Digitaxis" width="950" height="340" loading="lazy">
-        <div class="t"><h3>Van</h3><p>Para grupos. Pasajeros y maletas: por confirmar.</p><p class="desde">A Maiquetía desde 50&nbsp;$</p></div>
+        <div class="t"><h3>Van</h3><p>Para grupos. Pasajeros y maletas: por confirmar.</p><p class="desde"><span data-promo-si>A Maiquetía desde 50&nbsp;$ hasta el 10/01</span><span data-promo-no hidden>Tarifa a cotizar</span></p></div>
       </article>
     </div>
     <p class="credito">Fotos: Digitaxis, de sus publicaciones en Instagram.</p>
@@ -472,7 +525,7 @@ footer a{color:var(--blanco)}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#inicio"><img src="f/logo.webp" alt="" width="38" height="38">Digitaxis</a>
+    <a class="logo" href="#inicio" aria-label="Digitaxis, inicio"><img src="f/logo.webp" alt="" width="38" height="38"><span class="marca">Digi<b>taxis</b></span></a>
     <p>Traslados 24/7 en la Gran Caracas y a los aeropuertos de Maiquetía y Valencia. Instagram: <a href="https://www.instagram.com/digitaxis/" rel="noopener">@digitaxis</a></p>
     <p>Logo y fotos: Digitaxis, de su perfil y sus publicaciones públicas en Instagram.</p>
     <p class="aviso-prop">Propuesta de diseño de Fernando Romero, preparada con información y fotos públicas del negocio. No es el sitio oficial.</p>
@@ -496,6 +549,9 @@ ReservaWA.iniciar({
 /* Estado de la promoción según la fecha de hoy (10/12/2026 al 10/01/2027, fin incluido). */
 (function () {
   var ini = new Date(2026, 11, 10), fin = new Date(2027, 0, 10, 23, 59, 59), hoy = new Date();
+  // Para revisar la página en otra fecha: ?hoy=2027-01-11
+  var prueba = /[?&]hoy=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);
+  if (prueba) hoy = new Date(+prueba[1], +prueba[2] - 1, +prueba[3], 12);
   var estado, quedan;
   if (hoy < ini) { estado = 'Próximamente'; quedan = 'Empieza el 10 de diciembre de 2026.'; }
   else if (hoy > fin) { estado = 'Terminó'; quedan = 'Terminó el 10 de enero de 2027.'; }
@@ -506,7 +562,10 @@ ReservaWA.iniciar({
   }
   document.querySelectorAll('[data-promo-estado]').forEach(function (e) { e.textContent = estado; });
   document.querySelectorAll('[data-promo-quedan]').forEach(function (e) { e.textContent = quedan; });
-  if (estado === 'Terminó') document.querySelectorAll('[data-promo-fin]').forEach(function (e) { e.textContent = 'terminó el 10 de enero de 2027'; });
+  // Después del 10/01 se ocultan los precios de la promoción y aparece «a cotizar».
+  var termino = estado === 'Terminó';
+  document.querySelectorAll('[data-promo-si]').forEach(function (e) { e.hidden = termino; });
+  document.querySelectorAll('[data-promo-no]').forEach(function (e) { e.hidden = !termino; });
 })();
 
 /* Botón flotante: aparece al bajar y se oculta cuando el formulario está a la vista. */
