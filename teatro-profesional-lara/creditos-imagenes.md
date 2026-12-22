@@ -15,7 +15,7 @@ Todas las fotos son del Teatro Profesional de Lara, publicadas en su Instagram @
 | f/cuaimas-grupo.webp | Tres intérpretes en escena (al parecer «Cuaimas») | https://www.instagram.com/p/CpL94PkOfaz/ | 28/02/2023 |
 | f/cuaimas-abanicos.webp | Tres intérpretes con abanicos (al parecer «Cuaimas») | https://www.instagram.com/p/CpRDJQsLAaN/ | 02/03/2023 |
 | f/escena-paraguas.webp | Personaje con paraguas en luz roja (obra por confirmar) | https://www.instagram.com/p/C-lNmLex1XW/ | 12/08/2024 |
-| f/og.jpg | Tarjeta para compartir: nombre del teatro, monograma TPL, rótulo «Propuesta de diseño» y el afiche de «Sin Paz» | Composición propia con el afiche de arriba | 22/12/2026 |
+| f/og.jpg | Tarjeta para compartir: nombre del teatro, monograma TPL, rótulo «Propuesta de diseño» y la imagen de las puertas de «Sin Paz» | Composición propia con sin-paz-escena | 22/12/2026 |
 
 Faltan fotos de la fachada, la sala vacía, la escuela y las funciones de «Sin Paz» y «Bodas de sangre»: quedan huecos marcados «Foto del negocio».
 
