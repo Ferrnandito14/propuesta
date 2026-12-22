@@ -1,7 +1,13 @@
-/* Hermandad Gallega de Valencia, propuesta de diseño */
+/* Hermandad Gallega de Valencia, propuesta de diseño. Colores y tipografías de la web y el escudo del club. */
+@font-face{font-family:"Raleway";src:url(../fuentes/raleway-wght.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Ubuntu";src:url(../fuentes/ubuntu-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Ubuntu";src:url(../fuentes/ubuntu-500.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Ubuntu";src:url(../fuentes/ubuntu-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
-  --azul:#0b5fa5;
-  --azul-osc:#0c2d57;
+  --azul:#0873ba;
+  --dorado:#e6bf1d;
+  --cruces:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M25 18h6v7h7v6h-7v7h-6v-7h-7v-6h7z' fill='%23fff' fill-opacity='.07'/%3E%3C/svg%3E");
+  --azul-osc:#0b2a4f;
   --celeste:#d8e9f7;
   --crema:#f7f4ee;
   --tinta:#1b2430;
@@ -18,11 +24,12 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--crema);color:var(--tinta);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+body{margin:0;background:var(--crema);color:var(--tinta);font:16px/1.6 "Ubuntu",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--azul)}
 a:hover{color:var(--azul-osc)}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;color:var(--azul-osc);margin:0 0 .5em}
+h1,h2,h3{font-family:"Raleway",system-ui,sans-serif;font-weight:800;line-height:1.15;color:var(--azul-osc);margin:0 0 .5em;letter-spacing:-.01em}
+h3{font-weight:700}
 h1{font-size:clamp(2rem,5vw,3.2rem)}
 h2{font-size:clamp(1.5rem,3.4vw,2.2rem)}
 h3{font-size:1.2rem}
@@ -40,8 +47,8 @@ p{margin:0 0 1em}
 header.site{background:var(--blanco);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:50}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--azul-osc)}
-.marca .banda{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#fff 0 38%,var(--azul) 38% 62%,#fff 62%);border:2px solid var(--azul);flex:none}
-.marca b{font-family:Georgia,serif;font-size:1.05rem;line-height:1.1;display:block}
+.marca .escudo{width:34px;height:50px;flex:none}
+.marca b{font-family:"Raleway",sans-serif;font-weight:800;font-size:1.05rem;line-height:1.1;display:block}
 .marca small{display:block;color:var(--gris);font-size:.75rem}
 nav.menu ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;align-items:center}
 nav.menu a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--tinta);font-weight:600}
@@ -58,7 +65,7 @@ nav.menu a:hover,nav.menu a[aria-current=page]{background:var(--celeste);color:v
 }
 
 /* Franja de lo próximo */
-.franja{background:var(--azul);color:#fff}
+.franja{background:var(--azul);color:#fff;border-bottom:3px solid var(--dorado)}
 .franja .wrap{display:flex;gap:10px;align-items:center;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
 .franja b{white-space:nowrap;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
 .franja a{color:#fff;text-decoration:none;white-space:nowrap;font-size:.92rem;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px}
@@ -74,11 +81,11 @@ nav.menu a:hover,nav.menu a[aria-current=page]{background:var(--celeste);color:v
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(12,45,87,.88) 0,rgba(12,45,87,.55) 45%,rgba(12,45,87,.05) 80%),linear-gradient(0deg,rgba(12,45,87,.6),transparent 50%);pointer-events:none}
 .hero .txt{position:relative;z-index:2;padding:48px 16px 56px;max-width:var(--ancho);margin:0 auto;width:100%}
 .hero h1{color:#fff;max-width:14ch}
-.hero .lema{font-family:Georgia,serif;font-style:italic;font-size:1.15rem;max-width:36ch}
+.hero .lema{font-family:"Raleway",sans-serif;font-weight:600;font-style:italic;color:#fbe9a6;font-size:1.15rem;max-width:36ch}
 .hero .ctrl{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:8px}
 .hero .ctrl button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;cursor:pointer}
 .hero .ctrl button[aria-current=true]{background:#fff}
-.page-hero{background:var(--azul-osc);color:#fff;padding:48px 0 40px;position:relative;overflow:hidden}
+.page-hero{background:var(--cruces),linear-gradient(120deg,var(--azul-osc),#0a4f86);border-bottom:4px solid var(--dorado);color:#fff;padding:48px 0 40px;position:relative;overflow:hidden}
 .page-hero h1{color:#fff}
 .page-hero p{max-width:60ch;color:#e6eef8}
 .page-hero::before{content:"";position:absolute;right:-80px;top:-40px;width:340px;height:420px;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.08) 40% 62%,transparent 62%)}
@@ -107,7 +114,7 @@ section.bloque.blanco{background:#fff}
 .tarjeta p{color:var(--gris);font-size:.95rem}
 a.tarjeta{text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
 a.tarjeta:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
-.acceso{background:var(--azul-osc);color:#fff;border-radius:var(--radio);padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:150px;position:relative;overflow:hidden}
+.acceso{background:var(--cruces),var(--azul-osc);color:#fff;border-radius:var(--radio);padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:150px;position:relative;overflow:hidden}
 .acceso h3{color:#fff;margin:0}
 .acceso p{color:#dbe7f5;margin:0;font-size:.95rem}
 .acceso span.ir{margin-top:auto;font-weight:700}
@@ -118,8 +125,8 @@ a.tarjeta:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
 .acceso:hover{color:#fff;filter:brightness(1.08)}
 
 .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
-.cifra{background:#fff;border-radius:var(--radio);padding:18px;border-left:5px solid var(--azul)}
-.cifra b{display:block;font-family:Georgia,serif;font-size:1.9rem;color:var(--azul-osc);line-height:1.1}
+.cifra{background:#fff;border-radius:var(--radio);padding:18px;border-left:5px solid var(--dorado)}
+.cifra b{display:block;font-family:"Raleway",sans-serif;font-weight:800;font-size:1.9rem;color:var(--azul-osc);line-height:1.1}
 .cifra span{color:var(--gris);font-size:.9rem}
 
 .dos{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
@@ -164,7 +171,7 @@ details.disc .in{padding:0 18px 18px}
 .estado.encurso{background:#8a6416}
 .estado.realizado{background:#6b7583}
 .evento{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);display:grid;grid-template-columns:92px 1fr;overflow:hidden}
-.evento .fecha{background:var(--azul-osc);color:#fff;text-align:center;padding:14px 6px;font-family:Georgia,serif}
+.evento .fecha{background:var(--azul-osc);color:#fff;text-align:center;padding:14px 6px;font-family:"Raleway",sans-serif;font-weight:800;border-bottom:4px solid var(--dorado)}
 .evento .fecha b{display:block;font-size:1.7rem;line-height:1}
 .evento .fecha span{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
 .evento .info{padding:14px 16px}
@@ -213,7 +220,7 @@ form.wa .check input{width:auto;margin-top:5px}
 .visor button{position:absolute;top:12px;right:12px;background:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
 
 /* Pie */
-footer.site{background:var(--azul-osc);color:#cfdcec;padding:44px 0 20px;margin-top:0}
+footer.site{background:var(--cruces),var(--azul-osc);border-top:4px solid var(--dorado);color:#cfdcec;padding:44px 0 20px;margin-top:0}
 footer.site h2{color:#fff;font-size:1.05rem;font-family:inherit}
 footer.site a{color:#fff}
 footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
@@ -228,3 +235,4 @@ footer.site .aviso{border-top:1px solid rgba(255,255,255,.18);margin-top:28px;pa
 /* Pulido 14/12/2026 */
 .hueco{border:0;background:#E7EDF6}
 .hueco svg{display:none}
+.hero-escudo{width:64px;height:auto;margin-bottom:14px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}

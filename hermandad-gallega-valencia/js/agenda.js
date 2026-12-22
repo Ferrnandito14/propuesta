@@ -2,13 +2,13 @@
 (function(){
   var EV=[
     {id:"fiesta-celeste",d:"2026-12-18",dia:"18",mes:"dic",t:"Fiesta Celeste del fútbol",estado:"anunciado",cat:"Deportes",lugar:"Salón de Usos Múltiples",
-     txt:"Fiesta de fin de año de la familia del fútbol del club, a las 5:30 p.m.",fuente:"ig",fuenteTxt:"Fuente: afiche publicado en Instagram @hermandadg_val el 11 de diciembre de 2026."},
-    {id:"fin-de-ano-tasca",d:"2026-12-30",dia:"",mes:"dic",t:"Gran Fiesta de Fin de Año en la Tasca Rías de Galicia",estado:"anunciado",cat:"Tasca",lugar:"Tasca Rías de Galicia",pc:true,
+     txt:"Fiesta de fin de año de la familia del fútbol del club, a las 5:30 p.m.",fuente:"ig",fuenteTxt:"Fuente: afiche publicado en Instagram @hermandadg_val el 11 de diciembre de 2026.",img:"afiche-fiesta-celeste",iw:640,ih:801,alt:"Afiche de la Fiesta Celeste del 18 de diciembre"},
+    {id:"fin-de-ano-tasca",d:"2026-12-30",dia:"",mes:"dic",t:"Gran Fiesta de Fin de Año en la Tasca Rías de Galicia",estado:"anunciado",cat:"Tasca",lugar:"Tasca Rías de Galicia",pc:true,hasta:"2026-12-31",
      txt:"Anunciada por el club en diciembre. Aquí irían la fecha, la hora, la música y cómo se compran las entradas.",fuente:"ig",fuenteTxt:"Fuente: publicación en Instagram @hermandadgallegaoficial del 9 de diciembre de 2026.",enlace:"tasca/#reservar",enlaceTxt:"Reservar mesa"},
-    {id:"cierre-cultural",d:"2026-12-10",dia:"",mes:"dic",t:"Cierre cultural: Aires da Terra y Flamenco",estado:"anunciado",cat:"Cultura",lugar:"Plaza de los Gallegos Ilustres",pc:true,
-     txt:"Jueves a las 7:30 p.m., entrada libre. El afiche no trae el día del mes.",fuente:"ig",fuenteTxt:"Fuente: afiche publicado en Instagram @hermandadgallegaoficial el 7 de diciembre de 2026."},
+    {id:"cierre-cultural",d:"2026-12-10",dia:"",mes:"dic",t:"Cierre cultural: Aires da Terra y Flamenco",estado:"anunciado",cat:"Cultura",lugar:"Plaza de los Gallegos Ilustres",pc:true,hasta:"2026-12-17",
+     txt:"Jueves a las 7:30 p.m., entrada libre para socios y público en general. El afiche no trae el día del mes.",fuente:"ig",fuenteTxt:"Fuente: afiche publicado en Instagram @hermandadgallegaoficial el 7 de diciembre de 2026.",img:"afiche-cierre-cultural",iw:540,ih:960,alt:"Afiche del cierre cultural Aires da Terra y Flamenco"},
     {id:"tenis-navidad",d:"2026-11-10",dia:"10",mes:"nov",t:"Copa Navidad de Tenis 2026",estado:"encurso",cat:"Deportes",lugar:"Canchas de tenis",
-     txt:"Torneo de fin de año en las canchas del club. Aquí irían los cuadros y los resultados por categoría.",fuente:"ig",fuenteTxt:"Fuente: publicación en Instagram @hermandadgallegaoficial del 10 de noviembre de 2026."},
+     txt:"Torneo de fin de año en las canchas del club. Fecha de cierre por confirmar. Aquí irían los cuadros y los resultados por categoría.",fuente:"ig",fuenteTxt:"Fuente: publicación en Instagram @hermandadgallegaoficial del 10 de noviembre de 2026.",img:"copa-navidad-tenis",iw:480,ih:480,alt:"Pieza de la Copa Navidad de tenis 2026"},
     {id:"escuelas-2027",d:"2027-01-11",dia:"11",mes:"ene",t:"Inscripciones de las escuelas deportivas 2027",estado:"inscripcion",cat:"Deportes",lugar:"Secretaría de Deporte",ej:true,
      txt:"Ajedrez, baloncesto, béisbol menor, karate, natación, patinaje artístico, voleibol y más. Requisitos y costos por confirmar con el club.",enlace:"deportes/#inscribirse",enlaceTxt:"Pedir información"},
     {id:"aires-da-terra",d:"2027-03-20",dia:"20",mes:"mar",t:"Aniversario de la Agrupación Folklórica Aires da Terra",estado:"anunciado",cat:"Cultura",lugar:"Salón Balaídos",ej:true,
@@ -30,6 +30,13 @@
   ];
   var NOMBRE={anunciado:"Anunciado",inscripcion:"Inscripción abierta",encurso:"En curso",realizado:"Realizado"};
   var raiz=document.documentElement.getAttribute("data-raiz")||"";
+  /* Estado según la fecha de hoy: lo anunciado con fecha ya pasada se muestra como realizado */
+  var hoy=new Date(),h=hoy.getFullYear()+"-"+("0"+(hoy.getMonth()+1)).slice(-2)+"-"+("0"+hoy.getDate()).slice(-2);
+  EV.forEach(function(e){
+    if(e.ej||e.estado==="realizado"||e.estado==="encurso")return;
+    var limite=e.pc?e.hasta:e.d;
+    if(limite&&limite<h){e.estado="realizado";e.auto=true}
+  });
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
   /* Franja de lo próximo */
@@ -55,7 +62,9 @@
         '<h3>'+esc(e.t)+'</h3><p class="meta">'+esc(e.cat)+' · '+esc(e.lugar)+'</p>'+
         '<details><summary>Ver ficha</summary><p style="margin-top:8px">'+esc(e.txt)+'</p>'+
         (e.enlace?'<p><a href="'+raiz+e.enlace+'">'+esc(e.enlaceTxt)+'</a></p>':'')+
-        (e.fuente?'<p class="meta">'+esc(e.fuenteTxt||"Nota original en la web del club.")+'</p>':'')+
+        (e.auto?'<p class="meta">La fecha ya pasó. El club confirmaría si se hizo y subiría las fotos.</p>':'')+
+        (e.img?'<img src="'+raiz+'f/'+e.img+'.webp" alt="'+esc(e.alt)+'" width="'+e.iw+'" height="'+e.ih+'" loading="lazy" style="max-width:260px;border-radius:10px;margin:6px 0">':'')+
+        (e.fuente?'<p class="meta">'+(/^https?:/.test(e.fuente)&&e.fuente.indexOf("hermandadgallega.net")<0?'<a href="'+e.fuente+'" rel="noopener">'+esc(e.fuenteTxt)+'</a>':esc(e.fuenteTxt||"Nota original en la web del club."))+'</p>':'')+
         '</details></div></article>';
     }).join("")||'<p>No hay eventos con ese estado.</p>';
   }
