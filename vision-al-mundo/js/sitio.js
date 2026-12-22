@@ -2,18 +2,6 @@
 (function () {
   'use strict';
 
-  // Entrada suave de cada sección (solo si no se pidió reducir movimiento)
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('main .sec').forEach(function (s) {
-      var r = s.getBoundingClientRect();
-      if (r.top < window.innerHeight) return;
-      s.classList.add('revela'); io.observe(s);
-    });
-  }
-
   // Menú del teléfono
   var btn = document.querySelector('.menu-btn');
   var nav = document.getElementById('nav');
