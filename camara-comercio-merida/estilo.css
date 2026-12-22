@@ -99,7 +99,7 @@ section.tight{padding:44px 0}
 .oscuro a{color:#fff}
 .cabeza{margin-bottom:32px;max-width:760px}
 .cabeza h2{margin-bottom:10px}
-.mas{margin-top:28px}
+.mas{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 
 /* Portada: banda oscura con la cruz de la Cámara recortada como fondo */
 .portada{position:relative;overflow:hidden;padding:64px 0 72px}
@@ -111,7 +111,7 @@ section.tight{padding:44px 0}
 .portada .datos{margin-top:28px;font-size:.92rem;color:#AFC4CB}
 .portada .datos b{color:#fff;font-weight:700}
 .portada figure img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%;height:auto;animation:revela .65s cubic-bezier(.16,1,.3,1) both}
-.portada figcaption{font-size:.82rem;color:#AFC4CB;margin-top:8px}
+.portada .foto figcaption{font-size:.88rem;color:#D3DFE3;margin-top:10px}
 @keyframes revela{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @media (max-width:900px){.portada .wrap{grid-template-columns:minmax(0,1fr);gap:32px}.portada::before{width:110vw;left:-35%;top:-6%}}
 
