@@ -244,3 +244,7 @@ blockquote.tarj p:first-child{font-family:'Bricolage Grotesque',sans-serif;font-
 .nota-ej{font-size:14px;margin-bottom:10px}
 .desc{font-size:15px;color:var(--tinta2);margin-top:8px}
 .desc a{color:var(--azul)}
+/* Palabra del año: el gesto propio de la página */
+.palabra-sec h2{font-size:clamp(18px,2vw,22px);letter-spacing:-.01em;color:#C9CFD9;font-weight:600}
+.palabra{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(52px,11vw,152px);line-height:.88;letter-spacing:-.05em;color:var(--sol-claro);max-width:11ch;margin-top:6px}
+.sec.blanca .cifra{color:var(--tinta)}
