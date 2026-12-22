@@ -121,10 +121,10 @@
         it.hidden = !ok;
         if (ok) { if (it.classList.contains('sin')) sin++; else con++; }
       });
-      aparte.hidden = sin === 0;
+      if (aparte) aparte.hidden = sin === 0;
       vacio.hidden = con > 0;
       var nombre = estado.valor === 'todo' ? '' : grupos[estado.modo].querySelector('[data-f="' + estado.valor + '"]').textContent;
-      cuenta.textContent = con + (con === 1 ? ' modelo con foto' : ' modelos con foto') + (sin ? ' y ' + sin + ' sin foto' : '') + (nombre ? (estado.modo === 'amb' ? ' para ' : ' en ') + nombre : '');
+      cuenta.textContent = con + (con === 1 ? ' modelo' : ' modelos') + (sin ? ' y ' + sin + ' sin foto' : '') + (nombre ? (estado.modo === 'amb' ? ' para ' : ' en ') + nombre : '');
       var u = new URL(location.href);
       u.searchParams.delete('cat'); u.searchParams.delete('amb');
       if (estado.valor !== 'todo') u.searchParams.set(estado.modo, estado.valor);
