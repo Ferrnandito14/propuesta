@@ -20,18 +20,19 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Odonto Smile Barquisimeto: promociones con fecha de fin">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F3D3E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%230F3D3E%22/%3E%3Cpath%20d%3D%22M18%2036c4%208%2024%208%2028%200%22%20stroke%3D%22%23F6C25B%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23121110%22/%3E%3Cpath%20d%3D%22M14%2024l8-9h20l8%209-18%2026z%20M14%2024h36%20M22%2015l10%2035%2010-35%22%20stroke%3D%22%23D4AF5A%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <!--
 Notas de diseño (propuesta 06, 11 dic 2026):
 Problema que resuelve: en Instagram la promoción de ortodoncia del 12/10 decía «solo por esta semana» y la gente sigue preguntando cuál era la semana.
 Idea central: cada promoción es una tarjeta con fecha de inicio, fecha de fin y estado calculado (Vigente, Vence pronto, Vencida). Lo vigente va arriba; lo vencido queda abajo, en gris, para que nadie pida una oferta que ya pasó.
-Distinto de odontologia-gran-caracas (blanco clínico, Inter, azul): aquí verde petróleo, crema y amarillo de sello, letra Bricolage Grotesque y Figtree.
-Sin web ni ficha de Google. Fotos y datos de su Instagram @odontosmilebqto, revisado el 12/12/2026 (material de la sesión local, con fuente en cada foto).
+Identidad del consultorio: negro y dorado de su logo (corazón en forma de diamante y letras de alto contraste), títulos en Bodoni Moda, texto en Figtree.
+Distinto de odontologia-gran-caracas (blanco clínico, Inter, azul).
+Sin web. En Google Maps hay una ficha «Odontosmile» en carrera 19 con calle 14 (2,0 con 2 reseñas): sin confirmar que sea suya, no se usa. Fotos y datos de su Instagram @odontosmilebqto, revisado el 12/12/2026 (material de la sesión local, con fuente en cada foto).
 Fotos usadas: cepillos de ortodoncia (publicación DKsl78xR5_F, 9/6/2025, solo manos), autoclave (reel DYyFCmluLrM, 26/5/2026, recortado sin el texto),
 logo recortado de su anuncio de ortodoncia del 9/7/2026 (DalqEq6vPWX, sin la cara de la modelo). Lo que falta va como hueco «Foto del negocio».
 Sin promesas médicas. Sin antes y después. Sin datos de pacientes.
-Tipografías alojadas en fuentes/ (Bricolage Grotesque y Figtree, licencia SIL Open Font License), sin llamadas a Google Fonts.
+Tipografías alojadas en fuentes/ (Bodoni Moda y Figtree, licencia SIL Open Font License), sin llamadas a Google Fonts.
 
 CÓMO CAMBIAR LA PROMOCIÓN DE EJEMPLO POR UNA REAL
 Cada promoción es un <article class="ticket"> con dos fechas en formato AAAA-MM-DD:
@@ -48,7 +49,7 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
 5. Para agregar otra promoción, copiar un <article class="ticket"> dentro de #listaPromos con sus fechas.
    Las vencidas pueden quedarse: salen en gris con el sello VENCIDA. Borrarlas cuando ya no sirvan.
 -->
-<link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -80,6 +81,7 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
 <section class="portada" id="inicio">
   <div class="wrap portada-grid">
     <div class="portada-txt">
+      <img class="portada-logo" src="f/logo.webp" alt="Odonto Smile Bqto" width="300" height="260">
       <p class="etq">Consultorio odontológico · Barquisimeto</p>
       <h1>Cada promoción dice <span class="subr">hasta cuándo vale.</span></h1>
       <p class="sub">Mira qué está vigente hoy, elige tu tratamiento y pide la cita por WhatsApp con el mensaje ya escrito.</p>
@@ -315,9 +317,9 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
         <div><dt>Contacto</dt><dd>WhatsApp (el número lo pone el consultorio)</dd></div>
       </dl>
       <p class="fuente">Fuente: biografía y publicaciones de su Instagram.</p>
-      <p class="nota-conf">Nota de la propuesta: conviene crear la ficha de Google del consultorio para que salga en Maps con su ubicación, horario y reseñas.</p>
+      <p class="nota-conf">Nota de la propuesta: en Google Maps aparece una ficha «Odontosmile» en esta misma esquina. Conviene confirmar si es la del consultorio y completarla con horario, fotos y teléfono.</p>
     </div>
-    <div class="mapa-caja"><p><b>C.C. Santiago Plaza</b><br>Local 1-11 · Carrera 19 con calle 14<br>Barquisimeto, Lara</p><a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=C.C.%20Santiago%20Plaza%2C%20carrera%2019%20con%20calle%2014%2C%20Barquisimeto" target="_blank" rel="noopener">Abrir en Google Maps</a><small>El mapa con el pin exacto se agrega cuando el consultorio cree su ficha de Google.</small></div>
+    <div class="mapa-caja"><p><b>C.C. Santiago Plaza</b><br>Local 1-11 · Carrera 19 con calle 14<br>Barquisimeto, Lara</p><a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=C.C.%20Santiago%20Plaza%2C%20carrera%2019%20con%20calle%2014%2C%20Barquisimeto" target="_blank" rel="noopener">Abrir en Google Maps</a><small>El mapa con el pin exacto se agrega cuando el consultorio confirme su ficha de Google.</small></div>
   </div>
 </section>
 
