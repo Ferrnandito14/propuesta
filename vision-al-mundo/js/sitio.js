@@ -25,6 +25,15 @@
     if (a.getAttribute('data-fin') < hoy) a.hidden = true;
   });
 
+  // Fichas: cuando pasa la fecha, el estado cambia a «Realizado» y se quita «Guardar en mi calendario»
+  document.querySelectorAll('.ficha[data-fin]').forEach(function (f) {
+    if (f.getAttribute('data-fin') >= hoy) return;
+    var e = f.querySelector('.estado');
+    if (e) { e.textContent = 'Realizado'; e.className = 'estado e-realizado'; }
+    var g = f.querySelector('[data-ics]');
+    if (g) g.remove();
+  });
+
   // Filtros del calendario
   var filtros = document.querySelectorAll('.filtros button');
   var fichas = document.querySelectorAll('.ficha[data-tipo]');
