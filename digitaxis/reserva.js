@@ -32,7 +32,8 @@
  *                                       // vacío = WhatsApp pregunta a quién enviarlo
  *          saludo: 'Hola. Quiero reservar:',
  *          cierre: 'Enviado desde la web.',
- *          aviso: '#mi-aviso'           // texto de estado tras enviar (opcional)
+ *          aviso: '#mi-aviso',          // texto de estado tras enviar (opcional)
+ *          avisoEnvio: 'Abriendo WhatsApp…' // texto de ese aviso (opcional)
  *        });
  *   4. Para rellenar un campo desde otro botón de la página (por ejemplo
  *      «Cotizar servicio corporativo»), pon en ese botón
@@ -234,12 +235,14 @@
       if (primero) {
         if (aviso) aviso.textContent = 'Revisa los datos marcados antes de enviar.';
         var c = controles(primero)[0];
+        // Si el campo con error está dentro de un <details> cerrado, se abre.
+        for (var d = primero.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
         primero.scrollIntoView({ behavior: 'smooth', block: 'center' });
         if (c) c.focus({ preventScroll: true });
         return;
       }
       var url = enlace(op.numero, armarMensaje(form, op));
-      if (aviso) aviso.textContent = op.numero
+      if (aviso) aviso.textContent = op.avisoEnvio ? op.avisoEnvio : op.numero
         ? 'Abriendo WhatsApp con tu reserva escrita.'
         : 'Abriendo WhatsApp. En esta propuesta eliges a quién enviarlo; en la versión final llega directo al negocio.';
       window.open(url, '_blank', 'noopener');
