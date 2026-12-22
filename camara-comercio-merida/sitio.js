@@ -76,9 +76,8 @@
       var tipo=f.getAttribute('data-wa'),msg;
       if(tipo==='afiliacion'){
         msg='Hola, quiero afiliar mi empresa a la Cámara de Comercio e Industria del Estado Mérida.\n\n'+
-          'Empresa: '+val(f,'empresa')+'\nRIF: '+val(f,'rif')+'\nSector: '+val(f,'sector')+'\nMunicipio: '+val(f,'municipio')+
-          '\nPersona de contacto: '+val(f,'contacto')+'\nTamaño: '+val(f,'tamano')+
-          (val(f,'interes')?'\nMe interesa: '+val(f,'interes'):'')+'\n\n¿Qué recaudos debo enviar y cuál es la cuota?';
+          'Empresa: '+val(f,'empresa')+'\nRIF: '+val(f,'rif')+'\nSector: '+val(f,'sector')+
+          '\nPersona de contacto: '+val(f,'contacto')+'\n\n¿Me indican la cuota y a dónde envío las copias de los requisitos?';
       }else{
         var arch=f.elements.comprobante&&f.elements.comprobante.files[0];
         msg='Hola, quiero inscribirme en: '+val(f,'actividad')+'.\n\n'+
