@@ -118,13 +118,6 @@ img{max-width:100%}
 .fuente-p{font-size:13px;color:var(--gris)}
 
 /* Cuotas */
-.cuotas-grid{display:grid;gap:28px}
-@media(min-width:900px){.cuotas-grid{grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}}
-.pasos{list-style:none;counter-reset:p;border-top:1px solid var(--tinta)}
-.pasos li{counter-increment:p;display:grid;grid-template-columns:56px 1fr;column-gap:12px;padding:20px 0;border-bottom:1px solid var(--linea)}
-.pasos li:before{content:counter(p);grid-row:span 2;font:500 34px/1 'Bodoni Moda',Georgia,serif;color:var(--oro-txt)}
-.pasos b{font-size:18px;font-weight:600}
-.pasos span{color:var(--gris)}
 
 /* Consultorio */
 .consultorio{display:grid;gap:28px;align-items:center}
@@ -164,16 +157,7 @@ img{max-width:100%}
 html:not(.js) .paso,html:not(.js) .mas-op,html:not(.js) .campo,html:not(.js) .falta{display:none}
 
 /* Cómo llegar y preguntas */
-.llegar-grid{display:grid;gap:48px}
-@media(min-width:900px){.llegar-grid{grid-template-columns:.8fr 1.2fr;gap:64px}}
 .direccion{font-size:20px;line-height:1.5;margin:16px 0 22px}
-.faq-t{font-size:clamp(26px,3vw,34px)!important;margin-bottom:8px}
-.faq details{border-bottom:1px solid var(--linea)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:10px 0;font-weight:600;font-size:17px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";flex:none;font-size:22px;color:var(--oro-txt)}
-.faq details[open] summary:after{content:"−"}
-.faq details p{color:var(--gris);padding-bottom:16px;max-width:60ch}
 
 /* Pie */
 .pie{background:var(--negro);color:var(--claro-2);padding:48px 0 110px;font-size:14px}
@@ -205,5 +189,7 @@ a.fuente-p{color:var(--gris);display:inline-flex;align-items:center;min-height:4
 @media(min-width:900px){.consultorio{row-gap:64px}}
 .sello-sin{font-size:clamp(30px,4vw,38px);line-height:1.1}
 html:not(.js) .form .lead{display:none}
-.cuotas-grid{grid-template-columns:1fr!important}
-.llegar-grid{grid-template-columns:1fr!important}
+.dos-col{display:grid;gap:48px}
+@media(min-width:900px){.dos-col{grid-template-columns:1fr 1fr;gap:64px}}
+.dos-col h2{font-size:clamp(30px,4vw,44px)}
+.cuotas-nota{color:var(--gris);margin-top:12px;font-size:15px}
