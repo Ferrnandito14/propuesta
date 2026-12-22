@@ -257,3 +257,4 @@ h3{font-weight:700}
 .datos{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 @media(max-width:720px){.datos{grid-template-columns:1fr 1fr}.datos .dato:last-child:nth-child(odd){grid-column:span 2}}
 @media(max-width:560px){.galeria .hueco:last-of-type:nth-of-type(even){grid-column:span 2;aspect-ratio:4/3}}
+.lista-tit{font-size:14px;font-weight:600;color:var(--oro);margin:6px 0 2px}
