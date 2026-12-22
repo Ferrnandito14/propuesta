@@ -285,3 +285,5 @@ h3{font-weight:700}
 .js-revelar .revelar.visto{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js-revelar .revelar{opacity:1;transform:none;transition:none}}
 .btn{transition:transform .16s var(--ease-out),background .2s ease}
+.saltar{padding:12px 16px;min-height:44px}
+.paquete .lista-tit{margin:4px 0 24px;flex:1}

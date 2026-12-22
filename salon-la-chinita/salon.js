@@ -129,7 +129,7 @@
   }
   function armar(){vista.textContent=mensaje();}
   form.addEventListener('input',armar);form.addEventListener('change',function(){
-    if(fFecha.value&&fFecha.value.slice(0,4)==='2027'){elegida=fFecha.value;mes=deIso(elegida).getMonth();pintarCal();}
+    if(fFecha.value&&fFecha.value.slice(0,4)==='2027'){var fd=deIso(fFecha.value);mes=fd.getMonth();if(ocupadaEjemplo(fd)){elegida=null;err.textContent='Ese día aparece ocupado en el calendario de ejemplo. Elige otro o pregúntale al salón.';err.hidden=false;}else{elegida=fFecha.value;err.hidden=true;}pintarCal();}
     armar();
   });
   form.addEventListener('submit',function(e){
