@@ -8,7 +8,7 @@ Propuesta de diseño de Fernando Romero para la Cámara de Comercio e Industria 
 | jornada.webp | Público en una jornada | cacoime.com, `wp-content/uploads/2026/05/1000796014.jpg` |
 | junta.webp | Junta directiva en Mérida Productiva 2026 | cacoime.com, `wp-content/uploads/2024/07/1000763552.jpg` |
 | acto-institucional.webp | Acto institucional (fecha por confirmar) | cacoime.com, `wp-content/uploads/2024/07/fot2.jpg` |
-| logo-cruz.png, logo-cruz-blanca.png | Cruz del logo de la Cámara, separada del logo del 63 aniversario y completada por simetría donde la tapaba el «63» | cacoime.com, logo del 63 aniversario |
+| cruz.svg, cruz-blanca.svg, cruz-fondo.svg | Cruz del logo de la Cámara, separada del logo del 63 aniversario, completada por simetría donde la tapaba el «63» y pasada a vector | cacoime.com, logo del 63 aniversario |
 | og.jpg | Tarjeta para redes hecha sobre la foto de Mérida Productiva 2026 | cacoime.com (misma foto que portada.webp) |
 | timotes.webp, ig-timotes.webp | Asamblea con comerciantes de Timotes | Instagram @comerciomerida, https://www.instagram.com/p/DgGzYI5BG2Q/ (24/11/2026) |
 | invitacion-timotes.webp, ig-invitacion.webp | Invitación a la asamblea de Timotes | Instagram @comerciomerida, https://www.instagram.com/p/Df-E76rBSY9/ (20/11/2026) |
@@ -20,4 +20,4 @@ Propuesta de diseño de Fernando Romero para la Cámara de Comercio e Industria 
 
 No se usaron dos afiches de su Instagram: «Las empresas llevan tacones» (trae fotos de modelos de banco de imágenes) y «Emprendimiento en Acción» (trae caras y nombres de ponentes). De esos eventos solo se usan los datos.
 
-Fuentes tipográficas en `fuentes/`: Inter y Source Serif 4, licencia SIL Open Font License 1.1.
+Tipografía en `fuentes/`: Inter, licencia SIL Open Font License 1.1.

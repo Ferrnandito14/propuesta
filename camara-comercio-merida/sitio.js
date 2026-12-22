@@ -25,16 +25,14 @@
     var fs=$$('.ficha',lista);
     fs.forEach(function(x){var d=fecha(x),e=x.getAttribute('data-estado');
       if(d&&d<hoy&&e!=='realizado'){x.setAttribute('data-estado','realizado');var t=$('[data-estado-txt]',x);if(t){t.className='estado e-realizado';t.textContent='Fecha pasada';}}});
-    function grupo(x){var d=fecha(x);if(!d)return 1;return d>=hoy?0:2;}
+    function grupo(x){var d=fecha(x);if(!d)return 3;return d>=hoy?0:2;}
     fs.sort(function(a,b){var ga=grupo(a),gb=grupo(b);if(ga!==gb)return ga-gb;var da=fecha(a),db=fecha(b);if(!da||!db)return 0;return ga===0?da-db:db-da;});
     fs.forEach(function(x){lista.appendChild(x);});
     var max=+lista.getAttribute('data-max')||0;
     if(max){fs.forEach(function(x,i){x.hidden=i>=max;});}
   });
-  var fr=$('.franja[data-fecha]');if(fr){var df=fecha(fr);if(df&&df<hoy)fr.hidden=true;}
-
   /* Filtros de la agenda */
-  var chips=$$('[data-filtro]'),fichas=$$('.ficha[data-estado]');
+  var chips=$$('[data-filtro]'),fichas=$$('.lista-agenda .ficha[data-estado]');
   chips.forEach(function(c){c.addEventListener('click',function(){
     chips.forEach(function(o){o.setAttribute('aria-pressed',o===c?'true':'false')});
     var f=c.getAttribute('data-filtro'),n=0;
