@@ -117,7 +117,6 @@ img{max-width:100%}
 .vieja .ticket-d{font-size:15px}
 .fuente-p{font-size:13px;color:var(--gris)}
 
-/* Cuotas */
 
 /* Consultorio */
 .consultorio{display:grid;gap:28px;align-items:center}
@@ -156,7 +155,7 @@ img{max-width:100%}
 .sin-js{margin-top:16px;padding:14px 16px;background:var(--crema);border-radius:14px}
 html:not(.js) .paso,html:not(.js) .mas-op,html:not(.js) .campo,html:not(.js) .falta{display:none}
 
-/* Cómo llegar y preguntas */
+/* Cómo llegar y cuotas */
 .direccion{font-size:20px;line-height:1.5;margin:16px 0 22px}
 
 /* Pie */
