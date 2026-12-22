@@ -44,6 +44,8 @@
     if (e) { e.textContent = 'Realizado'; e.className = 'estado e-realizado'; }
     var g = f.querySelector('[data-ics]');
     if (g) g.remove();
+    f.querySelectorAll('.pend').forEach(function (x) { x.remove(); });
+    if (f.parentNode) f.parentNode.appendChild(f);
   });
 
   // Filtros del calendario

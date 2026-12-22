@@ -238,3 +238,4 @@ h2 .lema{font-size:1.12em;color:var(--azul)}
   .revela.visto .wrap{opacity:1;transform:none}
 }
 .sec.oscura .pend,.hero .pend,.cab-pag .pend{color:var(--sol)}
+.e-pend{background:#F3E9D2;color:#6E5212}
