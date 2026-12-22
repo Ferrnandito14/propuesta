@@ -287,3 +287,8 @@ h3{font-weight:700}
 .btn{transition:transform .16s var(--ease-out),background .2s ease}
 .saltar{padding:12px 16px;min-height:44px}
 .paquete .lista-tit{margin:4px 0 24px;flex:1}
+.flota:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--vino)}
+.campo input:focus-visible,.campo select:focus-visible{outline:2px solid var(--vino);outline-offset:1px}
+.cal-nav{font-family:var(--texto)}
+.antetitulo{word-spacing:.14em}
+.tipos li{border:0;background:var(--rosa);font-weight:600;padding:8px 14px}

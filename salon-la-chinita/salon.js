@@ -116,7 +116,7 @@
   var hoy=new Date();fFecha.min=iso(hoy)>'2027-01-01'?iso(hoy):'2027-01-01';fFecha.max='2027-12-31';
   function mensaje(){
     var tipo=$('#fTipo').value,fecha=fFecha.value,inv=$('#fInvitados').value.trim(),paq=$('#fPaquete').value,nom=$('#fNombre').value.trim();
-    var extras=$$('input[name=extra]:checked',form).map(function(c){return c.value});
+    var extras=$$('input[name=extra]:checked',form).map(function(c){return c.value.charAt(0).toLowerCase()+c.value.slice(1)});
     var l=['Hola, quiero cotizar un evento en el Salón La Chinita.'];
     l.push('Tipo de evento: '+(tipo||'por definir'));
     l.push('Fecha: '+(fecha?largo(deIso(fecha)):'por definir'));
@@ -135,6 +135,7 @@
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!$('#fTipo').value&&!fFecha.value){err.textContent='Elige al menos el tipo de fiesta o la fecha.';err.hidden=false;$('#fTipo').focus();return;}
+    if(fFecha.value&&ocupadaEjemplo(deIso(fFecha.value))){err.textContent='Ese día aparece ocupado en el calendario de ejemplo. Elige otro o pregúntale al salón.';err.hidden=false;fFecha.setAttribute('aria-invalid','true');fFecha.focus();return;}
     if(fFecha.value&&(fFecha.value<fFecha.min||fFecha.value>fFecha.max)){err.textContent='Elige una fecha de 2027: es la agenda que está abierta.';err.hidden=false;fFecha.setAttribute('aria-invalid','true');fFecha.focus();return;}
     err.hidden=true;fFecha.removeAttribute('aria-invalid');
     window.open('https://wa.me/?text='+encodeURIComponent(mensaje()),'_blank','noopener');
