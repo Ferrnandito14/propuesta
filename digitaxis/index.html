@@ -21,7 +21,7 @@
 <meta name="description" content="Traslados 24/7 en la Gran Caracas y a los aeropuertos de Maiquetía y Valencia. Elige fecha, hora y vehículo, y la reserva llega completa por WhatsApp.">
 <!-- cabecera:inicio -->
 <meta property="og:title" content="Digitaxis | Traslados 24/7 en Caracas y a Maiquetía">
-<meta property="og:description" content="Promoción Caracas ⇄ Maiquetía: sedán desde 30 $, camioneta desde 35 $ y van desde 50 $. Elige fecha, hora y vehículo, y la reserva llega completa por WhatsApp.">
+<meta property="og:description" content="Traslados 24/7 en Caracas y al Aeropuerto de Maiquetía. Elige fecha, hora y vehículo, y la reserva llega completa por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_VE">
 <meta property="og:site_name" content="Propuesta de diseño para Digitaxis">
@@ -31,12 +31,12 @@
 <link rel="preload" href="fuentes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- cabecera:fin -->
 <!--
-Notas de la propuesta (11 dic 2026):
+Notas de la propuesta (11 dic 2026, revisadas el 22 dic 2026):
 Marca: logo DT negro con órbita sobre fondo naranja (foto de perfil pública de su Linktree). De ahí salen el negro, el naranja y el amarillo.
 Bio del Linktree: «Traslados Ejecutivos en toda la Gran Caracas, Aeropuerto de Maiquetia!». Enlaces: Cotizaciones y presupuestos, Servicios corporativos, Servicios express (todos a WhatsApp).
 Datos públicos del negocio (Instagram y Linktree, vistos el 12/12/2026): 24/7, Caracas y Maiquetía, Valencia, corporativo, VIP, pet friendly; promoción «Fin de año 2026» Caracas-Maiquetía sedán 30 $, camioneta 35 $ y van 50 $ del 10/12/2026 al 10/01/2027; formas de pago.
 Fotos: publicaciones de Instagram de Digitaxis (sedán, camioneta, van, equipaje y uniforme), recortadas.
-Lo demás (flota, rutas, pagos, espera, equipaje) va marcado «por confirmar».
+Lo que falta confirmar va en una sola nota, al pie de Tarifas.
 Módulo de reserva: reserva.js y reserva.css (reutilizables en otras propuestas).
 -->
 <link rel="stylesheet" href="reserva.css">
@@ -57,7 +57,8 @@ html,body{overflow-x:clip}
 body{font-family:'Barlow',system-ui,sans-serif;font-size:17px;line-height:1.5;background:var(--papel);color:var(--tinta);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #111;outline-offset:3px}
+.top :focus-visible,.portada :focus-visible,.ticket :focus-visible,.bloque.oscuro :focus-visible,footer :focus-visible{outline-color:var(--amarillo)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .titulo{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;line-height:.98;letter-spacing:-.005em;text-transform:uppercase}
 h2.titulo{font-size:clamp(34px,5vw,54px);margin-bottom:14px}
@@ -71,10 +72,6 @@ section{padding:72px 0}
 .btn-borde{border-color:currentColor;background:transparent}
 .btn-borde:hover{background:var(--blanco);color:#111;border-color:var(--blanco)}
 .sobre-claro .btn-borde:hover{background:var(--tinta);color:var(--blanco);border-color:var(--tinta)}
-.hueco{position:relative;display:grid;place-items:center;text-align:center;padding:20px;border:2px dashed #8a8a8a;border-radius:14px;color:#6f6f6f;font-size:15px;line-height:1.35;background:repeating-linear-gradient(-45deg,rgba(0,0,0,.025) 0 12px,transparent 12px 24px)}
-.hueco b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
-.marca-ej{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#ECE7DF;color:#5A4A35;vertical-align:middle;white-space:nowrap}
-.oscuro .marca-ej{background:#2B2B2B;color:#D8D0C4}
 
 /* Franja de la promoción, arriba de todo */
 .franja{background:var(--naranja);color:#111;font-weight:600;font-size:15px}
@@ -99,14 +96,12 @@ section{padding:72px 0}
 .portada:before{content:"";position:absolute;right:-12%;top:-30%;width:70%;height:160%;background:linear-gradient(115deg,transparent 0 30%,rgba(255,106,0,.20) 30% 46%,transparent 46% 52%,rgba(255,180,0,.14) 52% 60%,transparent 60%);transform:skewX(-14deg);pointer-events:none}
 .portada .wrap{position:relative;display:grid;gap:32px;padding-top:36px;padding-bottom:56px}
 @media(min-width:900px){.portada .wrap{grid-template-columns:1.15fr .85fr;align-items:center;padding-top:88px;padding-bottom:96px}}
-.portada .pre{color:var(--amarillo);font-weight:600;font-size:16px;margin-bottom:14px}
 .portada h1{font-size:clamp(46px,8.4vw,92px)}
 .portada h1 span{color:var(--naranja)}
 .portada p.lema{font-size:20px;color:#D4D4D4;max-width:34ch;margin-top:20px}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .datos{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;padding:0;list-style:none;color:#BDBDBD;font-size:15.5px}
 .datos li:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--naranja);margin-right:8px;transform:skewX(-14deg)}
-.portada .hueco{aspect-ratio:4/3;border-color:#5a5a5a;color:#B9B9B9;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.04) 0 12px,transparent 12px 24px)}
 
 /* Reserva */
 #reservar{background:var(--blanco)}
@@ -130,11 +125,6 @@ section{padding:72px 0}
 .promo-caja{display:grid;gap:28px}
 @media(min-width:860px){.promo-caja{grid-template-columns:1fr 1fr;align-items:center;gap:56px}}
 .promo .bajada{color:#C9C9C9}
-.precios{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.precio{border-radius:16px;padding:22px 20px;background:linear-gradient(135deg,var(--naranja),var(--amarillo));color:#111}
-.precio p{font-weight:600}
-.precio .monto{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:clamp(48px,9vw,72px);line-height:1}
-.precio .monto small{font-size:.42em;margin-right:4px}
 .vigencia{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:#D4D4D4;font-size:15.5px}
 
 /* Tarifas */
@@ -150,7 +140,6 @@ section{padding:72px 0}
 .vehiculos{display:grid;gap:18px}
 @media(min-width:760px){.vehiculos{grid-template-columns:1fr 1fr}}
 .vehiculo{background:var(--blanco);border-radius:18px;overflow:hidden;border:1px solid var(--linea)}
-.vehiculo .hueco{aspect-ratio:16/10;border-radius:0;border-width:0 0 2px}
 .vehiculo div.t{padding:20px 22px 24px}
 .vehiculo h3{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:30px;text-transform:uppercase}
 .vehiculo p{color:var(--gris)}
@@ -168,7 +157,7 @@ section{padding:72px 0}
 .serv a.mas{margin-top:auto;padding-top:8px;font-weight:600;color:var(--naranja-osc);text-underline-offset:4px}
 
 /* Corporativo y mascotas */
-.duo{display:grid;gap:18px}
+.duo{display:grid;gap:18px;align-items:start}
 @media(min-width:860px){.duo{grid-template-columns:1fr 1fr}}
 .bloque{border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;gap:14px}
 .bloque.oscuro{background:var(--negro);color:var(--blanco)}
@@ -179,7 +168,6 @@ section{padding:72px 0}
 .lista{list-style:none;padding:0;display:grid;gap:10px}
 .lista li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .bloque .acciones{margin-top:auto;padding-top:6px}
-.bloque .hueco{aspect-ratio:16/9}
 
 /* Preguntas */
 .faq{max-width:820px}
@@ -215,7 +203,6 @@ footer a{color:var(--blanco)}
 .credito{font-size:14px;color:var(--gris);margin-top:12px}
 .incluye{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:8px}
 .incluye li{font-size:15px;padding:4px 12px;border-radius:999px;border:1px solid #3a3a3a;color:#E0E0E0}
-.precio.ancho{grid-column:1/-1}
 .portada h1 span{color:inherit}
 .nodo-franja{left:8px;bottom:8px;transform:none;font-size:11px;padding:6px 9px}
 /* Identidad de Digitaxis: nombre en dos tonos y boleto de su promoción de fin de año */
@@ -225,7 +212,6 @@ footer a{color:var(--blanco)}
 .promo .bajada{color:var(--gris)}
 .pastilla{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--naranja);color:#111;font-weight:600;font-style:italic;border-radius:999px;padding:4px 14px 4px 4px;margin-bottom:16px}
 .ruta{font-family:'Barlow',sans-serif;font-weight:600;font-size:clamp(34px,5.2vw,56px);line-height:1.05;letter-spacing:-.02em;margin-bottom:12px}
-.ruta span{color:var(--naranja-osc)}
 .promo .incluye li{border-color:#D6D0C6;color:var(--tinta)}
 .boleto{display:grid;grid-template-columns:1fr 1fr;background:var(--naranja);color:#111;border-radius:18px;overflow:hidden}
 .tramo{padding:22px 20px}
@@ -240,16 +226,32 @@ footer a{color:var(--blanco)}
 .aeropuerto{background:var(--papel)}
 .avisos{list-style:none;padding:0;display:grid;gap:14px}
 @media(min-width:860px){.avisos{grid-template-columns:repeat(3,1fr)}}
-.avisos li{background:var(--blanco);border:1px solid var(--linea);border-left:4px solid var(--naranja);border-radius:12px;padding:18px 18px 16px;color:var(--gris);font-size:16px}
+.avisos li{background:#FFF6EF;border:1px solid #F3D9C6;border-radius:12px;padding:18px 18px 16px;color:#4F4A44;font-size:16px}
 .avisos b{display:block;color:var(--tinta);font-size:18px;margin-bottom:4px}
 .avisos .f{display:block;margin-top:10px;font-size:14px}
 .avisos a{color:var(--naranja-osc);font-weight:600}
 [hidden]{display:none!important}
+/* Ruta de la promoción: el avión recorre la línea una vez al entrar en pantalla */
+.ruta{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;font-size:clamp(27px,5.2vw,56px)}
+.r-linea{width:clamp(52px,11vw,140px);height:auto;color:#B8AC9E;flex:none}
+.r-avion{transform-box:view-box}
+.vuela .r-avion{animation:r-vuelo .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes r-vuelo{from{transform:translateX(-96px);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.vuela .r-avion{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Nota única de lo que falta confirmar */
+.pendiente{margin-top:18px;max-width:70ch;font-size:15px;color:var(--gris);padding:14px 16px;border:1px dashed #CFC6BA;border-radius:12px}
+.pendiente b{color:var(--tinta);font-weight:600}
+/* Mascotas sin foto */
+.bloque.claro .pet,.pet{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:.95;color:var(--naranja-osc);text-transform:uppercase}
+/* Servicios como lista, no como tarjetas iguales */
+.servicios{gap:0 40px}
+.serv{background:none;border:0;border-top:1px solid var(--linea);border-radius:0;padding:22px 0}
 </style>
 </head>
 <body>
 <div class="franja" role="region" aria-label="Promoción">
-  <div class="wrap" data-promo-si><span class="estado" data-promo-estado>Vigente</span><span>Promoción Caracas ⇄ Maiquetía: sedán desde 30&nbsp;$, camioneta desde 35&nbsp;$ y van desde 50&nbsp;$, hasta el 10 de enero de 2027.</span><a href="#promocion">Ver detalles</a></div>
+  <div class="wrap" data-promo-si><span class="estado" data-promo-estado>Vigente</span><span>Promoción entre Caracas y Maiquetía: sedán desde 30&nbsp;$, camioneta desde 35&nbsp;$ y van desde 50&nbsp;$, <span data-promo-hasta>hasta el 10 de enero de 2027</span>.</span><a href="#promocion">Ver detalles</a></div>
   <div class="wrap" data-promo-no hidden><span>La promoción de fin de año terminó el 10 de enero de 2027. Las tarifas se cotizan por WhatsApp.</span><a href="#reservar">Pedir cotización</a></div>
 </div>
 
@@ -271,7 +273,6 @@ footer a{color:var(--blanco)}
 <section class="portada" id="inicio" aria-labelledby="t-inicio">
   <div class="wrap">
     <div>
-      <p class="pre">Tu taxi digital · Gran Caracas</p>
       <h1 class="titulo" id="t-inicio">Traslados 24/7 en Caracas <span>y a Maiquetía</span></h1>
       <p class="lema">Elige fecha, hora y vehículo. Tu reserva llega completa al WhatsApp de Digitaxis, sin ir y venir con preguntas.</p>
       <div class="acciones">
@@ -299,7 +300,7 @@ footer a{color:var(--blanco)}
         <fieldset data-campo data-etiqueta="Servicio" data-requerido data-error="Elige un tipo de servicio.">
           <legend>¿Qué necesitas?</legend>
           <div class="rwa-opciones">
-            <label><input type="radio" name="servicio" value="Aeropuerto"><span>Aeropuerto<small>Ida o vuelta a Maiquetía</small></span></label>
+            <label><input type="radio" name="servicio" value="Aeropuerto"><span>Aeropuerto<small>Maiquetía o Valencia</small></span></label>
             <label><input type="radio" name="servicio" value="Ciudad"><span>Ciudad<small>Dentro de la Gran Caracas</small></span></label>
             <label><input type="radio" name="servicio" value="Corporativo"><span>Corporativo<small>Para tu empresa</small></span></label>
             <label><input type="radio" name="servicio" value="VIP"><span>VIP<small>Traslado ejecutivo</small></span></label>
@@ -387,7 +388,7 @@ footer a{color:var(--blanco)}
         <div class="burbuja"><pre class="rwa-mensaje" id="reserva-vista" aria-label="Vista previa del mensaje"></pre></div>
         <button class="btn btn-naranja" type="submit" form="reserva-form">Enviar por WhatsApp</button>
         <p class="rwa-estado" id="reserva-aviso" role="status"></p>
-        <p class="nota">Digitaxis te responde por WhatsApp. Precio y vehículo por confirmar en esa respuesta.</p>
+        <p class="nota">Digitaxis te responde por WhatsApp.</p>
       </aside>
     </div>
   </div>
@@ -397,7 +398,7 @@ footer a{color:var(--blanco)}
   <div class="wrap promo-caja">
     <div>
       <p class="pastilla"><span class="estado" data-promo-estado>Vigente</span> ¡Promoción fin de año 2026!</p>
-      <h2 class="ruta" id="t-promo">Caracas <span aria-label="ida y vuelta">⇄</span> Maiquetía</h2>
+      <h2 class="ruta" id="t-promo"><span class="r-c">Caracas</span><span class="sr"> y </span><svg class="r-linea" viewBox="0 0 132 28" aria-hidden="true"><line x1="4" y1="14" x2="100" y2="14" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/><g class="r-avion"><g transform="translate(104 2) rotate(90 12 12)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#FF6A00"/></g></g></svg><span class="r-c">Maiquetía</span><span class="sr">, ida y vuelta</span></h2>
       <p class="bajada">Traslados privados desde y hacia el aeropuerto, del 10 de diciembre de 2026 al 10 de enero de 2027. Así la publicó Digitaxis en su Instagram.</p>
       <ul class="incluye" aria-label="Qué incluye, según la publicación"><li>Conductores profesionales</li><li>Asistencia con el equipaje</li><li>Atención personalizada</li><li>Servicio 24/7</li><li>Reservas anticipadas</li></ul>
       <a class="btn btn-naranja" href="#reservar">Reservar con la promoción</a>
@@ -417,11 +418,11 @@ footer a{color:var(--blanco)}
 <section class="aeropuerto" id="maiquetia" aria-labelledby="t-maiquetia">
   <div class="wrap">
     <h2 class="titulo" id="t-maiquetia">Maiquetía hoy</h2>
-    <p class="bajada">Si vas al aeropuerto, ten en cuenta esto. Revisado el 22 de diciembre de 2026; confirma siempre con tu aerolínea.</p>
+    <p class="bajada">Estado del aeropuerto según la prensa, revisado el 22 de diciembre de 2026. Confirma siempre con tu aerolínea.</p>
     <ul class="avisos">
       <li><b>Terminales temporales.</b> Desde el 1 de septiembre de 2026 los vuelos nacionales e internacionales salen de terminales provisionales, después de los sismos del 24 de junio.<span class="f"><a href="https://www.elnacional.com/2026/09/aeropuerto-maiquetia-terminales-temporales-operaciones-vuelos-2026/" rel="noopener">El Nacional, 01/09/2026</a> · <a href="https://xn--eltequeo-j3a.com/maiquetia-opera-al-45-desde-terminales-temporales-y-apunta-a-recuperar-su-infraestructura-en-2027/" rel="noopener">El Tequeño, 03/09/2026</a></span></li>
-      <li><b>Llega con tiempo.</b> El Ministerio de Transporte recomendó tres horas de antelación para vuelos internacionales y dos para nacionales.<span class="f"><a href="https://www.elnacional.com/2026/09/aeropuerto-maiquetia-terminales-temporales-operaciones-vuelos-2026/" rel="noopener">El Nacional, 01/09/2026</a></span></li>
-      <li><b>Terminal principal en reparación.</b> El ministro de Transporte estimó que alguna parte vuelva a funcionar a partir del segundo semestre de 2027.<span class="f"><a href="https://eldiario.com/2026/12/11/aeropuerto-maiquetia-2027/" rel="noopener">elDiario, 11/12/2026</a></span></li>
+      <li><b>Llega con tiempo.</b> El ministro de Transporte recomendó tres horas de antelación para vuelos internacionales y dos para nacionales.<span class="f"><a href="https://www.elnacional.com/2026/09/aeropuerto-maiquetia-terminales-temporales-operaciones-vuelos-2026/" rel="noopener">El Nacional, 01/09/2026</a></span></li>
+      <li><b>Aeropuerto en reparación.</b> El ministro de Transporte dijo esperar que alguna parte del aeropuerto funcione después del segundo semestre de 2027.<span class="f"><a href="https://eldiario.com/2026/12/11/aeropuerto-maiquetia-2027/" rel="noopener">elDiario, 11/12/2026</a></span></li>
     </ul>
     <p class="pie-tabla">Al reservar, marca si tu vuelo es nacional o internacional: el dato va en el mensaje.</p>
   </div>
@@ -434,33 +435,33 @@ footer a{color:var(--blanco)}
     <table class="tabla">
       <thead><tr><th scope="col">Recorrido</th><th scope="col">Sedán</th><th scope="col">Camioneta</th><th scope="col">Van</th></tr></thead>
       <tbody>
-        <tr data-promo-si><td>Caracas ⇄ Aeropuerto de Maiquetía<small>Promoción hasta el 10 de enero de 2027. Tarifa regular por confirmar.</small></td><td data-label="Sedán">Desde 30&nbsp;$</td><td data-label="Camioneta">Desde 35&nbsp;$</td><td data-label="Van">Desde 50&nbsp;$</td></tr>
-        <tr data-promo-no hidden><td>Caracas ⇄ Aeropuerto de Maiquetía<small>La promoción terminó el 10 de enero de 2027. Tarifa regular por confirmar.</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
-        <tr><td>Caracas ⇄ Aeropuerto de Valencia (Arturo Michelena)<small>Lo ofrecen en su Instagram</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
+        <tr data-promo-si><td>Caracas y Aeropuerto de Maiquetía<small>Ida o vuelta. Promoción hasta el 10 de enero de 2027.</small></td><td data-label="Sedán">Desde 30&nbsp;$</td><td data-label="Camioneta">Desde 35&nbsp;$</td><td data-label="Van">Desde 50&nbsp;$</td></tr>
+        <tr data-promo-no hidden><td>Caracas y Aeropuerto de Maiquetía<small>Ida o vuelta</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
+        <tr><td>Caracas y Aeropuerto de Valencia<small>Arturo Michelena, ida o vuelta</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
         <tr><td>Traslados dentro de la Gran Caracas<small>Según el recorrido</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
         <tr><td>Corporativo y VIP<small>Según el itinerario</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
       </tbody>
     </table>
-    <p class="pie-tabla">Con las tarifas de Digitaxis, esta tabla se completa y el formulario puede mostrar el precio antes de enviar.</p>
+    <p class="pendiente"><b>Por confirmar con Digitaxis:</b> tarifas regulares de cada ruta, modelos y capacidad de cada vehículo, tiempo de espera si el vuelo se retrasa, qué incluyen VIP y el servicio express, facturación a empresas y condiciones para mascotas.</p>
   </div>
 </section>
 
 <section id="vehiculos" aria-labelledby="t-vehiculos" style="padding-top:0">
   <div class="wrap">
     <h2 class="titulo" id="t-vehiculos">Vehículos</h2>
-    <p class="bajada">Sedán, camioneta y van, los tres que muestra Digitaxis en sus publicaciones. Modelos, pasajeros y maletas por confirmar.</p>
+    <p class="bajada">Los tres que muestra Digitaxis en sus publicaciones.</p>
     <div class="vehiculos">
       <article class="vehiculo">
         <img src="f/sedan.webp" alt="Sedán plateado de Digitaxis" width="950" height="340" loading="lazy">
-        <div class="t"><h3>Sedán</h3><p>Para traslados en la ciudad y al aeropuerto. Pasajeros y maletas: por confirmar.</p><p class="desde"><span data-promo-si>A Maiquetía desde 30&nbsp;$ hasta el 10/01</span><span data-promo-no hidden>Tarifa a cotizar</span></p></div>
+        <div class="t"><h3>Sedán</h3><p>Para traslados en la ciudad y al aeropuerto.</p><p class="desde"><span data-promo-si>A Maiquetía desde 30&nbsp;$ hasta el 10/01</span><span data-promo-no hidden>Tarifa a cotizar</span></p></div>
       </article>
       <article class="vehiculo">
         <img src="f/camioneta.webp" alt="Camioneta plateada de Digitaxis" width="950" height="340" loading="lazy">
-        <div class="t"><h3>Camioneta</h3><p>Más espacio para pasajeros y equipaje. Pasajeros y maletas: por confirmar.</p><p class="desde"><span data-promo-si>A Maiquetía desde 35&nbsp;$ hasta el 10/01</span><span data-promo-no hidden>Tarifa a cotizar</span></p></div>
+        <div class="t"><h3>Camioneta</h3><p>Más espacio para pasajeros y equipaje.</p><p class="desde"><span data-promo-si>A Maiquetía desde 35&nbsp;$ hasta el 10/01</span><span data-promo-no hidden>Tarifa a cotizar</span></p></div>
       </article>
       <article class="vehiculo">
         <img src="f/van.webp" alt="Van plateada de Digitaxis" width="950" height="340" loading="lazy">
-        <div class="t"><h3>Van</h3><p>Para grupos. Pasajeros y maletas: por confirmar.</p><p class="desde"><span data-promo-si>A Maiquetía desde 50&nbsp;$ hasta el 10/01</span><span data-promo-no hidden>Tarifa a cotizar</span></p></div>
+        <div class="t"><h3>Van</h3><p>Para viajes en grupo.</p><p class="desde"><span data-promo-si>A Maiquetía desde 50&nbsp;$ hasta el 10/01</span><span data-promo-no hidden>Tarifa a cotizar</span></p></div>
       </article>
     </div>
     <p class="credito">Fotos: Digitaxis, de sus publicaciones en Instagram.</p>
@@ -474,10 +475,9 @@ footer a{color:var(--blanco)}
     <div class="servicios">
       <article class="serv"><h3>Aeropuerto</h3><p>Ida y vuelta entre Caracas y Maiquetía, de día o de madrugada. También al Aeropuerto Arturo Michelena de Valencia.</p><a class="mas" href="#reservar" data-reserva="servicio=Aeropuerto">Reservar aeropuerto</a></article>
       <article class="serv"><h3>Ciudad</h3><p>Traslados dentro de la Gran Caracas, a cualquier hora.</p><a class="mas" href="#reservar" data-reserva="servicio=Ciudad">Reservar en la ciudad</a></article>
-      <article class="serv"><h3>Corporativo</h3><p>Movilidad para el personal y los visitantes de una empresa, planificada por itinerario.</p><a class="mas" href="#corporativo">Ver servicio corporativo</a></article>
-      <article class="serv"><h3>VIP</h3><p>Traslado ejecutivo. Qué incluye: por confirmar.</p><a class="mas" href="#reservar" data-reserva="servicio=VIP">Reservar VIP</a></article>
+      <article class="serv"><h3>Corporativo</h3><p>Movilidad corporativa planificada por itinerario.</p><a class="mas" href="#corporativo">Ver servicio corporativo</a></article>
+      <article class="serv"><h3>VIP</h3><p>Traslado ejecutivo, como lo ofrece Digitaxis en su perfil.</p><a class="mas" href="#reservar" data-reserva="servicio=VIP">Reservar VIP</a></article>
       <article class="serv"><h3>Con mascotas</h3><p>Digitaxis es pet friendly. Avísalo al reservar.</p><a class="mas" href="#mascotas">Cómo viajan</a></article>
-      <article class="serv"><h3>Express</h3><p>Detalles del servicio express por confirmar.</p><a class="mas" href="#reservar">Pedir un traslado</a></article>
     </div>
   </div>
 </section>
@@ -487,22 +487,21 @@ footer a{color:var(--blanco)}
   <div class="wrap duo">
     <article class="bloque oscuro" id="corporativo">
       <h3>Servicio corporativo</h3>
-      <p>Movilidad corporativa para el personal y los visitantes de una empresa. La cotización se pide con el formulario y Digitaxis responde por WhatsApp.</p>
+      <p>Movilidad corporativa diseñada para cada empresa, como la presenta Digitaxis. La cotización se pide con el formulario y Digitaxis responde por WhatsApp.</p>
       <figure class="foto-bloque"><img src="f/uniforme.webp" alt="Conductor de Digitaxis de espaldas, con el uniforme de la marca" width="1200" height="675" loading="lazy"><figcaption>Foto: Digitaxis</figcaption></figure>
       <ul class="lista">
         <li>Conductores identificados y vehículos verificados</li>
         <li>Planificación por itinerario</li>
-        <li>Conductores con uniforme y fichas técnicas</li>
+        <li>Uniformes y fichas técnicas</li>
         <li>Seguimiento antes, durante y después del traslado</li>
         <li>Hidratación a bordo en viajes fuera de Caracas</li>
-        <li>Facturación a la empresa <span class="marca-ej">Por confirmar</span></li>
       </ul>
       <div class="acciones"><a class="btn btn-naranja" href="#reservar" data-reserva="servicio=Corporativo">Solicitar cotización</a></div>
     </article>
     <article class="bloque claro sobre-claro" id="mascotas">
       <h3>Con mascotas</h3>
-      <p>Digitaxis es pet friendly. Al reservar, marca «Sí» en mascota y cuéntanos tamaño y si va en transportadora. Condiciones por confirmar.</p>
-      <div class="hueco" role="img" aria-label="Espacio para una foto del negocio: una mascota en un traslado"><div><b>Foto del negocio</b>Una mascota en un traslado de Digitaxis</div></div>
+      <p class="pet">Pet friendly</p>
+      <p>Así lo dice Digitaxis en su perfil. Al reservar, marca «Sí» en mascota y cuéntanos qué animal es, su tamaño y si va en transportadora.</p>
       <div class="acciones"><a class="btn btn-borde" href="#reservar" data-reserva="mascota=Sí">Reservar con mascota</a></div>
     </article>
   </div>
@@ -513,9 +512,8 @@ footer a{color:var(--blanco)}
     <h2 class="titulo" id="t-preguntas">Preguntas frecuentes</h2>
     <div class="faq">
       <details><summary>¿Atienden de madrugada?</summary><p>Sí. Digitaxis trabaja las 24 horas, todos los días.</p></details>
-      <details><summary>¿Cómo se paga?</summary><p>Transferencia, pago móvil, divisas, Zelle, PayPal y Airtm, según sus publicaciones. Otras formas, por confirmar.</p></details>
-      <details><summary>¿Me esperan si el vuelo se retrasa?</summary><p>Tiempo de espera por confirmar. Si vienes en avión, pon el número de vuelo al reservar.</p></details>
-      <details><summary>¿Cuántas maletas caben?</summary><p>Por confirmar según el vehículo. Si llevas mucho equipaje, elige camioneta o van e indícalo en el comentario.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Transferencia, pago móvil, divisas, Zelle, PayPal y Airtm, según sus publicaciones.</p></details>
+      <details><summary>¿Y si llevo mucho equipaje?</summary><p>Elige camioneta o van y pon el número de maletas en el formulario: va en el mensaje.</p></details>
       <details><summary>¿Hacen viajes fuera de Caracas?</summary><p>Sí. Ofrecen, por ejemplo, traslados entre Caracas y el Aeropuerto Arturo Michelena de Valencia. Para otros destinos, escríbelo en el comentario.</p></details>
       <details><summary>¿La reserva queda confirmada al enviar el mensaje?</summary><p>No. El mensaje lleva todos los datos del traslado y Digitaxis te responde por WhatsApp.</p></details>
     </div>
@@ -562,6 +560,7 @@ ReservaWA.iniciar({
   }
   document.querySelectorAll('[data-promo-estado]').forEach(function (e) { e.textContent = estado; });
   document.querySelectorAll('[data-promo-quedan]').forEach(function (e) { e.textContent = quedan; });
+  if (estado === 'Vigente' && dias <= 1) document.querySelectorAll('[data-promo-hasta]').forEach(function (e) { e.textContent = 'vence hoy, 10 de enero'; });
   // Después del 10/01 se ocultan los precios de la promoción y aparece «a cotizar».
   var termino = estado === 'Terminó';
   document.querySelectorAll('[data-promo-si]').forEach(function (e) { e.hidden = termino; });
@@ -576,6 +575,16 @@ ReservaWA.iniciar({
   function act() { espera = null; f.classList.toggle('ver', scrollY > innerHeight * 0.7 && !dentro(meta) && !dentro(pie)); }
   addEventListener('scroll', function () { if (!espera) espera = setTimeout(act, 80); }, { passive: true });
   addEventListener('resize', act); act();
+})();
+
+/* El avión de la promoción recorre la ruta una sola vez, al entrar en pantalla. */
+(function () {
+  var r = document.querySelector('.ruta');
+  if (!r || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { r.classList.add('vuela'); io.disconnect(); }
+  }, { threshold: 0.6 });
+  io.observe(r);
 })();
 </script>
 </body>

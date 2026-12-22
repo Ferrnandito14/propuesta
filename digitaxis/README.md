@@ -9,6 +9,10 @@ Propuesta de diseño de Fernando Romero. No es el sitio oficial de Digitaxis.
 - `f/`: logo y fotos de Digitaxis (perfil y publicaciones públicas de Instagram, recortadas y sin datos de cámara), y `og.jpg` para la vista previa en WhatsApp. Crédito en la página: «Foto: Digitaxis».
 - `fuentes/`: Barlow y Barlow Condensed (licencia SIL Open Font License 1.1), subconjunto latino, alojadas aquí para no depender de Google Fonts.
 
+## Promoción con fecha de vencimiento
+
+La promoción vale del 10/12/2026 al 10/01/2027. La página cambia sola según la fecha: antes dice «Próximamente», el 10/01 «vence hoy» y desde el 11/01 oculta los precios y muestra «a cotizar». Para ver otra fecha: `index.html?hoy=2027-01-11`.
+
 ## Reutilizar el formulario en otra propuesta
 
 1. Copia `reserva.js` y `reserva.css` a la carpeta del negocio y enlázalos:
