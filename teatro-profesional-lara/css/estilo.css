@@ -216,3 +216,8 @@ footer.site a:hover{color:var(--ambar)}
 @media (max-width:600px){.bar .cab-cta{display:none}}
 @media (max-width:400px){.marca span{white-space:normal;font-size:1rem;line-height:1.05;max-width:9.5em}}
 html:not(.js) header.site{position:static}
+html:not(.js) #form-escuela{display:none}
+.estado{margin:0 0 2px!important;font-size:.78rem!important;font-weight:700;color:var(--ambar)!important}
+.afiche-escenario figcaption{font-size:.85rem;color:var(--crema-2);padding-top:8px}
+.afiche-escenario{box-shadow:none}
+.afiche-escenario img{box-shadow:0 18px 40px rgba(0,0,0,.45)}

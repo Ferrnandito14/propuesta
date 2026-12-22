@@ -18,7 +18,7 @@ Todas las fotos son del Teatro Profesional de Lara, publicadas en su Instagram @
 | f/og.jpg | Tarjeta para compartir: emblema, nombre, lema, rótulo «Propuesta de diseño» y la imagen de las puertas de «Sin Paz» | Composición propia con emblema-tinta y sin-paz-escena | 22/12/2026 |
 | f/emblema-tinta.webp | Emblema del logo del teatro, recortado y con fondo transparente | Logo del perfil de Instagram @tpl_ve, https://www.instagram.com/tpl_ve/ | visto el 22/12/2026 |
 
-Faltan fotos de la fachada, la sala vacía, la escuela y las funciones de «Sin Paz» y «Bodas de sangre»: quedan huecos marcados «Foto del negocio».
+Faltan fotos de la fachada, la sala vacía, la escuela y las funciones de «Sin Paz» y «Bodas de sangre». La página no deja huecos: esos bloques van sin foto.
 
 Tipografías alojadas en `fuentes/`: Noto Serif Display (ancho condensado, como el nombre del logo) y Figtree, licencia SIL Open Font License 1.1 (textos de la licencia en la misma carpeta).
 
