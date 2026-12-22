@@ -47,7 +47,7 @@
   for(var i=0;i<7;i++){
     var d=sumar(i),b=document.createElement('button');
     b.type='button';b.setAttribute('aria-pressed','false');b.dataset.v=i===0?'hoy, '+larga(d):i===1?'mañana, '+larga(d):'el '+larga(d);
-    b.setAttribute('aria-label',larga(d));
+    b.setAttribute('aria-label',(i===0?'hoy, ':'')+larga(d));
     b.innerHTML=(i===0?'hoy':DCORTO[d.getDay()])+'<b>'+d.getDate()+'</b>'+MESES[d.getMonth()].slice(0,3);
     dias.appendChild(b);
   }
