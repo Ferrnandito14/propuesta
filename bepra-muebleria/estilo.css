@@ -345,3 +345,6 @@ section h2{margin-top:0}
 @media(min-width:900px){.panel-sin{aspect-ratio:4/5}}
 .prod.sinfoto .prod-acc{flex-direction:column}
 .prod.sinfoto .prod-acc .btn{flex:none;width:100%}
+.foto figcaption a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(min-width:900px){.panel-sin{aspect-ratio:1/1;max-width:460px}}
+@media(prefers-reduced-motion:reduce){.pill,.ig .foto{transition:none}.ig a:hover .foto{transform:none}}

@@ -172,7 +172,7 @@
         var con = lista.filter(function (p) { return p.fotos.length; });
         var sin = lista.filter(function (p) { return !p.fotos.length; });
         grilla.innerHTML = (lista.length ? con.map(tarjeta).join('') : '<p class="vacio">No hay modelos aquí todavía.</p>') +
-          (sin.length ? '<div class="aparte"><h3>Sin foto todavía</h3><p class="nota">Trabajos que hacemos y que esta propuesta muestra sin foto, para no usar imágenes ajenas.</p><div class="grilla-sin">' + sin.map(tarjeta).join('') + '</div></div>' : '');
+          (sin.length ? '<div class="aparte"><h3>Sin foto todavía</h3><p class="nota">Trabajos que también hacemos, todavía sin foto en esta página.</p><div class="grilla-sin">' + sin.map(tarjeta).join('') + '</div></div>' : '');
         var cuenta = document.getElementById('cuenta');
         var nombre = estado.modo === 'amb' ? nombreAmb[f] : nombreCat[f];
         if (cuenta) cuenta.textContent = con.length + (con.length === 1 ? ' modelo con foto' : ' modelos con foto') + (sin.length ? ' y ' + sin.length + ' sin foto' : '') + (f === 'todo' ? '' : (estado.modo === 'amb' ? ' para ' : ' en ') + nombre);
@@ -213,7 +213,7 @@
       ficha.innerHTML =
         '<div class="galeria">' + (p.fotos.length ? foto(p.fotos[0], 'alto', '', true) +
           (p.fotos.length > 1 ? '<div class="min">' + p.fotos.slice(1).map(function (x) { return foto(x, '', '', false, true); }).join('') + '</div>' : '')
-          : '<div class="panel-sin"><img src="f/logo-bepra.svg" alt="" width="64" height="64"><p>Este modelo todavía no tiene foto en la propuesta.</p><p>Pida por WhatsApp fotos de trabajos como este.</p></div>') +
+          : '<div class="panel-sin"><img src="f/logo-bepra.svg" alt="" width="64" height="64"><p>Este modelo todavía no tiene foto en esta página.</p><p>Pida por WhatsApp fotos de trabajos como este.</p></div>') +
         '</div>' +
         '<div><h1>' + esc(p.nombre) + '</h1><p class="meta">' + esc(nombreCat[p.cat]) + ' · ref. ' + esc(p.ref) + '</p>' + marca(p) +
         '<p class="lead" style="margin-top:14px">' + esc(p.resumen) + '</p>' +

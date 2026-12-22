@@ -242,7 +242,7 @@
       "estado": "real",
       "nombre": "Mesas de comedor",
       "cat": "mesas",
-      "resumen": "Algunas de las mesas que hemos vendido, con sillas tapizadas y distintas bases.",
+      "resumen": "Mesas de comedor con sillas tapizadas, como las que hemos vendido.",
       "medidas": "Por confirmar (número de puestos)",
       "material": "Por confirmar",
       "variantes": "Por confirmar (forma, tapa de vidrio o madera)",
@@ -267,7 +267,7 @@
       "material": "Por confirmar",
       "variantes": "Por confirmar (puertas, iluminación, colores)",
       "precio": "A consultar",
-      "entrega": "Por confirmar, incluye instalación por confirmar",
+      "entrega": "Por confirmar (también la instalación)",
       "fotos": [
         "closet-luz",
         "closet-blanco"
@@ -287,7 +287,7 @@
       "material": "Por confirmar (tipo de mesón)",
       "variantes": "Por confirmar",
       "precio": "A consultar",
-      "entrega": "Por confirmar, incluye instalación por confirmar",
+      "entrega": "Por confirmar (también la instalación)",
       "fotos": [
         "cocina-detalle"
       ],
@@ -305,8 +305,8 @@
       "medidas": "Según la pared del cliente",
       "material": "Madera, tipo y acabado por confirmar",
       "variantes": "Por confirmar (listones, paneles, tonos)",
-      "precio": "A consultar, por metro",
-      "entrega": "Por confirmar, incluye instalación por confirmar",
+      "precio": "A consultar",
+      "entrega": "Por confirmar (también la instalación)",
       "fotos": [],
       "hueco": "Pared revestida terminada",
       "amb": [
@@ -326,7 +326,7 @@
       "material": "Madera, tipo y herrajes por confirmar",
       "variantes": "Por confirmar",
       "precio": "A consultar",
-      "entrega": "Por confirmar, incluye instalación por confirmar",
+      "entrega": "Por confirmar (también la instalación)",
       "fotos": [],
       "hueco": "Puerta oculta cerrada y abierta",
       "amb": [
