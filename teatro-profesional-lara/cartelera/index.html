@@ -49,6 +49,26 @@
 </ol>
 <p>Obras de años anteriores: <a class="enlace" href="../archivo/">archivo de obras</a>.</p>
 </div></section>
+<section class="reserva-ej" id="reservar" aria-labelledby="t-res"><div class="wrap dos">
+<div>
+<p class="sello-ej">Ejemplo</p>
+<h2 id="t-res">Así se reservaría una función</h2>
+<p class="lead">Cuando el teatro publique una función, aparece en esta lista. Eliges la función, cuántas entradas y a nombre de quién, y se abre WhatsApp con el mensaje escrito. El teatro te responde con el precio y la forma de pago.</p>
+<p class="por-conf">Ahora no hay funciones a la venta: esta reserva es una muestra de cómo funcionaría.</p>
+</div>
+<div>
+<noscript><p><a class="btn btn-rojo" href="https://wa.me/?text=Hola%2C%20quiero%20reservar%20entradas%20para%20la%20pr%C3%B3xima%20funci%C3%B3n.">Escribir por WhatsApp</a></p></noscript>
+<form class="form" id="form-reserva" novalidate>
+<div class="campo"><label for="funcion">Función</label><select id="funcion" name="funcion"><option>Próxima función (ejemplo)</option></select></div>
+<div class="campo"><label for="cantidad">Cantidad de entradas</label><div class="cantidad"><button type="button" data-paso="-1" aria-label="Una entrada menos">−</button><input id="cantidad" name="cantidad" type="number" inputmode="numeric" min="1" max="20" value="2"><button type="button" data-paso="1" aria-label="Una entrada más">+</button></div></div>
+<div class="campo"><label for="nombre">A nombre de</label><input type="text" id="nombre" name="nombre" autocomplete="name" required></div>
+<p class="error" role="alert" aria-live="polite"></p>
+<p class="resumen-tit">Mensaje que se enviará</p>
+<div class="resumen" aria-live="polite">Hola, quiero reservar entradas.</div>
+<button class="btn btn-rojo" type="submit">Enviar por WhatsApp</button>
+</form>
+</div>
+</div></section>
 </main>
 <footer class="site"><div class="wrap">
 <div class="cols">
@@ -58,6 +78,6 @@
 </div>
 <p class="legal">Fotos y afiches: Teatro Profesional de Lara, publicados en su Instagram. Propuesta de diseño de Fernando Romero, preparada con información y fotos públicas del negocio. No es el sitio oficial. <a href="../el-teatro/#privacidad">Privacidad</a></p>
 </div></footer>
-<script src="../js/sitio.js" defer></script>
+<script src="../js/sitio.js" defer></script><script src="../js/reserva.js" defer></script>
 </body>
 </html>
