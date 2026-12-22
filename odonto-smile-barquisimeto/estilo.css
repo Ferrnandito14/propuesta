@@ -46,7 +46,6 @@ a{color:inherit}
 .barra .btn{min-height:44px;padding:0 18px;font-size:14px}
 
 /* Etiquetas */
-.etq{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--petroleo-2)}
 .lead{color:var(--gris);font-size:17px;max-width:56ch;margin-top:12px}
 
 /* Portada */
@@ -54,7 +53,6 @@ a{color:inherit}
 .portada:before{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;border:56px solid rgba(212,175,90,.10)}
 .portada-grid{position:relative;display:grid;gap:36px;padding:44px 16px 56px}
 @media(min-width:920px){.portada-grid{grid-template-columns:1.1fr .9fr;gap:56px;padding:80px 28px 96px;align-items:center}}
-.portada .etq{color:var(--sol)}
 .portada h1{font-size:clamp(38px,6.6vw,70px);margin-top:14px}
 .subr{background:linear-gradient(transparent 62%,rgba(212,175,90,.55) 62%,rgba(212,175,90,.55) 92%,transparent 92%)}
 .sub{font-size:18px;color:#CFC5B2;margin-top:18px;max-width:42ch}
@@ -101,26 +99,18 @@ a{color:inherit}
 .sec h2{font-size:clamp(30px,4.4vw,48px);margin-top:10px;max-width:22ch}
 .sec-crema{background:var(--crema)}
 .sec-oscura{background:var(--petroleo);color:#F5EFE3}
-.sec-oscura .etq{color:var(--sol)}
 .sec-oscura .lead{color:#CFC5B2}
 .promos{display:grid;gap:18px;margin-top:36px}
 @media(min-width:760px){.promos{grid-template-columns:1fr 1fr;align-items:start}}
 
 /* Huecos de foto */
-.hueco{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:18px;border:2px dashed var(--gris-2);border-radius:var(--r);background:repeating-linear-gradient(135deg,rgba(15,61,62,.04) 0 12px,transparent 12px 24px);color:var(--gris);min-height:180px}
-.hueco span{font-weight:600;font-size:15px;color:var(--petroleo)}
-.hueco small{font-size:13px;max-width:28ch}
-.sec-oscura .hueco{border-color:rgba(245,239,227,.4);color:#CFC5B2;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 12px,transparent 12px 24px)}
-.sec-oscura .hueco span{color:var(--sol)}
 
 /* Tratamientos */
 .trats{display:grid;gap:18px;margin-top:36px}
 @media(min-width:880px){.trats{grid-template-columns:repeat(3,1fr)}}
 .trat{background:var(--papel);border-radius:var(--r);padding:14px 14px 22px;border:1px solid var(--linea);display:flex;flex-direction:column;gap:10px}
-.trat .hueco-c{min-height:170px;margin-bottom:6px}
 .trat h3{font-size:24px;padding:0 6px}
 .trat p{padding:0 6px;color:var(--gris)}
-.trat .precio{font-size:14px;font-weight:600;color:var(--petroleo-2)}
 .trat .mas{margin:auto 6px 0;display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--petroleo);text-underline-offset:4px}
 
 /* Cuotas */
@@ -131,14 +121,8 @@ a{color:inherit}
 .pasos li:before{content:counter(p);grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sol);font:700 20px 'Bodoni Moda',Georgia,serif}
 .pasos b{font-size:18px}
 .pasos span{color:var(--gris)}
-.nota-conf{font-size:14px;color:var(--gris);border-left:3px solid var(--sol);padding-left:12px;margin-top:16px}
-@media(min-width:880px){.cuotas-grid .nota-conf{grid-column:2}}
 
 /* Equipo */
-.equipo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
-@media(min-width:880px){.equipo{grid-template-columns:repeat(4,1fr)}}
-.equipo .hueco{aspect-ratio:3/4;min-height:0}
-@media(max-width:420px){.equipo .hueco small{font-size:12px}}
 
 /* Cita */
 .cita-grid{display:grid;gap:32px}
@@ -203,8 +187,6 @@ details p{color:var(--gris);padding-bottom:16px;max-width:60ch}
 .foto img{display:block;width:100%;height:100%;object-fit:cover}
 .foto figcaption{position:absolute;left:8px;right:8px;bottom:8px;font-size:12px;line-height:1.3;color:#fff;background:rgba(18,17,16,.78);border-radius:10px;padding:6px 10px}
 .foto figcaption a{color:#E6C67E;display:inline-flex;align-items:center;min-height:44px}
-.trat .foto-c{height:260px;margin-bottom:6px}
-.equipo .foto{aspect-ratio:3/4}
 .marca-logo{width:44px;height:38px;border-radius:8px;background:#000;object-fit:contain;flex:none}
 .otros{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0 6px}
 .otros li{font-size:14px;border:1px solid var(--linea);border-radius:999px;padding:4px 12px;background:var(--crema)}
@@ -217,8 +199,6 @@ details p{color:var(--gris);padding-bottom:16px;max-width:60ch}
 .subr{background:none}
 
 /* Pulido 14/12/2026 */
-.hueco{border:0!important;background:#EFE7D6!important;color:#5A4A2A}
-.hueco svg{display:none}
 
 /* Identidad del consultorio (22/12/2026): negro y dorado del logo */
 .portada{background:radial-gradient(120% 90% at 80% 0%,#2A2418 0%,#121110 55%)}
@@ -235,7 +215,40 @@ details p{color:var(--gris);padding-bottom:16px;max-width:60ch}
 .pie{background:#0B0A09}
 
 /* Revisión 22/12/2026 */
-.sec-oscura .hueco{background:rgba(255,255,255,.06)!important;color:#CFC5B2}
-.sec-oscura .hueco span{color:var(--sol)}
 .portada .ticket :focus-visible{outline-color:var(--petroleo)}
 .foto figcaption{padding:2px 10px}
+
+/* Bloques sin huecos (22/12/2026) */
+.sec h2{margin-top:0}
+.btn-negro{background:var(--petroleo);color:#F5EFE3}
+@media(hover:hover){.btn-negro:hover{background:#2A2418}}
+.destacado{display:grid;gap:22px;margin-top:32px;background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:14px}
+.destacado .foto{aspect-ratio:4/3}
+.destacado-txt{padding:4px 8px 10px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.destacado-txt h3{font-size:30px}
+.destacado-txt p{color:var(--gris);max-width:52ch}
+@media(min-width:880px){.destacado{grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:16px}.destacado .foto{aspect-ratio:4/5;max-height:460px}.destacado-txt{padding:0 24px 0 0}}
+.trats{margin-top:18px}
+@media(min-width:760px){.trats{grid-template-columns:1fr 1fr}}
+@media(min-width:880px){.trats{grid-template-columns:1fr 1fr}}
+.trat{padding:24px 22px 18px;gap:12px}
+.trat h3,.trat p,.trat .otros{padding:0}
+.trat .mas{margin:auto 0 0}
+.consultorio{display:grid;gap:28px;align-items:center}
+.consultorio .foto{aspect-ratio:4/3}
+@media(min-width:880px){.consultorio{grid-template-columns:1fr 1fr;gap:56px}}
+.datos-c{margin-top:22px;border-top:1px solid rgba(245,239,227,.18)}
+.datos-c div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(245,239,227,.18)}
+.datos-c dt{color:var(--sol)}
+.datos-c dd{text-align:right;color:#F5EFE3}
+.llegar-datos a{color:inherit;text-underline-offset:4px;display:inline-block;padding:10px 0}
+.pie-conf{color:#CFC5B2}
+
+/* Un solo momento de movimiento: la tarjeta de la promoción llega a la portada */
+@media(prefers-reduced-motion:no-preference){
+  .ticket-hero{animation:llega .9s cubic-bezier(0.23,1,0.32,1) .15s both}
+  .ticket-hero .ticket-sello{animation:sello .6s cubic-bezier(0.23,1,0.32,1) .75s both}
+  @keyframes llega{from{opacity:0;transform:translateY(24px) rotate(1deg)}to{opacity:1;transform:rotate(-1.2deg)}}
+  @keyframes sello{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+}
+::selection{background:var(--sol);color:var(--tinta)}

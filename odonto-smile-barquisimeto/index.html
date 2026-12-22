@@ -28,9 +28,9 @@ Problema que resuelve: en Instagram la promoción de ortodoncia del 12/10 decía
 Idea central: cada promoción es una tarjeta con fecha de inicio, fecha de fin y estado calculado (Vigente, Vence pronto, Vencida). Lo vigente va arriba; lo vencido queda abajo, en gris, para que nadie pida una oferta que ya pasó.
 Identidad del consultorio: negro y dorado de su logo (corazón en forma de diamante y letras de alto contraste), títulos en Bodoni Moda, texto en Figtree.
 Distinto de odontologia-gran-caracas (blanco clínico, Inter, azul).
-Sin web. En Google Maps hay una ficha «Odontosmile» en carrera 19 con calle 14 (2,0 con 2 reseñas): sin confirmar que sea suya, no se usa. Fotos y datos de su Instagram @odontosmilebqto, revisado el 12/12/2026 (material de la sesión local, con fuente en cada foto).
+Sin web propia.
 Fotos usadas: cepillos de ortodoncia (publicación DKsl78xR5_F, 9/6/2025, sin rostros), autoclave (reel DYyFCmluLrM, 26/5/2026, recortado sin el texto),
-logo recortado de su anuncio de ortodoncia del 9/7/2026 (DalqEq6vPWX, sin la cara de la modelo). Lo que falta va como hueco «Foto del negocio».
+logo recortado de su anuncio de ortodoncia del 9/7/2026 (DalqEq6vPWX, sin la cara de la modelo). Donde no hay foto real, el bloque va sin foto.
 Sin promesas médicas. Sin antes y después. Sin datos de pacientes.
 Tipografías alojadas en fuentes/ (Bodoni Moda y Figtree, licencia SIL Open Font License), sin llamadas a Google Fonts.
 
@@ -43,7 +43,7 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
 1. En la tarjeta de la portada (class="ticket ticket-hero") y en la primera de #promociones:
    cambiar data-fin="auto" por la fecha real (ej. data-fin="2027-01-15"); en la de #promociones,
    también data-ini="auto" por la fecha de publicación. "auto" solo existe para el ejemplo.
-2. Cambiar el título (.ticket-t), el texto (.ticket-d) y el precio ("por confirmar" por el precio real).
+2. Cambiar el título (.ticket-t), el texto (.ticket-d) y agregar el precio si la promoción lo tiene.
 3. Quitar la etiqueta <span class="ejemplo">De ejemplo</span> o "Promoción de ejemplo".
 4. En los dos botones "Quiero esta promoción", poner en data-promo-elegir el mismo título de la tarjeta.
 5. Para agregar otra promoción, copiar un <article class="ticket"> dentro de #listaPromos con sus fechas.
@@ -68,7 +68,7 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
         <li><a href="#promociones">Promociones</a></li>
         <li><a href="#tratamientos">Tratamientos</a></li>
         <li><a href="#cuotas">Cuotas</a></li>
-        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#consultorio">Consultorio</a></li>
       </ul>
     </nav>
     <a class="btn btn-sol" href="#cita">Pedir cita</a>
@@ -82,7 +82,6 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
   <div class="wrap portada-grid">
     <div class="portada-txt">
       <img class="portada-logo" src="f/logo.webp" alt="Odonto Smile Bqto" width="300" height="260">
-      <p class="etq">Consultorio odontológico · Barquisimeto</p>
       <h1>Cada promoción dice <span class="subr">hasta cuándo vale.</span></h1>
       <p class="sub">Mira qué está vigente hoy, elige tu tratamiento y pide la cita por WhatsApp con el mensaje ya escrito.</p>
       <div class="acciones">
@@ -103,7 +102,6 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
       </div>
       <h2 id="hero-t" class="ticket-t">La promoción de esta semana</h2>
       <p class="ticket-d">Aquí va la oferta vigente: qué incluye, el precio y el último día en que vale. Cuando pasa la fecha, la página la marca como vencida.</p>
-      <div class="ticket-precio"><span>Precio</span><b>por confirmar</b></div>
       <div class="ticket-sello">
         <span class="sello-l">Vale hasta</span>
         <b class="sello-f" data-fecha-fin>…</b>
@@ -117,9 +115,8 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
 <!-- Promociones -->
 <section class="sec" id="promociones">
   <div class="wrap">
-    <p class="etq">Promociones</p>
-    <h2>Lo vigente arriba. Lo vencido, a la vista y en gris.</h2>
-    <p class="lead">Cada tarjeta muestra el día en que se publicó y el día en que vence. Si una promoción ya pasó, sigue aquí para que sepas qué incluía, pero con el sello de vencida.</p>
+    <h2>Promociones, cada una con su fecha de fin</h2>
+    <p class="lead">Lo vigente va primero. Las promociones que ya pasaron se quedan abajo con el sello de vencida, para que sepas qué incluían.</p>
 
     <div class="promos" id="listaPromos">
       <article class="ticket" data-fin="auto" data-ini="auto">
@@ -132,7 +129,6 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
         <dl class="ticket-datos">
           <div><dt>Publicada</dt><dd data-fecha-ini>…</dd></div>
           <div><dt>Vence</dt><dd data-fecha-fin>…</dd></div>
-          <div><dt>Precio</dt><dd>Por confirmar</dd></div>
         </dl>
         <p class="sello-q" data-quedan></p>
         <a class="btn btn-sol ancho" href="#cita" data-promo-elegir="La promoción de esta semana (de ejemplo)">Quiero esta promoción</a>
@@ -147,7 +143,7 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
         <p class="ticket-d">Incluía panorámica digital y sesión de fotos. El anuncio decía «solo por esta semana».</p>
         <dl class="ticket-datos">
           <div><dt>Publicada</dt><dd>12 de octubre</dd></div>
-          <div><dt>Vence</dt><dd>«Esta semana» <small>(fecha exacta por confirmar)</small></dd></div>
+          <div><dt>Vence</dt><dd>«Solo por esta semana»</dd></div>
           <div><dt>Precio</dt><dd>70 $</dd></div>
         </dl>
         <p class="sello-q" data-quedan></p>
@@ -174,31 +170,27 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
 <!-- Tratamientos -->
 <section class="sec sec-crema" id="tratamientos">
   <div class="wrap">
-    <p class="etq">Tratamientos</p>
-    <h2>Qué hacemos</h2>
-    <p class="lead">Explicaciones cortas para que llegues a la consulta sabiendo qué preguntar. El plan y el precio de cada caso los define el especialista después de revisarte.</p>
-    <div class="trats">
-      <article class="trat">
-        <figure class="foto foto-c"><img src="f/cepillos-ortodoncia.webp" alt="Mano sosteniendo cuatro estuches de cepillos de ortodoncia de colores en el consultorio" width="900" height="1125" loading="lazy"><figcaption>Foto: <a href="https://www.instagram.com/p/DKsl78xR5_F/" target="_blank" rel="noopener">Instagram @odontosmilebqto</a></figcaption></figure>
+    <h2>Tratamientos</h2>
+    <p class="lead">El plan y el precio de cada caso los define el especialista después de revisarte.</p>
+    <article class="destacado">
+      <figure class="foto"><img src="f/cepillos-ortodoncia.webp" alt="Mano sosteniendo cuatro estuches de cepillos de ortodoncia de colores en el consultorio" width="900" height="1125" loading="lazy"><figcaption>Foto: <a href="https://www.instagram.com/p/DKsl78xR5_F/" target="_blank" rel="noopener" aria-label="Fuente: publicación de Instagram de @odontosmilebqto">@odontosmilebqto</a></figcaption></figure>
+      <div class="destacado-txt">
         <h3>Ortodoncia</h3>
         <p>Corrige la posición de los dientes y la mordida. El tipo de aparato lo indica el especialista según tu caso. En sus promociones, la instalación ha incluido consulta de valoración y panorámica dental.</p>
-        <p class="precio">Precio regular: por confirmar</p>
-        <a class="mas" href="#cita" data-trat-elegir="Ortodoncia">Pedir cita de ortodoncia</a>
-      </article>
+        <a class="btn btn-negro" href="#cita" data-trat-elegir="Ortodoncia">Pedir cita de ortodoncia</a>
+      </div>
+    </article>
+    <div class="trats">
       <article class="trat">
-        <div class="hueco hueco-c"><span>Foto del negocio</span><small>Equipo o área de implantes</small></div>
         <h3>Implantes</h3>
         <p>Reemplazan un diente que falta con una raíz artificial y una corona encima. Antes de indicarlo, el especialista evalúa el hueso y la salud de la encía.</p>
-        <p class="precio">Precio regular: por confirmar</p>
         <a class="mas" href="#cita" data-trat-elegir="Implantes">Pedir cita de implantes</a>
       </article>
-      <article class="trat trat-vacio">
-        <div class="hueco hueco-c"><span>Foto del negocio</span><small>Sala de atención con el sillón</small></div>
-        <h3>Otros tratamientos</h3>
+      <article class="trat">
+        <h3>También atienden</h3>
         <ul class="otros">
           <li>Limpieza</li><li>Resinas</li><li>Extracciones, incluidas cordales</li><li>Tratamiento de conducto</li><li>Prótesis</li>
         </ul>
-        <p class="precio">Precios: por confirmar</p>
         <a class="mas" href="#cita" data-trat-elegir="Otro tratamiento">Preguntar por otro tratamiento</a>
       </article>
     </div>
@@ -209,7 +201,6 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
 <section class="sec" id="cuotas">
   <div class="wrap cuotas-grid">
     <div>
-      <p class="etq">Financiamiento</p>
       <h2>Paga en cuotas con Cashea</h2>
       <p class="lead">El consultorio anuncia que puedes pagar tus tratamientos en cuotas con Cashea, la app venezolana de compra en cuotas.</p>
       <p class="fuente">Fuente: publicación de su Instagram del 13 de octubre de 2025.</p>
@@ -219,21 +210,21 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
       <li><b>Pagas una parte al inicio</b><span>La inicial depende de tu nivel en Cashea. En sus promociones la han anunciado desde 0 % hasta 60 %.</span></li>
       <li><b>El resto, en cuotas</b><span>Las pagas desde la app, en las fechas que te indica.</span></li>
     </ol>
-    <p class="nota-conf">Las condiciones de cada momento (inicial por nivel y número de cuotas): por confirmar con el consultorio.</p>
   </div>
 </section>
 
-<!-- Equipo -->
-<section class="sec sec-oscura" id="equipo">
-  <div class="wrap">
-    <p class="etq">El consultorio</p>
-    <h2>Varios especialistas, un mismo local</h2>
-    <p class="lead">Aquí van las fotos del consultorio y del equipo, solo con su permiso. En la propuesta no ponemos nombres.</p>
-    <div class="equipo">
-      <figure class="foto"><img src="f/esterilizacion.webp" alt="Autoclave de esterilización del consultorio con la puerta abierta" width="640" height="440" loading="lazy"><figcaption>Esterilización. Foto: <a href="https://www.instagram.com/reel/DYyFCmluLrM/" target="_blank" rel="noopener" aria-label="Fuente: reel de Instagram de @odontosmilebqto">@odontosmilebqto</a></figcaption></figure>
-      <div class="hueco"><span>Foto del negocio</span><small>Fachada o entrada del local en Santiago Plaza</small></div>
-      <div class="hueco"><span>Foto del negocio</span><small>Especialista de ortodoncia (con permiso)</small></div>
-      <div class="hueco"><span>Foto del negocio</span><small>Especialista de implantes (con permiso)</small></div>
+<!-- Consultorio -->
+<section class="sec sec-oscura" id="consultorio">
+  <div class="wrap consultorio">
+    <figure class="foto"><img src="f/esterilizacion.webp" alt="Autoclave de esterilización del consultorio con la puerta abierta" width="640" height="440" loading="lazy"><figcaption>Foto: <a href="https://www.instagram.com/reel/DYyFCmluLrM/" target="_blank" rel="noopener" aria-label="Fuente: reel de Instagram de @odontosmilebqto">@odontosmilebqto</a></figcaption></figure>
+    <div>
+      <h2>La parte que no se ve</h2>
+      <p class="lead">En su Instagram enseñan el autoclave donde esterilizan el instrumental. Lo llaman «la parte invisible de la odontología».</p>
+      <dl class="datos-c">
+        <div><dt>Dónde</dt><dd>C.C. Santiago Plaza, local 1-11</dd></div>
+        <div><dt>Quiénes</dt><dd>Varios especialistas en el mismo local</dd></div>
+        <div><dt>Pago</dt><dd>En cuotas con Cashea</dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -242,7 +233,6 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
 <section class="sec" id="cita">
   <div class="wrap cita-grid">
     <form class="form" id="formCita" novalidate>
-      <p class="etq">Solicitud de cita</p>
       <h2>Pide tu cita</h2>
       <p class="lead">Al enviar se abre WhatsApp con tu mensaje listo. El consultorio te responde para confirmar el día y la hora.</p>
 
@@ -268,7 +258,6 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
       <fieldset class="paso">
         <legend>3. Día que prefieres</legend>
         <div class="dias" data-grupo="dia" id="dias"></div>
-        <p class="ayuda">Horario de atención por confirmar.</p>
       </fieldset>
 
       <fieldset class="paso">
@@ -307,19 +296,16 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
 <section class="sec sec-crema" id="llegar">
   <div class="wrap llegar-grid">
     <div>
-      <p class="etq">Cómo llegar</p>
       <h2>En el C.C. Santiago Plaza, Barquisimeto</h2>
       <dl class="llegar-datos">
         <div><dt>Centro comercial</dt><dd>C.C. Santiago Plaza</dd></div>
         <div><dt>Local</dt><dd>1-11</dd></div>
         <div><dt>Referencia</dt><dd>Carrera 19, esquina calle 14</dd></div>
-        <div><dt>Horario</dt><dd>Por confirmar</dd></div>
-        <div><dt>Contacto</dt><dd>WhatsApp (el número lo pone el consultorio)</dd></div>
+        <div><dt>Contacto</dt><dd><a href="#cita">WhatsApp, desde el formulario de cita</a></dd></div>
       </dl>
       <p class="fuente">Fuente: biografía y publicaciones de su Instagram.</p>
-      <p class="nota-conf">Nota de la propuesta: en Google Maps aparece una ficha «Odontosmile» en esta misma esquina. Conviene confirmar si es la del consultorio y completarla con horario, fotos y teléfono.</p>
     </div>
-    <div class="mapa-caja"><p><b>C.C. Santiago Plaza</b><br>Local 1-11 · Carrera 19 con calle 14<br>Barquisimeto, Lara</p><a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=C.C.%20Santiago%20Plaza%2C%20carrera%2019%20con%20calle%2014%2C%20Barquisimeto" target="_blank" rel="noopener">Abrir en Google Maps</a><small>El mapa con el pin exacto se agrega cuando el consultorio confirme su ficha de Google.</small></div>
+    <div class="mapa-caja"><p><b>C.C. Santiago Plaza</b><br>Local 1-11 · Carrera 19 con calle 14<br>Barquisimeto, Lara</p><a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=C.C.%20Santiago%20Plaza%2C%20carrera%2019%20con%20calle%2014%2C%20Barquisimeto" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
   </div>
 </section>
 
@@ -327,7 +313,6 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
 <section class="sec" id="preguntas">
   <div class="wrap faq">
     <div>
-      <p class="etq">Preguntas frecuentes</p>
       <h2>Antes de escribir</h2>
     </div>
     <div>
@@ -348,12 +333,8 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
         <p>En el C.C. Santiago Plaza, local 1-11, carrera 19 esquina calle 14, Barquisimeto.</p>
       </details>
       <details>
-        <summary>¿Necesito cita?</summary>
-        <p>Sí, mejor pedirla antes. Usa el formulario de esta página y el consultorio te confirma el día y la hora por WhatsApp.</p>
-      </details>
-      <details>
-        <summary>¿Trabajan con seguros?</summary>
-        <p>Por confirmar con el consultorio.</p>
+        <summary>¿Cómo pido una cita?</summary>
+        <p>Puedes pedirla desde esta página: eliges el tratamiento y el día, y el consultorio te confirma por WhatsApp.</p>
       </details>
       <details>
         <summary>¿El precio de una promoción sirve para cualquier caso?</summary>
@@ -369,6 +350,7 @@ ordena las vencidas al final y pone las vigentes como opción en el formulario d
   <div class="wrap">
     <p class="pie-marca">Odonto Smile Barquisimeto · Instagram <a href="https://www.instagram.com/odontosmilebqto/" rel="noopener" target="_blank">@odontosmilebqto</a></p>
     <p>La información de esta página es orientativa y no reemplaza la consulta con un especialista. <a href="#legal" class="legal-l">Aviso legal y privacidad (de ejemplo)</a></p>
+    <p class="pie-conf">Por confirmar con el consultorio: precios regulares, horario, seguros y condiciones actuales de Cashea.</p>
     <p class="pie-logo">Logo recortado de su <a href="https://www.instagram.com/p/DalqEq6vPWX/" rel="noopener" target="_blank">anuncio del 9 de julio de 2026</a> en Instagram.</p>
     <p class="aviso-pie">Propuesta de diseño de Fernando Romero, preparada con información y fotos públicas del negocio. No es el sitio oficial.</p>
     <p id="legal" class="legal">Aviso legal de ejemplo: en la versión final aquí van los datos del consultorio, cómo se usan los datos que envías por WhatsApp y el permiso de las fotos publicadas.</p>
