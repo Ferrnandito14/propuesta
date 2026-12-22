@@ -19,7 +19,7 @@
     var fin=t.dataset.fin==='auto'?sumar(6):t.dataset.fin==='pasada'?sumar(-1):leer(t.dataset.fin);
     var ini=t.dataset.ini==='auto'?sumar(-1):(t.dataset.ini?leer(t.dataset.ini):null);
     var ff=$('[data-fecha-fin]',t),fi=$('[data-fecha-ini]',t);
-    if(ff)ff.textContent=t.classList.contains('ticket-hero')?corta(fin):larga(fin);
+    if(ff)ff.textContent=t.classList.contains('promo')?corta(fin):larga(fin);
     if(fi&&ini)fi.textContent=larga(ini);
     var quedan=Math.round((fin-hoy)/DIA);
     var est=$('[data-estado]',t),q=$('[data-quedan]',t);
