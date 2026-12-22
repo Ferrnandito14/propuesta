@@ -2,3 +2,5 @@ Fuentes alojadas en la propia carpeta (subconjunto latino, formato WOFF2):
 - Fraunces (Undercase Type), licencia SIL Open Font License 1.1.
 - Inter (Rasmus Andersson), licencia SIL Open Font License 1.1.
 Descargadas de Google Fonts para no depender de servidores externos.
+- Fraunces itálica, para los acentos en itálica de los titulares (como en sus publicaciones), licencia SIL Open Font License 1.1.
+- Quicksand 600 (Andrew Paglinawan), para la palabra «bepra» del logo, licencia SIL Open Font License 1.1.

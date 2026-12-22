@@ -19,3 +19,8 @@ Todas las fotos son de Mueblería Bepra, tomadas de su Instagram público @bepra
 | f/og.jpg | Tarjeta para redes con la foto del juego de cuarto | https://www.instagram.com/p/DQo6HX6DYUH/ | 04/11/2025 |
 
 Fuentes tipográficas: ver `fuentes/LEEME.txt`.
+
+## Logo y colores
+
+- `f/logo-bepra.svg`: logo redibujado en SVG para la propuesta a partir del que Bepra muestra en sus publicaciones (círculo dorado con la «b» blanca, por ejemplo https://www.instagram.com/reel/DgOYfBQTMEk/) y en la pared de su sala de exhibición. Hay que reemplazarlo por el archivo original del negocio.
+- Dorado #BC970A, medido en el logo de esa publicación. Grafito y blanco, como en el fondo de sus publicaciones y su sala.

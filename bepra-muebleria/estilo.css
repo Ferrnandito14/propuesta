@@ -1,9 +1,12 @@
 /* © 2026 Fernando Romero. Propuesta de diseño para Mueblería Bepra. */
 @font-face{font-family:"Fraunces";src:url(fuentes/fraunces-latin.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fuentes/fraunces-italic-latin.woff2) format("woff2");font-weight:400 500;font-style:italic;font-display:swap}
+@font-face{font-family:"Quicksand";src:url(fuentes/quicksand-600-latin.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Inter";src:url(fuentes/inter-latin.woff2) format("woff2");font-weight:400 600;font-display:swap}
 :root{
-  --nogal:#3B2A20;--nogal-2:#5A4030;--roble:#B9875A;--arena:#EFE6D8;--lino:#F8F4EC;
-  --tinta:#221A15;--roble-osc:#8A5A2E;--gris:#6E6258;--linea:rgba(34,26,21,.14);--verde:#2F5D4A;
+  /* Identidad de Bepra: grafito y blanco de sus publicaciones, dorado de su logo (#BC970A) */
+  --nogal:#1D1D1B;--nogal-2:#3A3935;--roble:#BC970A;--arena:#EEECE6;--lino:#FAF9F6;
+  --tinta:#1B1B19;--roble-osc:#765D06;--gris:#5E5D58;--linea:rgba(27,27,25,.13);--verde:#2F5D4A;
   --radio:14px;
 }
 *{box-sizing:border-box;margin:0}
@@ -37,8 +40,11 @@ section{padding:72px 0}
 /* Cabecera */
 .cab{position:sticky;top:0;z-index:50;background:rgba(248,244,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
 .cab .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.marca{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:600;text-decoration:none;color:var(--nogal);letter-spacing:-.01em}
-.marca small{display:block;font:500 11px 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin-top:-2px}
+.marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta)}
+.marca img{width:38px;height:38px;flex:none}
+.marca .nom{display:flex;flex-direction:column;line-height:1}
+.marca b{font:600 26px/1 'Quicksand',system-ui,sans-serif;letter-spacing:-.01em}
+.marca small{display:block;font:500 10px 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-top:4px}
 .menu{display:none;gap:4px;list-style:none;padding:0}
 .menu a{display:block;padding:10px 14px;border-radius:100px;text-decoration:none;font-size:15px;font-weight:500}
 .menu a:hover,.menu a[aria-current="page"]{background:var(--arena)}
@@ -66,7 +72,7 @@ section{padding:72px 0}
 .hueco.oscuro{background:repeating-linear-gradient(100deg,rgba(255,255,255,.04) 0 2px,transparent 2px 11px),linear-gradient(160deg,#4A3528,#2E2019);color:#E9DCCB}
 
 /* Foto real con crédito */
-.foto{position:relative;margin:0;border-radius:var(--radio);overflow:hidden;aspect-ratio:4/3;width:100%;background:#D8C2A3}
+.foto{position:relative;margin:0;border-radius:var(--radio);overflow:hidden;aspect-ratio:4/3;width:100%;background:#E7E5DF}
 .foto img{width:100%;height:100%;object-fit:cover;display:block}
 .foto figcaption{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);font-size:11px;line-height:1.3;background:rgba(34,26,21,.72);color:#fff;border-radius:6px;padding:3px 8px}
 .foto figcaption a{text-decoration:none}
@@ -243,3 +249,38 @@ footer a:hover{text-decoration:underline}
 .hueco{border:0;background:#EADFD0}
 .hueco svg{display:none}
 .hueco.oscuro{background:#3D2C21}
+
+/* Acentos de la identidad */
+h1 em,h2 em{font-style:italic;font-weight:400;color:var(--roble-osc)}
+.portada h1 em,.final h2 em{color:var(--roble)}
+.portada .btn.claro{background:var(--roble);border-color:var(--roble);color:#1B1B19}
+.portada .btn.claro:hover{background:#D3AB14}
+.final .btn.claro{background:var(--roble);border-color:var(--roble);color:#1B1B19}
+.pasos li::before{background:var(--roble);color:#1B1B19}
+.etq{display:inline-flex;align-items:center;gap:10px}
+.etq::before{content:"";width:22px;height:2px;background:var(--roble)}
+footer{background:#141413}
+footer .marca{color:#fff}
+footer .marca small{color:rgba(255,255,255,.6)}
+.hueco{background:#E7E5DF;color:var(--nogal-2)}
+.hueco.oscuro{background:#2E2D2A;color:#E9E6DD}
+.portada{background:var(--nogal)}
+.datos li::before{background:var(--roble)}
+.cat:hover,.amb:hover{box-shadow:0 10px 30px rgba(27,27,25,.12)}
+/* Por ambiente */
+.ambs{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
+@media(min-width:800px){.ambs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.amb{position:relative;display:block;border-radius:var(--radio);overflow:hidden;text-decoration:none;color:#fff;transition:transform .2s,box-shadow .2s}
+.amb:hover{transform:translateY(-3px)}
+.amb .foto,.amb .hueco{aspect-ratio:3/4;border-radius:0}
+.amb .foto figcaption{display:none}
+.amb .t{position:absolute;inset:auto 0 0 0;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(20,20,19,.85))}
+.amb .hueco + .t{background:linear-gradient(transparent,rgba(20,20,19,.75))}
+.amb strong{display:block;font:italic 400 24px/1.1 'Fraunces',Georgia,serif}
+.amb small{font-size:13px;opacity:.85}
+/* Selector del catálogo */
+.modo{display:inline-flex;gap:4px;margin-top:24px;padding:4px;border-radius:100px;background:var(--arena)}
+.modo button{min-height:40px;padding:0 18px;border:0;border-radius:100px;background:transparent;font:500 14px 'Inter',sans-serif;color:var(--tinta);cursor:pointer}
+.modo button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.filtros{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.amb{transition:none}}

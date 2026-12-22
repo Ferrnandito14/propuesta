@@ -143,38 +143,63 @@
 
     /* Inicio: categorías con su conteo */
     if (cats) {
-      cats.querySelectorAll('[data-cat]').forEach(function (a) {
-        var n = d.productos.filter(function (p) { return p.cat === a.getAttribute('data-cat'); }).length;
+      document.querySelectorAll('[data-cat],[data-amb]').forEach(function (a) {
+        var c = a.getAttribute('data-cat'), am = a.getAttribute('data-amb');
+        var n = d.productos.filter(function (p) { return c ? p.cat === c : (p.amb || []).indexOf(am) > -1; }).length;
         var s = a.querySelector('small');
         if (s) s.textContent = n + (n === 1 ? ' modelo' : ' modelos');
       });
     }
 
-    /* Catálogo con filtros */
+    /* Catálogo con filtros: por tipo de mueble o por ambiente */
+    var nombreAmb = {};
+    (d.ambientes || []).forEach(function (a) { nombreAmb[a.id] = a.nombre; });
     if (grilla) {
       var filtros = document.getElementById('filtros');
-      var inicial = new URLSearchParams(location.search).get('cat');
-      if (!nombreCat[inicial]) inicial = 'todo';
-      var btns = '<button type="button" data-f="todo">Todo</button>' + d.categorias.map(function (c) {
-        return '<button type="button" data-f="' + esc(c.id) + '">' + esc(c.nombre) + '</button>';
-      }).join('');
-      filtros.innerHTML = btns;
-      function pintar(f) {
+      var modoBox = document.getElementById('modo');
+      var q = new URLSearchParams(location.search);
+      var estado = {modo: 'cat', valor: 'todo'};
+      if (nombreAmb[q.get('amb')]) estado = {modo: 'amb', valor: q.get('amb')};
+      else if (nombreCat[q.get('cat')]) estado = {modo: 'cat', valor: q.get('cat')};
+      function chips() {
+        var lista = estado.modo === 'amb' ? d.ambientes : d.categorias;
+        filtros.setAttribute('aria-label', estado.modo === 'amb' ? 'Filtrar por ambiente' : 'Filtrar por tipo de mueble');
+        filtros.innerHTML = '<button type="button" data-f="todo">Todo</button>' + lista.map(function (c) {
+          return '<button type="button" data-f="' + esc(c.id) + '">' + esc(c.nombre) + '</button>';
+        }).join('');
+        if (modoBox) modoBox.querySelectorAll('button').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-modo') === estado.modo ? 'true' : 'false');
+        });
+      }
+      function pintar() {
+        var f = estado.valor;
         filtros.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === f ? 'true' : 'false'); });
-        var lista = d.productos.filter(function (p) { return f === 'todo' || p.cat === f; });
-        grilla.innerHTML = lista.length ? lista.map(tarjeta).join('') : '<p class="vacio">No hay modelos en esta categoría todavía.</p>';
+        var lista = d.productos.filter(function (p) {
+          if (f === 'todo') return true;
+          return estado.modo === 'amb' ? (p.amb || []).indexOf(f) > -1 : p.cat === f;
+        });
+        grilla.innerHTML = lista.length ? lista.map(tarjeta).join('') : '<p class="vacio">No hay modelos aquí todavía.</p>';
         var cuenta = document.getElementById('cuenta');
-        if (cuenta) cuenta.textContent = lista.length + (lista.length === 1 ? ' modelo' : ' modelos') + (f === 'todo' ? '' : ' en ' + nombreCat[f]);
+        var nombre = estado.modo === 'amb' ? nombreAmb[f] : nombreCat[f];
+        if (cuenta) cuenta.textContent = lista.length + (lista.length === 1 ? ' modelo' : ' modelos') + (f === 'todo' ? '' : (estado.modo === 'amb' ? ' para ' : ' en ') + nombre);
+        var u = new URL(location.href);
+        u.searchParams.delete('cat'); u.searchParams.delete('amb');
+        if (f !== 'todo') u.searchParams.set(estado.modo, f);
+        history.replaceState(null, '', u);
       }
       filtros.addEventListener('click', function (ev) {
         var b = ev.target.closest('button'); if (!b) return;
-        var f = b.getAttribute('data-f');
-        pintar(f);
-        var u = new URL(location.href);
-        if (f === 'todo') u.searchParams.delete('cat'); else u.searchParams.set('cat', f);
-        history.replaceState(null, '', u);
+        estado.valor = b.getAttribute('data-f');
+        pintar();
       });
-      pintar(inicial);
+      if (modoBox) modoBox.addEventListener('click', function (ev) {
+        var b = ev.target.closest('button'); if (!b) return;
+        var m = b.getAttribute('data-modo');
+        if (m === estado.modo) return;
+        estado = {modo: m, valor: 'todo'};
+        chips(); pintar();
+      });
+      chips(); pintar();
     }
 
     /* Ficha de mueble */
