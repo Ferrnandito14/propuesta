@@ -74,8 +74,8 @@ p+p{margin-top:12px}
 .btn.linea:hover{background:rgba(23,20,30,.06)}
 .btn.claro{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.pend{display:inline-block;font-size:12.5px;font-weight:700;color:#8A3B12;background:#FDE6D8;border:1px dashed #D9825A;border-radius:6px;padding:1px 7px;vertical-align:middle;line-height:1.5}
-.pend.ej{color:#5A3A8A;background:#EEE6FA;border-color:#9C7FD0}
+.pend{display:inline-block;font-size:12.5px;font-weight:600;color:#7A4A12;background:transparent;border:0;border-bottom:1px dotted currentColor;padding:0;vertical-align:baseline;line-height:1.4}
+.pend.ej{color:var(--azul)}
 .fuente{font-size:13px;color:var(--gris);margin-top:10px}
 .fuente a{color:var(--gris)}
 .rotulo{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--azul);margin-bottom:10px}
@@ -217,3 +217,24 @@ p+p{margin-top:12px}
 h2 .lema{font-size:1.12em;color:var(--azul)}
 .sec.oscura h2 .lema{color:var(--sol)}
 .hero{background:radial-gradient(120% 90% at 85% 10%,#3A1F5E 0%,rgba(58,31,94,0) 60%),var(--tinta)}
+
+/* Pendientes agrupados, discretos */
+.nota-pend{margin-top:28px;padding:16px 18px;border-left:3px solid var(--sol);background:rgba(212,175,95,.10);border-radius:0 12px 12px 0;font-size:14.5px;color:var(--tinta2);max-width:720px}
+.nota-pend b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#6E5212;margin-bottom:6px}
+.nota-pend ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.sec.oscura .nota-pend{color:#DAD3E3}
+/* Mosaico de Instagram con fotos reales */
+.mosaico{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:10px}
+.mosaico .foto:first-child{grid-row:span 2}
+.mosaico .foto:first-child img{aspect-ratio:3/4;height:100%}
+.mosaico .foto img{aspect-ratio:1/1}
+.mosaico figcaption{font-size:11.5px}
+/* Movimiento sobrio: entrada corta con ease-out fuerte; nada si se pide reducir movimiento */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+.btn,.filtros button,.ficha .acc a,.ficha .acc button{transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.btn:active,.filtros button:active,.ficha .acc a:active,.ficha .acc button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:no-preference){
+  .revela .wrap{opacity:0;transform:translateY(12px);transition:opacity 420ms var(--ease-out),transform 420ms var(--ease-out)}
+  .revela.visto .wrap{opacity:1;transform:none}
+}
+.sec.oscura .pend,.hero .pend,.cab-pag .pend{color:var(--sol)}
