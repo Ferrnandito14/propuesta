@@ -72,9 +72,6 @@ a{color:inherit}
 .ejemplo.real{border-style:solid;color:var(--petroleo-2);border-color:var(--petroleo-2)}
 .ticket-t{font-size:24px}
 .ticket-d{color:var(--gris)}
-.ticket-precio{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--linea);padding-top:12px}
-.ticket-precio span{color:var(--gris);font-size:14px}
-.ticket-precio b{font-weight:600}
 .ticket-sello{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;background:var(--crema);border-radius:var(--r-s);padding:14px 16px}
 .sello-l{grid-column:1/-1;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
 .sello-f{font-size:30px;color:var(--petroleo)}
@@ -103,7 +100,6 @@ a{color:inherit}
 .promos{display:grid;gap:18px;margin-top:36px}
 @media(min-width:760px){.promos{grid-template-columns:1fr 1fr;align-items:start}}
 
-/* Huecos de foto */
 
 /* Tratamientos */
 .trats{display:grid;gap:18px;margin-top:36px}
@@ -122,7 +118,6 @@ a{color:inherit}
 .pasos b{font-size:18px}
 .pasos span{color:var(--gris)}
 
-/* Equipo */
 
 /* Cita */
 .cita-grid{display:grid;gap:32px}
@@ -193,7 +188,6 @@ details p{color:var(--gris);padding-bottom:16px;max-width:60ch}
 .fuente{font-size:13px;color:var(--gris);margin-top:10px}
 .mapa-caja{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .mapa-caja p{font-size:17px;line-height:1.45}
-.mapa-caja small{color:var(--gris);font-size:13px}
 
 /* Pulido 14/12/2026 */
 .subr{background:none}
@@ -227,10 +221,9 @@ details p{color:var(--gris);padding-bottom:16px;max-width:60ch}
 .destacado-txt{padding:4px 8px 10px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .destacado-txt h3{font-size:30px}
 .destacado-txt p{color:var(--gris);max-width:52ch}
-@media(min-width:880px){.destacado{grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:16px}.destacado .foto{aspect-ratio:4/5;max-height:460px}.destacado-txt{padding:0 24px 0 0}}
+@media(min-width:880px){.destacado{grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:16px}.destacado .foto{aspect-ratio:4/3}.destacado-txt{padding:0 24px 0 0}}
 .trats{margin-top:18px}
 @media(min-width:760px){.trats{grid-template-columns:1fr 1fr}}
-@media(min-width:880px){.trats{grid-template-columns:1fr 1fr}}
 .trat{padding:24px 22px 18px;gap:12px}
 .trat h3,.trat p,.trat .otros{padding:0}
 .trat .mas{margin:auto 0 0}
@@ -252,3 +245,5 @@ details p{color:var(--gris);padding-bottom:16px;max-width:60ch}
   @keyframes sello{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 }
 ::selection{background:var(--sol);color:var(--tinta)}
+.campo input{border-color:#8F8576}
+@media(prefers-reduced-motion:reduce){.btn,button{transition:none}.btn:active,button:active{transform:none}}
