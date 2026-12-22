@@ -11,7 +11,7 @@
   --r-boton:9999px;--r-foto:20px;--ease:cubic-bezier(0.23,1,0.32,1);
 }
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px;scroll-padding-bottom:96px}
 html,body{overflow-x:clip}
 body{font:400 16px/1.6 'Inter',system-ui,sans-serif;background:var(--lienzo);color:var(--tinta);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -41,7 +41,7 @@ h3{font-size:20px;letter-spacing:-.015em}
 .aviso-top{margin:0;padding:7px 16px;text-align:center;font-size:12.5px;line-height:1.4;background:var(--topo);color:var(--humo);border-bottom:1px solid var(--piedra)}
 
 /* Botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 24px;border-radius:var(--r-boton);border:1px solid transparent;font:500 15px/1 'Inter',sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s,transform .15s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 24px;border-radius:var(--r-boton);border:1px solid transparent;font:500 15px/1 'Inter',sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease)}
 .btn:active{transform:scale(.97)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn.oro{background:var(--oro);color:#000}
@@ -93,8 +93,7 @@ h3{font-size:20px;letter-spacing:-.015em}
 .hero h1{font-size:clamp(40px,7.4vw,80px);line-height:1.02;letter-spacing:-.035em;font-weight:500}
 .hero h1 em{display:block;font:italic 400 1em/1.05 'Fraunces',Georgia,serif;letter-spacing:-.02em;color:var(--oro-texto)}
 .hero .sub{font-size:18px;color:var(--grafito);margin-top:22px;max-width:44ch}
-.datos{list-style:none;padding:0;margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
-.datos li{font-size:14px;color:var(--grafito);padding:6px 14px;border:1px solid var(--piedra);border-radius:var(--r-boton);background:#fff}
+.datos{margin-top:22px;font-size:15px;color:var(--humo)}
 .hero-f .foto{aspect-ratio:4/5}
 @media(min-width:900px){.hero-f .foto{aspect-ratio:5/6}}
 /* Un solo momento de movimiento, solo transform y opacity */
@@ -114,7 +113,7 @@ h3{font-size:20px;letter-spacing:-.015em}
 .amb-m{display:block;font-size:14px;color:var(--humo)}
 @media(hover:hover){.amb:hover .foto{transform:translateY(-3px)}}
 .pills{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
-.pill{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid var(--piedra);border-radius:var(--r-boton);background:#fff;text-decoration:none;font-size:14px;font-weight:500;transition:border-color .15s}
+.pill{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid var(--piedra);border-radius:var(--r-boton);background:#fff;text-decoration:none;font-size:14px;font-weight:500}
 .pill:hover{border-color:var(--grafito)}
 
 /* Dos columnas */
@@ -221,7 +220,7 @@ h3{font-size:20px;letter-spacing:-.015em}
 .tres{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .campo{display:flex;flex-direction:column;gap:6px;min-width:0}
 .campo label,.campo legend,.lbl{font-size:14px;font-weight:500}
-.campo input,.campo textarea{font:400 16px 'Inter',sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #CFCAC3;background:var(--lienzo);color:#000;width:100%;min-width:0}
+.campo input,.campo textarea{font:400 16px 'Inter',sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #8C867E;background:var(--lienzo);color:#000;width:100%;min-width:0}
 .campo textarea{min-height:110px;resize:vertical}
 .campo small{color:var(--humo);font-size:13px}
 fieldset.campo{border:0;padding:0}
@@ -285,3 +284,7 @@ footer a:hover{text-decoration:underline;color:#fff}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Sin JavaScript: el menú se muestra en una fila bajo la marca */
+html:not(.js) .abrir{display:none}
+@media(max-width:959px){html:not(.js) .cab .wrap{flex-wrap:wrap;padding-bottom:8px}html:not(.js) .menu{display:flex;flex-wrap:wrap;width:100%}}

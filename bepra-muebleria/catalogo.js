@@ -87,8 +87,8 @@
       var m = val(pedir, 'medida'), c = val(pedir, 'color'), ci = val(pedir, 'ciudad');
       if (m) l.push('- Medida: ' + m);
       if (c) l.push('- Color o acabado: ' + c);
-      l.push('- Ciudad de entrega: ' + ci);
-      l.push('¿Me pueden indicar precio y tiempo de entrega?');
+      if (ci) l.push('- Ciudad de entrega: ' + ci);
+      l.push('¿Me pueden indicar precio, medidas y tiempo de entrega?');
       return l;
     });
   }
