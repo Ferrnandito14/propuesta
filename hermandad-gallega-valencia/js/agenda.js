@@ -54,12 +54,11 @@
     });
     lista.innerHTML=orden.filter(function(e){return filtro==="todos"||e.estado===filtro}).map(function(e){
       return '<article class="evento" id="'+e.id+'"><div class="fecha"><b>'+esc(e.dia||"·")+'</b><span>'+esc(e.mes)+'</span></div><div class="info">'+
-        '<span class="estado '+e.estado+'">'+NOMBRE[e.estado]+'</span> '+(e.ej?'<span class="marca-ej">Fecha de ejemplo</span>':'')+(e.pc?'<span class="marca-ej">Fecha por confirmar</span>':'')+
+        '<span class="estado '+e.estado+'">'+(e.auto?'Ya pasó':NOMBRE[e.estado])+'</span> '+(e.ej?'<span class="marca-ej">Fecha de ejemplo</span>':'')+(e.pc?'<span class="marca-ej">Fecha por confirmar</span>':'')+
         '<h3>'+esc(e.t)+'</h3><p class="meta">'+esc(e.cat)+' · '+esc(e.lugar)+'</p>'+
-        (e.auto?'<p class="meta">La fecha ya pasó. El club confirmaría si se hizo y subiría las fotos.</p>':'')+
         '<details><summary>Ver ficha</summary><p style="margin-top:8px">'+esc(e.txt)+'</p>'+
         (e.enlace?'<p><a href="'+raiz+e.enlace+'">'+esc(e.enlaceTxt)+'</a></p>':'')+
-        (e.img?'<img src="'+raiz+'f/'+e.img+'.webp" alt="'+esc(e.alt)+'" width="'+e.iw+'" height="'+e.ih+'" loading="lazy" style="max-width:260px;border-radius:10px;margin:6px 0">':'')+
+        (e.img?'<img src="'+raiz+'f/'+e.img+'.webp" alt="'+esc(e.alt)+'" width="'+e.iw+'" height="'+e.ih+'" loading="lazy" class="afiche">':'')+
         (e.fuente?'<p class="meta">'+(/^https?:/.test(e.fuente)&&e.fuente.indexOf("hermandadgallega.net")<0?'<a href="'+e.fuente+'" rel="noopener">'+esc(e.fuenteTxt)+'</a>':esc(e.fuenteTxt||"Nota original en la web del club."))+'</p>':'')+
         '</details></div></article>';
     }).join("")||'<p>No hay eventos con ese estado.</p>';

@@ -2,12 +2,9 @@
 (function(){
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Aparición suave de los bloques al bajar (no corre con «reducir movimiento») */
-  if(!reduce&&"IntersectionObserver" in window){
-    document.documentElement.classList.add("js-anim");
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visto");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
-    Array.prototype.forEach.call(document.querySelectorAll("main section.bloque > .wrap"),function(el){el.classList.add("revela");io.observe(el)});
-  }
+  /* Con JavaScript: la portada entra una sola vez (no corre con «reducir movimiento») */
+  document.documentElement.classList.remove("no-js");
+  if(!reduce)document.documentElement.classList.add("js-anim");
 
   /* Menú del teléfono */
   var b=document.querySelector(".burger"),m=document.getElementById("menu");
