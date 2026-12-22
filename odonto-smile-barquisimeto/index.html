@@ -24,14 +24,18 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23121110%22/%3E%3Cpath%20d%3D%22M14%2024l8-9h20l8%209-18%2026z%20M14%2024h36%20M22%2015l10%2035%2010-35%22%20stroke%3D%22%23D4AF5A%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <!--
 CÓMO PUBLICAR UNA PROMOCIÓN REAL
-Cada promoción es un <article class="ticket"> con fechas AAAA-MM-DD: data-ini (publicada) y data-fin (último día que vale).
-app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone las vigentes como opción en el formulario.
-1. En la promoción de #listaPromos quitar la clase "es-ejemplo", poner data-ini y data-fin con las fechas reales
-   y cambiar el estado a <span class="estado" data-estado>Vigente</span> (app.js lo recalcula).
-2. Cambiar el título (.ticket-t), el texto (.ticket-d) y el precio; vaciar .sello-q y añadirle data-quedan.
-3. Añadir el botón <a class="btn btn-negro" href="#cita" data-promo-elegir="(título)">Quiero esta promoción</a>.
-4. Cuando venza, mover el <article> a «Promociones anteriores» con la clase "ticket vieja" y data-fin con su fecha
-   (o data-fin="pasada" si el anuncio no traía fecha de fin), y actualizar el número del resumen.
+Dentro de <div id="listaPromos"></div> pegar este bloque con las fechas reales (AAAA-MM-DD).
+app.js calcula el estado (Vigente, Vence pronto o Vencida), pone el día en el sello y la ofrece en el formulario.
+<article class="ticket promo" data-ini="2027-01-10" data-fin="2027-01-16">
+  <div class="promo-txt">
+    <p class="promo-top"><span class="estado" data-estado>Vigente</span></p>
+    <h3 class="ticket-t">Título de la promoción</h3>
+    <p class="ticket-d">Qué incluye y precio.</p>
+    <a class="btn btn-negro" href="#cita" data-promo-elegir="Título de la promoción">Quiero esta promoción</a>
+  </div>
+  <div class="sello"><span class="sello-l">Vale hasta el</span><b class="sello-f" data-fecha-fin></b><span class="sello-q" data-quedan></span></div>
+</article>
+Cuando venza, moverla a «Promociones anteriores» como las otras y actualizar el número del resumen.
 -->
 <link rel="preload" href="fuentes/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/figtree.woff2" as="font" type="font/woff2" crossorigin>
@@ -112,19 +116,8 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
   <div class="wrap">
     <h2>Promociones</h2>
 
-    <div id="listaPromos">
-      <article class="ticket promo es-ejemplo" data-fin="auto">
-        <div class="promo-txt">
-          <h3 class="ticket-t">Próxima promoción</h3>
-          <p class="ticket-d">Ahora no hay una promoción publicada. Las más recientes salen en su Instagram.</p>
-          <a class="mas" href="https://www.instagram.com/odontosmilebqto/" target="_blank" rel="noopener">Ver sus publicaciones en Instagram</a>
-        </div>
-        <div class="sello">
-          <span class="sello-l">Hoy</span>
-          <b class="sello-f sello-sin">Sin promoción vigente</b>
-        </div>
-      </article>
-    </div>
+    <p class="promo-linea">Las promociones salen primero en su Instagram. <a href="https://www.instagram.com/odontosmilebqto/" target="_blank" rel="noopener">Ver sus publicaciones</a></p>
+    <div id="listaPromos"></div>
 
     <details class="anteriores">
       <summary>Promociones anteriores, ya vencidas (2)</summary>
@@ -152,12 +145,12 @@ app.js calcula solo: Vigente, Vence pronto (2 días o menos) o Vencida, y pone l
     <figure class="foto"><img src="f/esterilizacion.webp" alt="Autoclave de esterilización del consultorio con la puerta abierta" width="640" height="440" loading="lazy"><figcaption>Foto: <a href="https://www.instagram.com/reel/DYyFCmluLrM/" target="_blank" rel="noopener" aria-label="Fuente: reel de Instagram de @odontosmilebqto">@odontosmilebqto</a></figcaption></figure>
     <div>
       <h2>La parte que no se ve</h2>
-      <p class="lead">En un reel enseñan su autoclave con este título: «La parte invisible de la odontología».</p>
+      <p class="lead">El instrumental se esteriliza en autoclave. Ellos lo llaman «la parte invisible de la odontología». <a class="enlace-osc" href="https://www.instagram.com/reel/DYyFCmluLrM/" target="_blank" rel="noopener">Ver la publicación</a></p>
     </div>
-    <figure class="foto foto-equipo"><img src="f/equipo.webp" alt="Parte del equipo del consultorio, de pie frente a un árbol de Navidad" width="960" height="720" loading="lazy"><figcaption>Foto: <a href="https://www.instagram.com/p/Dg_Jdp3lFk3/" target="_blank" rel="noopener" aria-label="Fuente: publicación de Instagram de @odontosmilebqto">@odontosmilebqto</a></figcaption></figure>
+    <figure class="foto foto-equipo"><img src="f/equipo.webp" alt="Parte del equipo del consultorio, de pie frente a un árbol de Navidad" width="960" height="720" loading="lazy"><figcaption>Compartir navideño, diciembre de 2026. Foto: <a href="https://www.instagram.com/p/Dg_Jdp3lFk3/" target="_blank" rel="noopener" aria-label="Fuente: publicación de Instagram de @odontosmilebqto">@odontosmilebqto</a></figcaption></figure>
     <div>
       <h3 class="equipo-t">Quiénes te atienden</h3>
-      <p class="lead">Un equipo de varios especialistas. La foto es de su compartir navideño de diciembre.</p>
+      <p class="lead">Un equipo de varios especialistas.</p>
     </div>
   </div>
 </section>

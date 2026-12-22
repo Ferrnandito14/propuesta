@@ -186,9 +186,12 @@ html:not(.js) .resumen{display:none}
 a.fuente-p{color:var(--gris);display:inline-flex;align-items:center;min-height:44px}
 .equipo-t{font-size:clamp(28px,3.6vw,40px)}
 @media(min-width:900px){.consultorio{row-gap:64px}}
-.sello-sin{font-size:clamp(30px,4vw,38px);line-height:1.1}
 html:not(.js) .form .lead{display:none}
 .dos-col{display:grid;gap:48px}
 @media(min-width:900px){.dos-col{grid-template-columns:1fr 1fr;gap:64px}}
 .dos-col h2{font-size:clamp(30px,4vw,44px)}
 .cuotas-nota{color:var(--gris);margin-top:12px;font-size:15px}
+.promo-linea{color:var(--gris);font-size:17px;margin-top:12px}
+.promo-linea a{color:var(--tinta);font-weight:600;text-decoration-color:var(--oro);text-decoration-thickness:2px}
+#listaPromos:empty{display:none}
+.enlace-osc{color:#E6C67E}

@@ -23,7 +23,6 @@
     if(fi&&ini)fi.textContent=larga(ini);
     var quedan=Math.round((fin-hoy)/DIA);
     var est=$('[data-estado]',t),q=$('[data-quedan]',t);
-    if(t.classList.contains('es-ejemplo')){if(ff)ff.textContent=corta(fin);return}
     if(quedan<0){
       est.textContent='Vencida';est.className='estado vencida';t.classList.add('es-vencida');
       q.textContent='Vencida';
