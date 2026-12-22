@@ -186,13 +186,13 @@ html:not(.js) .paso,html:not(.js) .mas-op,html:not(.js) .campo,html:not(.js) .fa
 .aviso-pie{color:var(--claro)}
 
 /* Botón flotante */
-.flota{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 8px 22px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s}
+.flota{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 8px 22px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .flota.ver{opacity:1;transform:none;pointer-events:auto;visibility:visible}
 
 /* Un solo momento: la foto de la portada entra al cargar (transform y opacidad) */
 @media(prefers-reduced-motion:no-preference){
   .portada-foto{animation:entra .3s var(--ease) both}
-  .portada-foto img{animation:acerca .3s var(--ease) .05s both}
+  .portada-foto img{animation:acerca .3s var(--ease) both}
   @keyframes entra{from{transform:translateY(12px)}to{transform:none}}
   @keyframes acerca{from{transform:scale(1.04)}to{transform:none}}
 }
@@ -205,3 +205,5 @@ a.fuente-p{color:var(--gris);display:inline-flex;align-items:center;min-height:4
 @media(min-width:900px){.consultorio{row-gap:64px}}
 .sello-sin{font-size:clamp(30px,4vw,38px);line-height:1.1}
 html:not(.js) .form .lead{display:none}
+.cuotas-grid{grid-template-columns:1fr!important}
+.llegar-grid{grid-template-columns:1fr!important}
