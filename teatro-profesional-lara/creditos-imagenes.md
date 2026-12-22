@@ -1,6 +1,6 @@
 # Créditos de imágenes y tipografías
 
-Todas las fotos son del Teatro Profesional de Lara, publicadas en su Instagram @tpl_ve. Cada una lleva en la página el crédito «Foto: Teatro Profesional de Lara (@tpl_ve, fecha)». Cada archivo tiene dos tamaños: `f/<nombre>.webp` y `f/<nombre>-480.webp`.
+Todas las fotos son del Teatro Profesional de Lara, publicadas en su Instagram @tpl_ve. El crédito va una vez, al pie de cada página: «Fotos y afiches: Teatro Profesional de Lara, publicados en su Instagram». Cada archivo tiene dos tamaños: `f/<nombre>.webp` y `f/<nombre>-480.webp`.
 
 | Archivo | Qué es | Fuente | Fecha de la publicación |
 |---|---|---|---|
@@ -15,10 +15,11 @@ Todas las fotos son del Teatro Profesional de Lara, publicadas en su Instagram @
 | f/cuaimas-grupo.webp | Tres intérpretes en escena (al parecer «Cuaimas») | https://www.instagram.com/p/CpL94PkOfaz/ | 28/02/2023 |
 | f/cuaimas-abanicos.webp | Tres intérpretes con abanicos (al parecer «Cuaimas») | https://www.instagram.com/p/CpRDJQsLAaN/ | 02/03/2023 |
 | f/escena-paraguas.webp | Personaje con paraguas en luz roja (obra por confirmar) | https://www.instagram.com/p/C-lNmLex1XW/ | 12/08/2024 |
-| f/og.jpg | Tarjeta para compartir: nombre del teatro, monograma TPL, rótulo «Propuesta de diseño» y la imagen de las puertas de «Sin Paz» | Composición propia con sin-paz-escena | 22/12/2026 |
+| f/og.jpg | Tarjeta para compartir: emblema, nombre, lema, rótulo «Propuesta de diseño» y la imagen de las puertas de «Sin Paz» | Composición propia con emblema-tinta y sin-paz-escena | 22/12/2026 |
+| f/emblema-tinta.webp | Emblema del logo del teatro, recortado y con fondo transparente | Logo del perfil de Instagram @tpl_ve, https://www.instagram.com/tpl_ve/ | visto el 22/12/2026 |
 
 Faltan fotos de la fachada, la sala vacía, la escuela y las funciones de «Sin Paz» y «Bodas de sangre»: quedan huecos marcados «Foto del negocio».
 
-Tipografías alojadas en `fuentes/`: Oswald, Bodoni Moda y Figtree, licencia SIL Open Font License 1.1 (textos de la licencia en la misma carpeta).
+Tipografías alojadas en `fuentes/`: Noto Serif Display (ancho condensado, como el nombre del logo) y Figtree, licencia SIL Open Font License 1.1 (textos de la licencia en la misma carpeta).
 
-Colores de la página tomados del afiche de «Sin Paz»: ámbar #ec9527, madera oscura y el rojo de la rendija de la puerta.
+Colores: papel y tinta del logo; madera, ámbar y rojo del afiche de «Sin Paz» solo en la cartelera.

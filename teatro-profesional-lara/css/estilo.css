@@ -213,3 +213,6 @@ footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 footer.site a{color:var(--crema-2)}
 footer.site a:hover{color:var(--ambar)}
 .legal{border-top:1px solid rgba(243,228,204,.2);margin-top:28px;padding-top:16px;font-size:.84rem}
+@media (max-width:600px){.bar .cab-cta{display:none}}
+@media (max-width:400px){.marca span{white-space:normal;font-size:1rem;line-height:1.05;max-width:9.5em}}
+html:not(.js) header.site{position:static}
