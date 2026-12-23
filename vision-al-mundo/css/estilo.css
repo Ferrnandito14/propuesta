@@ -282,3 +282,7 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:14px;co
 /* La franja nunca se corta: en pantallas anchas pasa a dos líneas si hace falta */
 @media (min-width:900px){.franja-in{flex-wrap:wrap;row-gap:2px;overflow:visible}}
 .cab-pag .btn.sol{color:var(--tinta)}
+
+/* Título del video debajo de la carátula, no encima */
+.video-t{margin:14px 0 0;font-size:19px;line-height:1.25}
+.video-t+.video-msj{margin-top:4px}
