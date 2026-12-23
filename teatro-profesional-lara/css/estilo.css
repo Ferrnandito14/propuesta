@@ -240,3 +240,14 @@ body{font-size:17.5px}
 .escenario{position:relative;border-top:18px solid transparent;border-image:repeating-linear-gradient(90deg,#7e1013 0 10px,#a3161a 10px 22px,#8e1114 22px 30px) 18}
 .frase-marca{font:600 clamp(1.3rem,3vw,1.7rem)/1.2 var(--titulo);color:var(--crema);margin:-.2em 0 .6em}
 .reserva-ej,.escuela-sec,.publico{background:transparent}
+
+/* Aviso de la próxima función */
+.form-avisos{max-width:720px;margin-top:22px}
+.gustos{border:0;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px}
+.gustos legend{font-weight:600;margin-bottom:10px;padding:0}
+.gustos label{position:relative;cursor:pointer}
+.gustos input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.gustos span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--tinta)}
+.gustos input:checked+span{background:var(--tinta);color:var(--papel)}
+.gustos input:focus-visible+span{outline:3px solid var(--rojo);outline-offset:2px}
+.avisos{scroll-margin-top:80px}
