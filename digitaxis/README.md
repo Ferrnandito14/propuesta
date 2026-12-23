@@ -7,7 +7,7 @@ Propuesta de diseño de Fernando Romero. No es el sitio oficial de Digitaxis.
 - `index.html`: la página.
 - `reserva.js` y `reserva.css`: el formulario que arma el mensaje de WhatsApp. Es un módulo que otras propuestas pueden reutilizar.
 - `f/`: logo y fotos de Digitaxis (perfil y publicaciones públicas de Instagram, recortadas y sin datos de cámara), y `og.jpg` para la vista previa en WhatsApp. Crédito en la página: «Foto: Digitaxis».
-- `fuentes/`: Barlow y Barlow Condensed (licencia SIL Open Font License 1.1), subconjunto latino, alojadas aquí para no depender de Google Fonts.
+- `fuentes/`: Montserrat (titulares y precios, la más parecida a la rotulación de sus piezas) y Barlow (texto corrido), licencia SIL Open Font License 1.1 con su texto en `OFL-*.txt`, subconjunto latino, alojadas aquí para no depender de Google Fonts.
 
 ## Promoción con fecha de vencimiento
 
