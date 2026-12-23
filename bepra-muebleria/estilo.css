@@ -317,5 +317,5 @@ html:not(.js) .abrir{display:none}
 .mi-lista[hidden]{display:none}
 .mi-lista p{margin:0;flex:1;font-weight:600}
 .mi-lista .vaciar{background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;padding:0 8px;font:inherit;cursor:pointer}
-.con-lista .flota,.con-lista .pf-barra,.con-lista .barra{display:none!important}
+.con-lista .flota,.con-lista .pedir-bar{display:none!important}
 .con-lista{padding-bottom:84px}
