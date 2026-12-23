@@ -75,3 +75,11 @@ Los colores se cambian con las variables `--rwa-acento`, `--rwa-texto`, `--rwa-b
 - Abre `https://wa.me/<número>?text=...`. Sin número, WhatsApp pregunta a quién enviarlo.
 
 No usa servidor ni guarda datos.
+
+## Asistente de ejemplo
+
+Botón «Asistente»: responde con la información publicada y arma el mensaje de WhatsApp. No usa inteligencia artificial, no guarda datos y no confirma citas, fechas ni precios.
+
+- `asistente-datos.js`: lo que sabe y cómo habla. Si cambia un dato de la página, cámbialo también aquí.
+- `asistente.js`: el motor, igual en todas las propuestas.
+- `asistente.css`: colores y letras de la marca.
