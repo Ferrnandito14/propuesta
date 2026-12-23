@@ -326,3 +326,6 @@ section.pendientes{padding:0 0 48px}
 .nota-pc{border-top:1px solid var(--linea);padding-top:14px;color:var(--gris);font-size:.9rem;max-width:90ch}
 .nota-pc b{color:var(--tinta);font-weight:500}
 .grid>.tarjeta:only-child{max-width:420px}
+
+/* Etiquetas de la tira: blanco sobre tinta (la regla de enlaces las dejaba sin contraste) */
+.tira a,.tira a:hover{color:#fff}
