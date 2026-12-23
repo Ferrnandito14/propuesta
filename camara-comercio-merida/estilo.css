@@ -308,3 +308,9 @@ details.vista summary{cursor:pointer;font-weight:700;color:var(--petroleo);min-h
 .circuito::after{content:"";position:absolute;right:-40px;bottom:-30px;width:min(48vw,460px);aspect-ratio:4/3;background:url(f/circuito.svg) no-repeat center/contain;pointer-events:none;opacity:.7}
 .circuito>.wrap{position:relative;z-index:1}
 .pie .firma{margin:0 0 10px}
+
+/* Requisitos que se marcan */
+.lista-req label{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:28px}
+.lista-req input{width:22px;height:22px;flex:none;accent-color:var(--petroleo)}
+.lista-req li:has(input){padding-left:0}
+.lista-req li:has(input)::before{display:none}

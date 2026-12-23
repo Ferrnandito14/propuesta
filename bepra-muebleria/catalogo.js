@@ -142,3 +142,35 @@
     pintar();
   }
 })();
+
+/* Mi lista: junta varios muebles y los pide en un solo mensaje. Se guarda solo en este navegador. */
+(function () {
+  'use strict';
+  var K = 'bepra-lista', lista = [];
+  try { lista = JSON.parse(localStorage.getItem(K)) || []; } catch (e) {}
+  if (!Array.isArray(lista)) lista = [];
+  var btn = document.querySelector('[data-lista-ref]');
+  var barra = document.createElement('div'); barra.className = 'mi-lista'; barra.setAttribute('role', 'region'); barra.setAttribute('aria-label', 'Mi lista de muebles'); barra.hidden = true;
+  var txt = document.createElement('p'), ir = document.createElement('a'), fuera = document.createElement('button');
+  ir.className = 'btn oro'; ir.target = '_blank'; ir.rel = 'noopener'; ir.textContent = 'Pedir la lista';
+  fuera.type = 'button'; fuera.textContent = 'Vaciar'; fuera.className = 'vaciar';
+  barra.appendChild(txt); barra.appendChild(ir); barra.appendChild(fuera); document.body.appendChild(barra);
+  function esta(r) { return lista.some(function (x) { return x.r === r; }); }
+  function pintar() {
+    try { localStorage.setItem(K, JSON.stringify(lista)); } catch (e) {}
+    barra.hidden = !lista.length; document.body.classList.toggle('con-lista', !!lista.length);
+    txt.textContent = (lista.length === 1 ? '1 mueble' : lista.length + ' muebles') + ' en su lista';
+    ir.href = 'https://wa.me/?text=' + encodeURIComponent('Hola, Bepra. Vi su catálogo y me interesan estos modelos:\n' + lista.map(function (x) { return '- ' + x.n + ' (ref. ' + x.r + ')'; }).join('\n') + '\n¿Me pueden indicar precio, medidas y tiempo de entrega?');
+    if (btn) { var on = esta(btn.getAttribute('data-lista-ref')); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.textContent = on ? 'En su lista. Quitar' : 'Agregar a mi lista'; }
+  }
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var r = btn.getAttribute('data-lista-ref');
+      lista = esta(r) ? lista.filter(function (x) { return x.r !== r; }) : lista.concat([{ r: r, n: btn.getAttribute('data-lista-n') }]);
+      pintar();
+    });
+  }
+  fuera.addEventListener('click', function () { lista = []; pintar(); });
+  pintar();
+})();

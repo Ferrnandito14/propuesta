@@ -44,13 +44,27 @@
 </ul>
 <p class="filtro-vacio" hidden>No hay funciones en este grupo.</p>
 <ol class="funciones-lista">
-<li class="fila fila-proxima" data-estado="proxima"><p class="dia dia-txt">Por anunciar</p><div class="fila-txt"><h3>La próxima función</h3><p>Todavía sin obra ni fecha publicadas. Pide que te avisen y te escriben cuando salga.</p></div><a class="btn btn-ambar btn-peq" href="https://wa.me/?text=Hola%2C%20quiero%20que%20me%20avisen%20cuando%20anuncien%20la%20pr%C3%B3xima%20funci%C3%B3n." rel="noopener">Pedir aviso</a></li>
+<li class="fila fila-proxima" data-estado="proxima"><p class="dia dia-txt">Por anunciar</p><div class="fila-txt"><h3>La próxima función</h3><p>Todavía sin obra ni fecha publicadas. Pide que te avisen y te escriben cuando salga.</p></div><a class="btn btn-ambar btn-peq" href="#avisos">Pedir aviso</a></li>
 <li class="fila" data-estado="pasada"><p class="dia"><b>19</b>dic</p><div class="fila-txt"><p class="estado">Fecha pasada</p><h3><a href="../obras/sin-paz/">Sin Paz</a></h3><p>Anunciada para el sábado 19 de diciembre de 2026, 7:30 p.&nbsp;m., en la sede.</p></div><a class="enlace" href="../obras/sin-paz/">La obra</a></li>
 <li class="fila" data-estado="pasada"><p class="dia"><b>4</b>dic</p><div class="fila-txt"><p class="estado">Fecha pasada</p><h3>TOC TOC</h3><p>Versión libre a partir de la obra de Laurent Baffie. Viernes 4 de diciembre de 2026, Teatro Juares.</p></div><a class="enlace" href="../archivo/">Archivo</a></li>
 <li class="fila" data-estado="pasada"><p class="dia"><b>26</b>sep</p><div class="fila-txt"><p class="estado">Fecha pasada</p><h3><a href="../obras/bodas-de-sangre/">Bodas de sangre</a></h3><p>De Federico García Lorca. Festival Cervantes 2026, Auditorio Ambrosio Oropeza de la UCLA.</p></div><a class="enlace" href="../obras/bodas-de-sangre/">La obra</a></li>
 </ol>
 <p>Obras de años anteriores: <a class="enlace" href="../archivo/">archivo de obras</a>.</p>
 </div></section>
+<section class="reserva-ej avisos" id="avisos" aria-labelledby="t-av"><div class="wrap">
+<h2 id="t-av">Avísenme de la próxima función</h2>
+<p class="lead">Cuéntale al teatro qué te gustaría ver y con cuántas personas irías.</p>
+<noscript><p><a class="btn btn-rojo" href="https://wa.me/?text=Hola%2C%20quiero%20que%20me%20avisen%20cuando%20anuncien%20la%20pr%C3%B3xima%20funci%C3%B3n.">Escribir por WhatsApp</a></p></noscript>
+<form class="form form-avisos" id="form-avisos" novalidate>
+<fieldset class="gustos"><legend>¿Qué te gusta?</legend>
+<label><input type="checkbox" name="gusto" value="comedia"><span>Comedia</span></label>
+<label><input type="checkbox" name="gusto" value="drama"><span>Drama</span></label>
+<label><input type="checkbox" name="gusto" value="clásicos"><span>Clásicos</span></label>
+<label><input type="checkbox" name="gusto" value="para ir en familia"><span>Para ir en familia</span></label></fieldset>
+<div class="campo"><label for="av-personas">¿Cuántos irían?</label><input id="av-personas" name="personas" type="number" inputmode="numeric" min="1" max="60" value="2"></div>
+<div class="campo"><label for="av-nombre">Tu nombre (opcional)</label><input id="av-nombre" name="nombre" type="text" autocomplete="name"></div>
+<button class="btn btn-rojo" type="submit">Pedir aviso por WhatsApp</button>
+</form></div></section>
 <section class="reserva-ej" id="reservar" aria-labelledby="t-res"><div class="wrap dos">
 <div>
 <p class="sello-ej">Ejemplo</p>

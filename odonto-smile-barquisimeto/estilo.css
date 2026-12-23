@@ -219,3 +219,6 @@ html:not(.js) .form .lead{display:none}
 .curvas{position:absolute;inset:auto 0 0 0;width:100%;height:70%;pointer-events:none}
 .curvas path{fill:none;stroke:rgba(212,175,90,.28);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .diamante{display:block;width:44px;height:auto;margin-bottom:16px}
+
+.nivel-nota{margin:10px 0 0;font-size:15px}
+#pasoNivel[hidden]{display:none}

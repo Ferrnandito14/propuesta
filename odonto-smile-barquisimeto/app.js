@@ -57,7 +57,7 @@
     dias.appendChild(b);
   }
 
-  var sel={trat:null,promo:null,dia:null,turno:null,pago:null};
+  var sel={trat:null,promo:null,dia:null,turno:null,pago:null,nivel:null};
   function marcar(grupo,valor){
     var g=$('[data-grupo="'+grupo+'"]');if(!g)return;
     $$('button',g).forEach(function(b){var on=b.dataset.v===valor;b.setAttribute('aria-pressed',on?'true':'false')});
@@ -82,7 +82,7 @@
     if(sel.promo)m+='\nVengo por la promoción «'+sel.promo+'».';
     if(sel.dia)m+='\nPrefiero '+sel.dia+(sel.turno?', '+sel.turno:'')+'.';
     else if(sel.turno)m+='\nPrefiero '+sel.turno+'.';
-    if(sel.pago)m+='\nPensaba pagar '+sel.pago+'.';
+    var cs=/Cashea/.test(sel.pago||'');$('#pasoNivel').hidden=!cs;if(sel.pago)m+='\nPensaba pagar '+sel.pago+(cs&&sel.nivel?', soy nivel '+sel.nivel+'. ¿De cuánto sería la inicial?':'.');
     m+='\n¿Qué disponibilidad tienen?';
     $('#mensaje').textContent=m;
     var listo=sel.trat&&sel.dia;

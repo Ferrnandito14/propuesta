@@ -52,6 +52,18 @@
     });
   }
 
+  // Aviso de la próxima función
+  var a = document.getElementById("form-avisos");
+  if (a) a.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var g = Array.prototype.map.call(a.querySelectorAll("[name=gusto]:checked"), function (c) { return c.value; });
+    var n = limitarAviso(parseInt(a.personas.value, 10)), nom = a.nombre.value.trim();
+    abrir("Hola" + (nom ? ", soy " + nom : "") + ". Quiero que me avisen de la próxima función." +
+      (g.length ? "\nMe gusta: " + g.join(", ") + "." : "") +
+      "\nIríamos " + n + (n === 1 ? " persona." : " personas."));
+  });
+  function limitarAviso(n) { return Math.max(1, Math.min(60, n || 1)); }
+
   // Inscripción en la escuela
   var e = document.getElementById("form-escuela");
   if (e) {
