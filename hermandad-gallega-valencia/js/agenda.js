@@ -3,7 +3,7 @@
   var EV=[
     {id:"fiesta-celeste",d:"2026-12-18",dia:"18",mes:"dic",t:"Fiesta Celeste del fútbol",estado:"anunciado",cat:"Deportes",lugar:"Salón de Usos Múltiples",
      txt:"Fiesta de fin de año de la familia del fútbol del club, a las 5:30 p.m.",fuente:"ig",fuenteTxt:"Fuente: afiche publicado en Instagram @hermandadg_val el 11 de diciembre de 2026.",img:"afiche-fiesta-celeste",iw:640,ih:801,alt:"Afiche de la Fiesta Celeste del 18 de diciembre"},
-    {id:"fin-de-ano-tasca",d:"2026-12-30",dia:"",mes:"fin de año",t:"Gran Fiesta de Fin de Año en la Tasca Rías de Galicia",estado:"anunciado",cat:"Tasca",lugar:"Tasca Rías de Galicia",pc:true,hasta:"2026-12-31",
+    {id:"fin-de-ano-tasca",d:"2026-12-30",dia:"",mes:"Fin de año",t:"Gran Fiesta de Fin de Año en la Tasca Rías de Galicia",estado:"anunciado",cat:"Tasca",lugar:"Tasca Rías de Galicia",pc:true,hasta:"2026-12-31",
      txt:"Anunciada por el club en diciembre.",fuente:"ig",fuenteTxt:"Fuente: publicación en Instagram @hermandadgallegaoficial del 9 de diciembre de 2026.",enlace:"tasca/#reservar",enlaceTxt:"Reservar mesa"},
     {id:"cierre-cultural",d:"2026-12-10",dia:"",mes:"dic",t:"Cierre cultural: Aires da Terra y Flamenco",estado:"anunciado",cat:"Cultura",lugar:"Plaza de los Gallegos Ilustres",pc:true,hasta:"2026-12-17",
      txt:"Jueves a las 7:30 p.m., entrada libre para socios y público en general. ",fuente:"ig",fuenteTxt:"Fuente: afiche publicado en Instagram @hermandadgallegaoficial el 7 de diciembre de 2026.",img:"afiche-cierre-cultural",iw:540,ih:960,alt:"Afiche del cierre cultural Aires da Terra y Flamenco"},
@@ -57,7 +57,7 @@
       return ra?(a.d<b.d?1:-1):(a.d<b.d?-1:1);
     });
     lista.innerHTML=orden.filter(function(e){return filtro==="todos"||e.estado===filtro}).map(function(e){
-      return '<article class="evento" id="'+e.id+'"><div class="fecha"><b>'+esc(e.dia||"·")+'</b><span>'+esc(e.mes)+'</span></div><div class="info">'+
+      return '<article class="evento'+(e.cat==="Cultura"||e.cat==="Fe y tradición"?" cultural":"")+'" id="'+e.id+'"><div class="fecha"><b>'+esc(e.dia||"·")+'</b><span>'+esc(e.mes)+'</span></div><div class="info">'+
         '<span class="estado '+e.estado+'">'+(e.auto?'Ya pasó':NOMBRE[e.estado])+'</span> '+(e.ej?'<span class="marca-ej">Fecha de ejemplo</span>':'')+
         '<h3>'+esc(e.t)+'</h3><p class="meta">'+esc(e.cat)+' · '+esc(e.lugar)+'</p>'+
         '<details><summary>Ver ficha</summary><p style="margin-top:8px">'+esc(e.txt)+'</p>'+
