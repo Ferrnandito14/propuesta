@@ -308,3 +308,14 @@ html:not(.js) .abrir{display:none}
 .btn,.modo button,.filtros button,.pill,.menu a{font-family:"Quicksand",system-ui,sans-serif;font-weight:700}
 .marca b{font-weight:700}
 .hero-f{isolation:isolate}
+
+/* Mi lista */
+.linea-lista{background:transparent;border:1.5px solid currentColor;color:inherit;margin-top:10px;width:100%;cursor:pointer}
+.linea-lista[hidden]{display:none}
+.linea-lista[aria-pressed=true]{background:#F5F3F1}
+.mi-lista{position:fixed;left:16px;right:16px;bottom:16px;z-index:70;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:16px;background:#0F1011;color:#fff}
+.mi-lista[hidden]{display:none}
+.mi-lista p{margin:0;flex:1;font-weight:600}
+.mi-lista .vaciar{background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;padding:0 8px;font:inherit;cursor:pointer}
+.con-lista .flota,.con-lista .pf-barra,.con-lista .barra{display:none!important}
+.con-lista{padding-bottom:84px}
