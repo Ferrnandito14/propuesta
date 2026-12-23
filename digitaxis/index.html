@@ -190,6 +190,11 @@ h2.display{font-size:clamp(38px,6vw,64px);margin-bottom:14px}
 .tabla small{display:block;color:var(--gris);font-size:14px;font-weight:400;margin-top:2px}
 @media(max-width:560px){.tabla thead{display:none}.tabla tr{display:block;border-bottom:1px solid var(--linea);padding:14px 0}.tabla td{display:block;border:0;padding:3px 0}.tabla td+td{white-space:normal}.tabla td[data-label]:before{content:attr(data-label) ": ";font-weight:400;color:var(--gris)}}
 
+.rutas-t{font-size:15px;font-weight:600;color:var(--gris);margin:34px 0 0}
+.rutas{list-style:none;padding:0;display:grid;gap:0 40px;margin-top:10px}
+@media(min-width:760px){.rutas{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+.rutas li{padding:14px 0;border-bottom:1px solid var(--linea);color:var(--gris);font-size:15.5px}
+.rutas b{display:block;color:var(--tinta);font-size:17px;font-weight:600}
 /* Vehículos */
 .vehiculos{display:grid;gap:28px}
 @media(min-width:760px){.vehiculos{grid-template-columns:repeat(3,1fr);gap:24px}}
@@ -255,9 +260,6 @@ footer a{color:var(--blanco)}
 <a class="franja" href="#promocion" data-promo-si>
   <span class="wrap"><span class="largo">Promoción de fin de año entre Caracas y Maiquetía: sedán desde 30&nbsp;$, camioneta desde 35&nbsp;$ y van desde 50&nbsp;$, <span data-promo-hasta>hasta el 10 de enero</span>.</span><span class="corto">Maiquetía desde 30&nbsp;$, <span data-promo-hasta-corto>hasta el 10/01</span></span><span class="ir">Ver</span></span>
 </a>
-<a class="franja" href="#reservar" data-promo-no hidden>
-  <span class="wrap"><span>La promoción de fin de año terminó. Pide tu cotización por WhatsApp.</span></span>
-</a>
 
 <header class="top">
   <div class="wrap">
@@ -277,7 +279,7 @@ footer a{color:var(--blanco)}
 <section class="portada oscuro" id="inicio" aria-labelledby="t-inicio">
   <div class="wrap">
     <div>
-      <h1 class="display" id="t-inicio">Traslados 24/7 en Caracas <span>y a Maiquetía</span></h1>
+      <h1 class="display" id="t-inicio">Traslados 24/7 en Caracas y a Maiquetía</h1>
       <p class="lema">Elige fecha, hora y vehículo. Tu reserva llega completa por WhatsApp.</p>
       <div class="acciones">
         <a class="btn btn-naranja" href="#reservar">Reservar un traslado</a>
@@ -365,9 +367,9 @@ footer a{color:var(--blanco)}
         <fieldset data-campo data-etiqueta="Vehículo" data-requerido data-error="Elige un vehículo.">
           <legend class="sr">Vehículo</legend>
           <div class="rwa-opciones">
-            <label><input type="radio" name="vehiculo" value="Sedán"><span>Sedán<small><span data-promo-si>Maiquetía desde 30&nbsp;$</span><span data-promo-no hidden>A cotizar</span></small></span></label>
-            <label><input type="radio" name="vehiculo" value="Camioneta"><span>Camioneta<small><span data-promo-si>Maiquetía desde 35&nbsp;$</span><span data-promo-no hidden>A cotizar</span></small></span></label>
-            <label><input type="radio" name="vehiculo" value="Van"><span>Van<small><span data-promo-si>Grupos, desde 50&nbsp;$</span><span data-promo-no hidden>Grupos, a cotizar</span></small></span></label>
+            <label><input type="radio" name="vehiculo" value="Sedán"><span>Sedán<small><span data-promo-si>Maiquetía desde 30&nbsp;$</span><span data-promo-no hidden>Ciudad y aeropuerto</span></small></span></label>
+            <label><input type="radio" name="vehiculo" value="Camioneta"><span>Camioneta<small><span data-promo-si>Maiquetía desde 35&nbsp;$</span><span data-promo-no hidden>Más espacio</span></small></span></label>
+            <label><input type="radio" name="vehiculo" value="Van"><span>Van<small><span data-promo-si>Grupos, desde 50&nbsp;$</span><span data-promo-no hidden>Para grupos</span></small></span></label>
           </div>
         </fieldset>
         <div data-campo data-etiqueta="Pasajeros" data-requerido data-error="Indica cuántas personas viajan." data-unidad="persona|personas">
@@ -436,17 +438,24 @@ footer a{color:var(--blanco)}
 <section id="tarifas" aria-labelledby="t-tarifas">
   <div class="wrap">
     <h2 class="display" id="t-tarifas">Tarifas</h2>
-    <p class="bajada">Las demás rutas se cotizan por WhatsApp según el recorrido.</p>
-    <table class="tabla">
-      <thead><tr><th scope="col">Recorrido</th><th scope="col">Sedán</th><th scope="col">Camioneta</th><th scope="col">Van</th></tr></thead>
-      <tbody>
-        <tr data-promo-si><td>Caracas y Aeropuerto de Maiquetía<small>Ida o vuelta. Promoción hasta el 10 de enero de 2027.</small></td><td data-label="Sedán">Desde 30&nbsp;$</td><td data-label="Camioneta">Desde 35&nbsp;$</td><td data-label="Van">Desde 50&nbsp;$</td></tr>
-        <tr data-promo-no hidden><td>Caracas y Aeropuerto de Maiquetía<small>Ida o vuelta</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
-        <tr><td>Caracas y Aeropuerto de Valencia<small>Arturo Michelena, ida o vuelta</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
-        <tr><td>Dentro de la Gran Caracas<small>Según el recorrido</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
-        <tr><td>Corporativo y VIP<small>Según el itinerario</small></td><td data-label="Sedán">A cotizar</td><td data-label="Camioneta">A cotizar</td><td data-label="Van">A cotizar</td></tr>
-      </tbody>
-    </table>
+    <div data-promo-si>
+      <p class="bajada">Precios de la promoción de fin de año, hasta el 10 de enero de 2027.</p>
+      <table class="tabla">
+        <thead><tr><th scope="col">Recorrido</th><th scope="col">Sedán</th><th scope="col">Camioneta</th><th scope="col">Van</th></tr></thead>
+        <tbody>
+          <tr><td>Caracas y Aeropuerto de Maiquetía<small>Ida o vuelta</small></td><td data-label="Sedán">Desde 30&nbsp;$</td><td data-label="Camioneta">Desde 35&nbsp;$</td><td data-label="Van">Desde 50&nbsp;$</td></tr>
+        </tbody>
+      </table>
+      <h3 class="rutas-t">Se cotizan por WhatsApp</h3>
+    </div>
+    <p class="bajada" data-promo-no hidden>Cada traslado se cotiza por WhatsApp según el recorrido y el vehículo.</p>
+    <ul class="rutas">
+      <li data-promo-no hidden><b>Caracas y Aeropuerto de Maiquetía</b>Ida o vuelta, a cualquier hora</li>
+      <li><b>Caracas y Aeropuerto de Valencia</b>Arturo Michelena, ida o vuelta</li>
+      <li><b>Dentro de la Gran Caracas</b>Según el recorrido</li>
+      <li><b>Corporativo y VIP</b>Según el itinerario</li>
+    </ul>
+    <div class="acciones"><a class="btn btn-naranja" href="#reservar">Pedir cotización</a></div>
   </div>
 </section>
 
@@ -457,15 +466,15 @@ footer a{color:var(--blanco)}
     <div class="vehiculos">
       <article class="vehiculo">
         <img src="f/sedan.webp" alt="Sedán plateado de Digitaxis" width="950" height="340" loading="lazy">
-        <h3>Sedán</h3><p>Para la ciudad y el aeropuerto.</p><p class="desde"><span data-promo-si>A Maiquetía desde 30&nbsp;$ hasta el 10/01</span><span data-promo-no hidden>Tarifa a cotizar</span></p>
+        <h3>Sedán</h3><p>Para la ciudad y el aeropuerto.</p><p class="desde"><span data-promo-si>A Maiquetía desde 30&nbsp;$ hasta el 10/01</span></p>
       </article>
       <article class="vehiculo">
         <img src="f/camioneta.webp" alt="Camioneta plateada de Digitaxis" width="950" height="340" loading="lazy">
-        <h3>Camioneta</h3><p>Más espacio para pasajeros y equipaje.</p><p class="desde"><span data-promo-si>A Maiquetía desde 35&nbsp;$ hasta el 10/01</span><span data-promo-no hidden>Tarifa a cotizar</span></p>
+        <h3>Camioneta</h3><p>Más espacio para pasajeros y equipaje.</p><p class="desde"><span data-promo-si>A Maiquetía desde 35&nbsp;$ hasta el 10/01</span></p>
       </article>
       <article class="vehiculo">
         <img src="f/van.webp" alt="Van plateada de Digitaxis" width="950" height="340" loading="lazy">
-        <h3>Van</h3><p>Para viajes en grupo.</p><p class="desde"><span data-promo-si>A Maiquetía desde 50&nbsp;$ hasta el 10/01</span><span data-promo-no hidden>Tarifa a cotizar</span></p>
+        <h3>Van</h3><p>Para viajes en grupo.</p><p class="desde"><span data-promo-si>A Maiquetía desde 50&nbsp;$ hasta el 10/01</span></p>
       </article>
     </div>
   </div>

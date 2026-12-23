@@ -45,9 +45,13 @@
     opPromo.insertBefore(b,opPromo.firstChild);
   });
   var dias=$('#dias');
-  for(var i=1;i<=7;i++){
-    var d=sumar(i),b=document.createElement('button');
-    b.type='button';b.setAttribute('aria-pressed','false');b.dataset.v=i===1?'mañana, '+larga(d):'el '+larga(d);
+  /* Próximos 7 días con atención posible: sin domingos ni feriados nacionales de fecha fija (LOTTT) */
+  var FERIADOS=['01-01','04-19','05-01','06-24','07-05','07-24','10-12','12-24','12-25','12-31'];
+  function feriado(d){var m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);return FERIADOS.indexOf(m+'-'+dd)>=0}
+  for(var i=1,n=0;n<7&&i<30;i++){
+    var d=sumar(i);if(d.getDay()===0||feriado(d))continue;n++;
+    var b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-pressed','false');b.dataset.v=(i===1?'mañana, ':'el ')+larga(d);
     b.setAttribute('aria-label',(i===1?'mañana, ':'')+larga(d));
     b.innerHTML=DCORTO[d.getDay()]+'<b>'+d.getDate()+'</b>'+MESES[d.getMonth()].slice(0,3);
     dias.appendChild(b);

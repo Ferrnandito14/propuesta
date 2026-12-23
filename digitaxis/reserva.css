@@ -63,3 +63,6 @@
   font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 .rwa-estado { min-height: 1.4em; font-size: 14px; margin: 10px 0 0; }
+
+/* Con tres opciones en dos columnas, la última ocupa la fila completa */
+@media (max-width: 480px) { .rwa .rwa-opciones label:last-child:nth-child(odd) { grid-column: 1 / -1; } }

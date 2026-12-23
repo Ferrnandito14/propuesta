@@ -190,8 +190,20 @@ html:not(.js) .form .lead{display:none}
 .dos-col{display:grid;gap:48px}
 @media(min-width:900px){.dos-col{grid-template-columns:1fr 1fr;gap:64px}}
 .dos-col h2{font-size:clamp(30px,4vw,44px)}
-.cuotas-nota{color:var(--gris);margin-top:12px;font-size:15px}
 .promo-linea{color:var(--gris);font-size:17px;margin-top:12px}
 .promo-linea a{color:var(--tinta);font-weight:600;text-decoration-color:var(--oro);text-decoration-thickness:2px}
 #listaPromos:empty{display:none}
 .enlace-osc{color:#E6C67E}
+.cuotas{margin-top:48px;padding-top:40px;border-top:1px solid var(--linea)}
+.faq details{border-bottom:1px solid var(--linea)}
+.faq h2{margin-bottom:8px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:10px 0;font-weight:600;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;font-size:22px;color:var(--oro-txt)}
+.faq details[open] summary:after{content:"−"}
+.faq details p{color:var(--gris);padding-bottom:16px;max-width:60ch}
+
+/* Prueba social con dato publicado (perfil de Instagram, diciembre de 2026) */
+.seguidores{margin:18px 0 0;font-size:16px}
+.seguidores a{color:var(--claro);text-decoration-color:var(--oro);text-underline-offset:4px;display:inline-block;padding:10px 0}
+.seguidores b{color:var(--oro);font-weight:600}
