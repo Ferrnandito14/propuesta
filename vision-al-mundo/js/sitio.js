@@ -110,7 +110,7 @@
       }
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
-      f.title = v.querySelector('.vt').textContent;
+      f.title = (v.getAttribute('aria-label') || 'Video').replace('Reproducir: ', '');
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
       f.allowFullscreen = true;
       f.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:18px';
