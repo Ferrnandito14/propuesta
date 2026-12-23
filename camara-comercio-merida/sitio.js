@@ -90,7 +90,7 @@
       if(tipo==='afiliacion'){
         msg='Hola, quiero afiliar mi empresa a la Cámara de Comercio e Industria del Estado Mérida.\n\n'+
           'Empresa: '+val(f,'empresa')+'\nRIF: '+val(f,'rif')+'\nSector: '+val(f,'sector')+
-          '\nPersona de contacto: '+val(f,'contacto')+'\n\n¿Me indican la cuota y a dónde envío las copias de los requisitos?';
+          '\nPersona de contacto: '+val(f,'contacto')+requisitos()+'\n\n¿Me indican la cuota y a dónde envío las copias de los requisitos?';
       }else{
         var arch=f.elements.comprobante&&f.elements.comprobante.files[0];
         msg='Hola, quiero inscribirme en: '+val(f,'actividad')+'.\n\n'+
@@ -103,6 +103,10 @@
       abrirWA(msg);
     });
   });
+  /* Requisitos que la empresa marca como listos */
+  function requisitos(){var t=$$('[data-req]'),si=t.filter(function(c){return c.checked}),no=t.filter(function(c){return !c.checked}),n=function(l){return l.map(function(c){return c.getAttribute('data-req')}).join(', ')};
+    if(!si.length)return '';return '\nYa tengo: '+n(si)+'.'+(no.length?'\nMe falta: '+n(no)+'.':'');}
+  $$('[data-lista-ayuda]').forEach(function(p){p.hidden=false;});
   var comp=$('#comprobante');
   if(comp){comp.addEventListener('change',function(){var n=$('#nombreComprobante');n.textContent=comp.files[0]?'Archivo listo: '+comp.files[0].name+'. En la propuesta no se sube a ningún servidor.':'';});}
 })();
