@@ -289,7 +289,7 @@
     if (!t) { out.textContent = 'Elige si tu vuelo es nacional o internacional para calcular la hora.'; return; }
     var antes = t.value === 'Internacional' ? 3 : 2, m = (+p[0] * 60 + +p[1] - antes * 60 + 1440) % 1440, hh = Math.floor(m / 60);
     var previo = +p[0] * 60 + +p[1] < antes * 60 ? ' del día anterior' : '';
-    out.innerHTML = 'Conviene estar en el aeropuerto a las <b>' + (hh % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (hh < 12 ? ' a. m.' : ' p. m.') + '</b>' + previo + '. Súmale el tiempo de camino para elegir la hora de salida.';
+    out.innerHTML = 'Conviene estar en el aeropuerto a las <b>' + (hh % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (hh < 12 ? ' a. m.' : ' p. m.') + '</b>' + previo + (previo ? '. ' : ' ') + 'Súmale el tiempo de camino para elegir la hora de salida.';
   }
   form.addEventListener('input', pintar); form.addEventListener('change', pintar);
 })();
