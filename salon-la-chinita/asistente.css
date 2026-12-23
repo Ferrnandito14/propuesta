@@ -1,0 +1,38 @@
+/* Asistente de ejemplo. Los colores y letras de la marca van en las variables de abajo. */
+.as-boton,.as-caja{--as-boton:#141A47;--as-boton-txt:#F2F0FA;--as-borde:#5a5f94;--as-fondo:#0D1233;--as-txt:#F2F0FA;--as-suave:#B7B4CF;--as-cab:#070A24;--as-cab-txt:#F2F0FA;--as-el:#1C2358;--as-yo:#FF4FAE;--as-yo-txt:#070A24;--as-accion:#FF4FAE;--as-accion-txt:#070A24;--as-control:#8488bd;--as-campo:#141A47;--as-foco:#fff;--as-letra:"Inter",system-ui,sans-serif;--as-titulo:400 34px/1 "Alex Brush","Brush Script MT",cursive;--as-r:999px;--as-rc:24px;--as-rm:18px;--as-ri:999px}
+.as-boton{position:fixed;left:14px;bottom:16px;z-index:44;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid var(--as-borde);border-radius:var(--as-r);background:var(--as-boton);color:var(--as-boton-txt);font:600 16px/1 var(--as-letra);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.as-boton svg{flex:none}
+.as-abierto .as-boton{visibility:hidden}
+.as-caja{position:fixed;left:16px;bottom:16px;z-index:95;display:flex;flex-direction:column;width:384px;height:min(640px,calc(100vh - 32px));height:min(640px,calc(100dvh - 32px));background:var(--as-fondo);color:var(--as-txt);border:1px solid var(--as-borde);border-radius:var(--as-rc);overflow:hidden;font:400 16px/1.45 var(--as-letra);text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.32)}
+.as-caja[hidden],.as-chips[hidden]{display:none}
+.as-caja:focus{outline:none}
+.as-caja :focus-visible,.as-boton:focus-visible{outline:3px solid var(--as-foco);outline-offset:2px}
+.as-caja p,.as-caja dl,.as-caja dd{margin:0}
+.as-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 10px 12px 18px;background:var(--as-cab);color:var(--as-cab-txt);position:static}
+.as-cab :focus-visible{outline-color:currentColor}
+.as-nombre{font:var(--as-titulo);color:inherit}
+.as-sub{font-size:14px;color:inherit;line-height:1.3}
+.as-cerrar{min-height:44px;padding:0 12px;border:0;background:none;color:inherit;font:600 15px/1 var(--as-letra);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.as-log{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.as-log:focus-visible{outline-offset:-3px}
+.as-msj{max-width:88%;padding:10px 14px;border-radius:var(--as-rm);overflow-wrap:anywhere}
+.as-msj p+p{margin-top:6px}
+.as-el{background:var(--as-el);color:var(--as-txt)}
+.as-yo{align-self:flex-end;background:var(--as-yo);color:var(--as-yo-txt)}
+.as-resumen{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px!important;font-size:15px}
+.as-resumen dt{color:var(--as-suave)}
+.as-resumen dd{font-weight:600}
+.as-wa,.as-ir{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:var(--as-r);font-weight:600;line-height:1.25;text-decoration:none}
+.as-wa{background:var(--as-accion);color:var(--as-accion-txt)}
+.as-ir{border:1px solid var(--as-control);color:var(--as-txt)}
+.as-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0;max-height:178px;overflow-y:auto}
+.as-chip{min-height:44px;padding:6px 14px;border:1px solid var(--as-control);border-radius:var(--as-r);background:transparent;color:var(--as-txt);font:500 15px/1.2 var(--as-letra);cursor:pointer}
+.as-form{display:flex;gap:8px;padding:10px 16px 6px;margin:0;background:none;border:0}
+.as-campo{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid var(--as-control);border-radius:var(--as-ri);background:var(--as-campo);color:var(--as-txt);font:400 16px/1.2 var(--as-letra)}
+.as-campo::placeholder{color:var(--as-suave);opacity:1}
+.as-enviar{min-height:48px;padding:0 16px;border:0;border-radius:var(--as-ri);background:var(--as-accion);color:var(--as-accion-txt);font:600 16px/1 var(--as-letra);cursor:pointer}
+.as-pie{padding:0 16px 10px;font-size:13px;line-height:1.35;color:var(--as-suave)}
+.as-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(hover:hover){.as-chip:hover,.as-ir:hover{background:var(--as-el)}}
+@media(max-width:599px){.as-caja{inset:0;width:auto;height:100vh;height:100dvh;border:0;border-radius:0}.as-pie{padding-bottom:calc(10px + env(safe-area-inset-bottom))}.as-abierto body{overflow:hidden}}
+@media print{.as-boton,.as-caja{display:none}}
