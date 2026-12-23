@@ -90,6 +90,14 @@
     var out=$('#calElegida');out.innerHTML='';
     out.appendChild(document.createTextNode('Elegiste el '+largo(deIso(elegida))+'. '));
     var a=document.createElement('a');a.href='#cotizar';a.textContent='Seguir con la cotización';out.appendChild(a);
+    /* Compartir la fecha con la familia o guardarla en el teléfono */
+    var ac=document.createElement('span');ac.className='cal-acciones';
+    var c=document.createElement('a');c.target='_blank';c.rel='noopener';c.textContent='Consultarla con la familia';
+    c.href='https://wa.me/?text='+encodeURIComponent('¿Qué les parece el '+largo(deIso(elegida))+' para la fiesta en el Salón La Chinita? Miren el salón aquí: '+location.href.split('#')[0]);
+    var g=document.createElement('a'),d2=deIso(elegida);d2.setDate(d2.getDate()+1);
+    g.textContent='Guardar en mi calendario';g.download='fiesta-la-chinita.ics';
+    g.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//La Chinita//Fecha//ES','BEGIN:VEVENT','UID:'+elegida+'@la-chinita','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+elegida.replace(/-/g,''),'DTEND;VALUE=DATE:'+iso(d2).replace(/-/g,''),'SUMMARY:Posible fecha de la fiesta, Salón La Chinita','DESCRIPTION:Falta confirmarla con el salón.','END:VEVENT','END:VCALENDAR'].join('\r\n'));
+    ac.appendChild(c);ac.appendChild(g);out.appendChild(ac);
   });
   $('#calPrev').addEventListener('click',function(){if(mes>0){mes--;pintarCal();}});
   $('#calSig').addEventListener('click',function(){if(mes<11){mes++;pintarCal();}});
