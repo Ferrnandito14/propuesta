@@ -119,3 +119,15 @@
     });
   });
 })();
+
+/* Primera visita: arma el aviso para la iglesia */
+(function () {
+  var f = document.getElementById('visita'); if (!f) return;
+  f.hidden = false;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = Math.max(1, parseInt(f.n.value, 10) || 1), h = f.querySelector('[name=hora]:checked').value;
+    window.open('https://wa.me/?text=' + encodeURIComponent('Hola, es mi primera vez en Visión al Mundo. Quiero ir este domingo al servicio de las ' + h + '. ' +
+      (n === 1 ? 'Voy por mi cuenta' : 'Vamos ' + n + ' personas') + (f.ninos.checked ? ', con niños. ¿Dónde los recibe VAMI?' : '.')), '_blank', 'noopener');
+  });
+})();

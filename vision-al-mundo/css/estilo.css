@@ -301,3 +301,19 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:14px;co
 .hero-dom>*{position:relative}
 .destello{position:absolute;top:14px;right:16px;width:46px;height:46px;color:#3BB4EE}
 @media (max-width:260px){.ficha{padding:12px;gap:10px}.fecha{max-width:100%}}
+
+/* Primera visita */
+.visita{margin-top:28px;padding:22px;background:#fff;border-top:5px solid var(--sol-claro);color:var(--tinta)}
+.visita[hidden]{display:none}
+.visita h3{margin:0 0 4px}.visita p{margin:0 0 14px}
+.visita fieldset{border:0;padding:0;margin:0 0 14px}.visita legend{font-weight:600;padding:0;margin-bottom:8px}
+.visita-h{display:flex;flex-wrap:wrap;gap:8px}.visita-h label{position:relative;cursor:pointer}
+.visita-h input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.visita-h span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--gris);font-weight:600}
+.visita-h input:checked+span{background:var(--sol-claro);border-color:var(--tinta)}
+.visita-h input:focus-visible+span{outline:3px solid var(--azul);outline-offset:2px}
+.visita-f{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;margin-bottom:16px}
+.visita-f label{font-weight:600;display:grid;gap:6px}
+.visita-f input[type=number]{width:110px;min-height:46px;padding:0 12px;font:inherit;border:1px solid var(--gris)}
+.visita-f .visita-c{display:flex;gap:10px;align-items:center;min-height:46px}.visita-c input{width:22px;height:22px;accent-color:var(--azul)}
+.ig-logo{max-width:320px;margin:0 auto}.ig-logo img{width:100%;height:auto;display:block}
