@@ -18,7 +18,6 @@ Todas las fotos son de Mueblería Bepra, tomadas de su Instagram público @bepra
 | f/cocina-detalle.webp | Mesón de cocina claro con luz | https://www.instagram.com/reel/DgOYfBQTMEk/ | 27/11/2026 |
 | f/comedor-base-estriada.webp | Mesa de comedor con base de madera estriada, copas servidas y sillas tapizadas en claro | https://www.instagram.com/p/DhGBlkhpUFo/ | 18/12/2026 |
 | f/comedor-silla.webp | Silla de madera con respaldo ovalado y asiento tapizado en claro, junto a la mesa | https://www.instagram.com/p/DhGBlkhpUFo/ | 18/12/2026 |
-| f/comedor-copas.webp | Detalle de la mesa de madera servida con platos, individuales y copas | https://www.instagram.com/p/DhGBlkhpUFo/ | 18/12/2026 |
 | f/silla-respaldo-alto.webp | Silla tapizada en blanco con respaldo alto y remate dorado | https://www.instagram.com/p/DhLjNf5kfsu/ | 20/12/2026 |
 | f/og.jpg | Tarjeta para redes con la foto del juego de cuarto | https://www.instagram.com/p/DQo6HX6DYUH/ | 04/11/2025 |
 
