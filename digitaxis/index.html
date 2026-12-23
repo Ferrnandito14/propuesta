@@ -13,21 +13,21 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Digitaxis: traslados 24/7 en Caracas y a Maiquetía. Dos conductores cargan maletas en un vehículo.">
+<meta property="og:image:alt" content="Digitaxis: Traslados Ejecutivos 24/7, Caracas ⇆ Aeropuerto. Dos conductores cargan maletas en un vehículo.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TaxiService", "name": "Digitaxis", "description": "Traslados 24/7 en la Gran Caracas y a los aeropuertos de Maiquetía y Valencia: ejecutivos, corporativos, VIP y con mascota.", "areaServed": "Caracas, Venezuela", "url": "https://ferrnandito14.github.io/propuesta/digitaxis/", "image": "https://ferrnandito14.github.io/propuesta/digitaxis/f/og.jpg"}</script>
 <!-- compartir:fin -->
-<title>Digitaxis | Traslados 24/7 en Caracas y a Maiquetía</title>
+<title>Digitaxis | Traslados Ejecutivos 24/7, Caracas ⇆ Aeropuerto</title>
 <meta name="description" content="Traslados 24/7 en la Gran Caracas y a los aeropuertos de Maiquetía y Valencia. Elige fecha, hora y vehículo, y la reserva llega completa por WhatsApp.">
 <!-- cabecera:inicio -->
-<meta property="og:title" content="Digitaxis | Traslados 24/7 en Caracas y a Maiquetía">
+<meta property="og:title" content="Digitaxis | Traslados Ejecutivos 24/7, Caracas ⇆ Aeropuerto">
 <meta property="og:description" content="Traslados 24/7 en Caracas y al Aeropuerto de Maiquetía. Elige fecha, hora y vehículo, y la reserva llega completa por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_VE">
 <meta property="og:site_name" content="Propuesta de diseño para Digitaxis">
 <meta name="theme-color" content="#0E0E0E">
 <link rel="icon" href="f/logo.webp" type="image/webp">
-<link rel="preload" href="fuentes/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/montserrat-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- cabecera:fin -->
 <!--
@@ -41,11 +41,13 @@ Módulo de reserva: reserva.js y reserva.css (reutilizables en otras propuestas)
 -->
 <link rel="stylesheet" href="reserva.css">
 <style>
-/* Fuentes alojadas en la carpeta (Barlow y Barlow Condensed, licencia SIL OFL 1.1), subconjunto latino */
+/* Fuentes alojadas en la carpeta (licencia SIL OFL 1.1, ver fuentes/OFL-*.txt), subconjunto latino. Barlow solo para el texto corrido. */
 @font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/barlow-400.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/barlow-500.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/barlow-600.woff2) format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-display:swap;src:url(fuentes/barlow-condensed-800-italic.woff2) format('woff2')}
+/* Montserrat (OFL 1.1, ver fuentes/OFL-Montserrat.txt): la más parecida a la rotulación de sus piezas */
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fuentes/montserrat-variable.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:800;font-display:swap;src:url(fuentes/montserrat-800-italic.woff2) format('woff2')}
 /*
 Dirección: dominante Wise (Refero): una letra de display pesada solo para lo grande, interlineado apretado, un acento por sección, botones en pastilla, plano sin sombras.
 Secundaria Brex (Refero): el naranja se reserva para la acción principal de cada zona; bordes de 1 px en vez de sombras.
@@ -54,7 +56,7 @@ Marca: negro y naranja del logo DT; el amarillo solo dentro del boleto. Gesto pr
 :root{
   --negro:#0E0E0E;--blanco:#FFFFFF;--papel:#F6F4F0;--tinta:#151515;--gris:#5A5A5A;--gris-claro:#BDBDBD;
   --naranja:#FF6A00;--naranja-osc:#A84300;--amarillo:#FFB400;--linea:#E2DED7;--linea-osc:#2E2E2E;
-  --display:'Barlow Condensed',sans-serif;
+  --display:'Montserrat',sans-serif;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -74,8 +76,8 @@ section{padding:64px 0}
 .oscuro{background:var(--negro);color:var(--blanco)}
 
 /* Tipografía: display pesada solo para titulares */
-.display{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
-h2.display{font-size:clamp(38px,6vw,64px);margin-bottom:14px}
+.display{font-family:var(--display);font-weight:900;line-height:1;letter-spacing:-.025em}
+h2.display{font-size:clamp(32px,5vw,54px);margin-bottom:14px}
 .bajada{font-size:19px;color:var(--gris);max-width:44ch;margin-bottom:28px}
 .oscuro .bajada{color:var(--gris-claro)}
 
@@ -101,8 +103,8 @@ h2.display{font-size:clamp(38px,6vw,64px);margin-bottom:14px}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo img{width:36px;height:36px;border-radius:9px}
-.marca{font-weight:600;letter-spacing:-.01em;font-size:23px}
-.marca b{font-weight:600;color:var(--naranja)}
+.marca{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:22px;padding-left:12px;border-left:1.5px solid #5A5A5A}
+.marca b{font-weight:800;color:var(--naranja)}
 .menu{display:none;gap:22px;list-style:none;padding:0;font-size:16px}
 .menu a{text-decoration:none;color:#D9D9D9;display:inline-block;padding:10px 2px}
 @media(hover:hover){.menu a:hover{color:var(--blanco)}}
@@ -112,8 +114,11 @@ h2.display{font-size:clamp(38px,6vw,64px);margin-bottom:14px}
 /* Portada */
 .portada{padding:0}
 .portada .wrap{display:grid;gap:28px;padding-top:32px;padding-bottom:0}
-@media(min-width:900px){.portada .wrap{grid-template-columns:1.1fr .9fr;align-items:end;gap:48px;padding-top:80px;padding-bottom:80px}}
-.portada h1{font-size:clamp(44px,9vw,100px)}
+@media(min-width:900px){.portada .wrap{grid-template-columns:1.25fr .75fr;align-items:end;gap:48px;padding-top:80px;padding-bottom:80px}}
+.portada .wrap>*{min-width:0}
+.portada h1{font-size:clamp(30px,8.2vw,66px)}
+.portada h1 .linea2{display:flex;flex-wrap:wrap;align-items:center;gap:0 .25em;color:var(--naranja);margin-top:.08em}
+.flecha{width:1.05em;height:auto;flex:none}
 .portada h1 span{color:var(--naranja)}
 .lema{font-size:20px;color:#D4D4D4;max-width:30ch;margin-top:18px}
 .datos{list-style:none;padding:0;margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--gris-claro);font-size:15.5px}
@@ -124,34 +129,43 @@ h2.display{font-size:clamp(38px,6vw,64px);margin-bottom:14px}
 @media(min-width:900px){.foto-portada{margin:0;border-radius:16px}}
 .credito-foto{font-size:12.5px;color:#9A9A9A;margin-top:8px}
 
-/* Promoción: el boleto */
+/* Promoción: el sistema de su pieza de fin de año (pastilla, flecha doble, boleto con puntos y muescas) */
 .promo{background:var(--blanco)}
 .promo-caja{display:grid;gap:32px}
 @media(min-width:900px){.promo-caja{grid-template-columns:1fr 1fr;align-items:center;gap:64px}}
-.promo-cab{display:flex;align-items:center;gap:16px;margin-bottom:6px}
-.promo-cab img{width:clamp(64px,12vw,96px);height:auto;border-radius:50%;flex:none}
-.promo-cab h2{margin:0}
-.ruta{display:flex;align-items:center;gap:10px;font-weight:600;font-size:clamp(23px,4.4vw,40px);letter-spacing:-.02em;margin:2px 0 14px;white-space:nowrap}
-.r-linea{width:clamp(40px,10vw,120px);height:auto;color:#B8AC9E;flex:none}
+.promo-caja>*{min-width:0}
+.promo-cab{display:flex;align-items:center;flex-wrap:wrap;gap:12px 14px;margin-bottom:14px}
+.promo-cab img{width:clamp(56px,10vw,80px);height:auto;border-radius:50%;flex:none}
+@media(min-width:900px){.promo-cab{flex-wrap:nowrap}.promo-cab img{width:60px}}
+.pastilla{font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(16px,1.9vw,20px);text-transform:uppercase;background:var(--naranja);color:#111;border-radius:12px;padding:6px 14px;line-height:1.15;letter-spacing:-.01em}
+.r-linea{width:clamp(44px,6vw,72px);height:auto;color:#B8AC9E;flex:none}
 .r-avion{transform-box:view-box}
 .vuela .r-avion{animation:r-vuelo .3s ease-out both}
 @keyframes r-vuelo{from{transform:translateX(-96px);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.vuela .r-avion{animation:none}}
+.ruta{display:flex;flex-wrap:wrap;align-items:center;gap:0 .25em;font-family:var(--display);font-weight:900;font-size:clamp(28px,4vw,44px);letter-spacing:-.025em;line-height:1.05}
+.ruta .flecha{color:var(--naranja);width:1em}
+.ruta-sub{font-weight:600;font-size:clamp(17px,2vw,21px);margin:6px 0 16px}
 .incluye{color:var(--gris);max-width:46ch}
-.boleto{display:grid;grid-template-columns:1fr 1fr;background:var(--naranja);color:#111;border-radius:16px;overflow:hidden}
-.tramo{padding:20px 18px}
-.tramo+.tramo:not(.ancho){border-left:2px dashed rgba(17,17,17,.45)}
-.tramo.ancho{grid-column:1/-1;border-top:2px dashed rgba(17,17,17,.45)}
-.tramo p{font-weight:600}
-.monto{font-weight:600;font-size:clamp(44px,8vw,66px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.monto small{font-size:.3em;margin-right:6px;font-weight:500;letter-spacing:0}
-.pie-boleto{grid-column:1/-1;background:#111;color:var(--amarillo);font-weight:600;font-size:14.5px;text-align:center;padding:10px 12px}
+.boleto{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--naranja);color:#111;border-radius:16px}
+.boleto:before,.boleto:after{content:"";position:absolute;top:calc(50% - 30px);width:24px;height:24px;border-radius:50%;background:var(--blanco)}
+.boleto:before{left:-12px}.boleto:after{right:-12px}
+.tramo{padding:20px 22px}
+.tramo+.tramo:not(.ancho){border-left:4px dotted rgba(255,255,255,.9)}
+.tramo.ancho{grid-column:1/-1;border-top:4px dotted rgba(255,255,255,.9)}
+.tramo p{font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tramo p small{font-weight:500;font-size:14px}
+.auto{width:30px;height:auto;flex:none;color:#111}
+.tramo .monto{display:block;font-family:var(--display);font-weight:900;font-size:clamp(46px,8vw,72px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:4px}
+@media(max-width:420px){.boleto{grid-template-columns:1fr}.tramo+.tramo:not(.ancho){border-left:0;border-top:4px dotted rgba(255,255,255,.9)}.boleto:before,.boleto:after{top:calc(33% - 12px)}}
+.pie-boleto{grid-column:1/-1;background:#111;color:var(--amarillo);font-weight:600;font-size:14.5px;text-align:center;padding:10px 12px;border-radius:0 0 16px 16px}
+.orbita{display:block;width:min(420px,72%);height:auto;margin:0 0 -6px -4px}
 
 /* Reserva */
 #reservar{background:var(--papel)}
 .reserva{display:grid;gap:36px}
 @media(min-width:960px){.reserva{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:64px;align-items:start}}
-.paso-t{display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-style:italic;font-weight:800;font-size:24px;text-transform:uppercase;line-height:1;margin:30px 0 14px}
+.paso-t{display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-weight:800;font-size:21px;line-height:1.1;letter-spacing:-.01em;margin:30px 0 14px}
 .paso-t:first-child{margin-top:0}
 .paso-t i{font-style:normal;color:var(--naranja-osc)}
 .extra{margin-top:24px;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
@@ -199,7 +213,7 @@ h2.display{font-size:clamp(38px,6vw,64px);margin-bottom:14px}
 .vehiculos{display:grid;gap:28px}
 @media(min-width:760px){.vehiculos{grid-template-columns:repeat(3,1fr);gap:24px}}
 .vehiculo img{width:100%;aspect-ratio:950/340;object-fit:cover;border-radius:12px;background:#ddd}
-.vehiculo h3{font-family:var(--display);font-style:italic;font-weight:800;font-size:30px;text-transform:uppercase;line-height:1;margin-top:14px}
+.vehiculo h3{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:-.02em;line-height:1.1;margin-top:14px}
 .vehiculo p{color:var(--gris);margin-top:4px}
 .vehiculo .desde{color:var(--tinta);font-weight:600}
 
@@ -208,7 +222,7 @@ h2.display{font-size:clamp(38px,6vw,64px);margin-bottom:14px}
 .servicios{display:grid;gap:0 40px}
 @media(min-width:760px){.servicios{grid-template-columns:1fr 1fr}}
 .serv{border-top:1px solid var(--linea);padding:20px 0;display:flex;flex-direction:column;gap:4px}
-.serv h3{font-size:21px;font-weight:600}
+.serv h3{font-family:var(--display);font-size:20px;font-weight:800;letter-spacing:-.01em}
 .serv p{color:var(--gris)}
 .serv a{font-weight:600;color:var(--naranja-osc);margin-top:4px;align-self:flex-start;padding:4px 0}
 
@@ -226,7 +240,7 @@ h2.display{font-size:clamp(38px,6vw,64px);margin-bottom:14px}
 /* Mascotas: banda sin foto */
 .mascotas .wrap{display:grid;gap:18px;align-items:center}
 @media(min-width:860px){.mascotas .wrap{grid-template-columns:1fr 1fr;gap:56px}}
-.mascotas h2.pet{font-size:clamp(56px,11vw,120px);color:var(--naranja-osc);margin:0}
+.mascotas h2.pet{font-size:clamp(48px,9vw,104px);color:var(--naranja-osc);margin:0}
 .mascotas p{color:var(--gris);max-width:44ch}
 
 /* Preguntas */
@@ -258,7 +272,7 @@ footer a{color:var(--blanco)}
 </head>
 <body>
 <a class="franja" href="#promocion" data-promo-si>
-  <span class="wrap"><span class="largo">Promoción de fin de año entre Caracas y Maiquetía: sedán desde 30&nbsp;$, camioneta desde 35&nbsp;$ y van desde 50&nbsp;$, <span data-promo-hasta>hasta el 10 de enero</span>.</span><span class="corto">Maiquetía desde 30&nbsp;$, <span data-promo-hasta-corto>hasta el 10/01</span></span><span class="ir">Ver</span></span>
+  <span class="wrap"><span class="largo">Promoción de fin de año entre Caracas y Maiquetía: sedán desde $30, camioneta desde $35 y van desde $50, <span data-promo-hasta>hasta el 10 de enero</span>.</span><span class="corto">Maiquetía desde $30, <span data-promo-hasta-corto>hasta el 10/01</span></span><span class="ir">Ver</span></span>
 </a>
 
 <header class="top">
@@ -279,7 +293,8 @@ footer a{color:var(--blanco)}
 <section class="portada oscuro" id="inicio" aria-labelledby="t-inicio">
   <div class="wrap">
     <div>
-      <h1 class="display" id="t-inicio">Traslados 24/7 en Caracas y a Maiquetía</h1>
+      <svg class="orbita" viewBox="0 0 600 70" aria-hidden="true"><path d="M8 58C150 6 420-6 592 26C430 8 190 18 8 58Z" fill="#FF6A00"/></svg>
+      <h1 class="display" id="t-inicio">Traslados Ejecutivos 24/7 <span class="linea2"><span>Caracas</span><span class="sr"> ida y vuelta al </span><svg class="flecha" viewBox="0 0 64 24" aria-hidden="true"><path d="M3 12h58M14 3 3 12l11 9M50 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aeropuerto</span></span></h1>
       <p class="lema">Elige fecha, hora y vehículo. Tu reserva llega completa por WhatsApp.</p>
       <div class="acciones">
         <a class="btn btn-naranja" href="#reservar">Reservar un traslado</a>
@@ -287,10 +302,9 @@ footer a{color:var(--blanco)}
         <a class="btn btn-linea" href="#tarifas" data-promo-no hidden>Ver tarifas</a>
       </div>
       <ul class="datos" aria-label="En resumen">
-        <li>24 horas, todos los días</li>
         <li>Maiquetía y Valencia</li>
-        <li>Corporativo y VIP</li>
-        <li>Pet friendly</li>
+        <li>Viajes Corporativos &amp; VIP</li>
+        <li>Pet Friendly</li>
       </ul>
     </div>
     <div>
@@ -303,15 +317,16 @@ footer a{color:var(--blanco)}
 <section class="promo" id="promocion" aria-labelledby="t-promo" data-promo-si>
   <div class="wrap promo-caja">
     <div>
-      <div class="promo-cab"><img src="f/logo-navidad.webp" alt="Logo de Digitaxis con gorro navideño, de su perfil de Instagram" width="120" height="120" loading="lazy"><h2 class="display" id="t-promo">Promoción de fin de año</h2></div>
-      <p class="ruta" aria-label="Caracas y Maiquetía, ida y vuelta"><span>Caracas</span><svg class="r-linea" viewBox="0 0 132 28" aria-hidden="true"><line x1="4" y1="14" x2="100" y2="14" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/><g class="r-avion"><g transform="translate(104 2) rotate(90 12 12)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#FF6A00"/></g></g></svg><span>Maiquetía</span></p>
-      <p class="incluye">Traslados privados desde y hacia el aeropuerto. Incluye conductores profesionales, asistencia con el equipaje, atención personalizada, servicio 24/7 y reservas anticipadas.</p>
+      <div class="promo-cab"><img src="f/logo-navidad.webp" alt="Logo de Digitaxis con gorro navideño, de su perfil de Instagram" width="120" height="120" loading="lazy"><h2 class="pastilla" id="t-promo">¡Promoción fin de año 2026!</h2><svg class="r-linea" viewBox="0 0 132 28" aria-hidden="true"><line x1="4" y1="14" x2="100" y2="14" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/><g class="r-avion"><g transform="translate(104 2) rotate(90 12 12)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#FF6A00"/></g></g></svg></div>
+      <p class="ruta" aria-label="Caracas y Maiquetía, ida y vuelta"><span>Caracas</span><svg class="flecha" viewBox="0 0 64 24" aria-hidden="true"><path d="M3 12h58M14 3 3 12l11 9M50 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Maiquetía</span></p>
+      <p class="ruta-sub">Traslados desde y hacia el aeropuerto</p>
+      <p class="incluye">Esta Navidad, viaja seguro y ahorra con Digitaxis. Incluye conductores profesionales, asistencia con el equipaje, atención personalizada, servicio 24/7 y reservas anticipadas.</p>
       <div class="acciones"><a class="btn btn-naranja" href="#reservar">Reservar con la promoción</a></div>
     </div>
     <div class="boleto">
-      <div class="tramo"><p>Sedán</p><p class="monto"><small>desde</small>30 $</p></div>
-      <div class="tramo"><p>Camioneta</p><p class="monto"><small>desde</small>35 $</p></div>
-      <div class="tramo ancho"><p>Van para grupos</p><p class="monto"><small>desde</small>50 $</p></div>
+      <div class="tramo"><p><svg class="auto" viewBox="0 0 40 22" aria-hidden="true"><path d="M5 15V11l4-6h20l5 6h2a2 2 0 0 1 2 2v2H5z" fill="currentColor"/><circle cx="12" cy="16" r="3.4" fill="currentColor" stroke="#FF6A00" stroke-width="1.6"/><circle cx="29" cy="16" r="3.4" fill="currentColor" stroke="#FF6A00" stroke-width="1.6"/><path d="M11 10.5l2.6-4h6.4v4zM22 10.5v-4h5.6l3.2 4z" fill="#FF6A00"/></svg> Sedán <small>desde</small></p><p class="monto">$30</p></div>
+      <div class="tramo"><p><svg class="auto" viewBox="0 0 40 22" aria-hidden="true"><path d="M5 15V11l4-6h20l5 6h2a2 2 0 0 1 2 2v2H5z" fill="currentColor"/><circle cx="12" cy="16" r="3.4" fill="currentColor" stroke="#FF6A00" stroke-width="1.6"/><circle cx="29" cy="16" r="3.4" fill="currentColor" stroke="#FF6A00" stroke-width="1.6"/><path d="M11 10.5l2.6-4h6.4v4zM22 10.5v-4h5.6l3.2 4z" fill="#FF6A00"/></svg> Camioneta <small>desde</small></p><p class="monto">$35</p></div>
+      <div class="tramo ancho"><p><svg class="auto" viewBox="0 0 40 22" aria-hidden="true"><path d="M5 15V11l4-6h20l5 6h2a2 2 0 0 1 2 2v2H5z" fill="currentColor"/><circle cx="12" cy="16" r="3.4" fill="currentColor" stroke="#FF6A00" stroke-width="1.6"/><circle cx="29" cy="16" r="3.4" fill="currentColor" stroke="#FF6A00" stroke-width="1.6"/><path d="M11 10.5l2.6-4h6.4v4zM22 10.5v-4h5.6l3.2 4z" fill="#FF6A00"/></svg> Van para grupos <small>desde</small></p><p class="monto">$50</p></div>
       <p class="pie-boleto"><span data-promo-estado>Vigente</span> · <span data-promo-quedan>del 10 de diciembre de 2026 al 10 de enero de 2027</span></p>
     </div>
   </div>
@@ -367,9 +382,9 @@ footer a{color:var(--blanco)}
         <fieldset data-campo data-etiqueta="Vehículo" data-requerido data-error="Elige un vehículo.">
           <legend class="sr">Vehículo</legend>
           <div class="rwa-opciones">
-            <label><input type="radio" name="vehiculo" value="Sedán"><span>Sedán<small><span data-promo-si>Maiquetía desde 30&nbsp;$</span><span data-promo-no hidden>Ciudad y aeropuerto</span></small></span></label>
-            <label><input type="radio" name="vehiculo" value="Camioneta"><span>Camioneta<small><span data-promo-si>Maiquetía desde 35&nbsp;$</span><span data-promo-no hidden>Más espacio</span></small></span></label>
-            <label><input type="radio" name="vehiculo" value="Van"><span>Van<small><span data-promo-si>Grupos, desde 50&nbsp;$</span><span data-promo-no hidden>Para grupos</span></small></span></label>
+            <label><input type="radio" name="vehiculo" value="Sedán"><span>Sedán<small><span data-promo-si>Maiquetía desde $30</span><span data-promo-no hidden>Ciudad y aeropuerto</span></small></span></label>
+            <label><input type="radio" name="vehiculo" value="Camioneta"><span>Camioneta<small><span data-promo-si>Maiquetía desde $35</span><span data-promo-no hidden>Más espacio</span></small></span></label>
+            <label><input type="radio" name="vehiculo" value="Van"><span>Van<small><span data-promo-si>Grupos, desde $50</span><span data-promo-no hidden>Para grupos</span></small></span></label>
           </div>
         </fieldset>
         <div data-campo data-etiqueta="Pasajeros" data-requerido data-error="Indica cuántas personas viajan." data-unidad="persona|personas">
@@ -443,7 +458,7 @@ footer a{color:var(--blanco)}
       <table class="tabla">
         <thead><tr><th scope="col">Recorrido</th><th scope="col">Sedán</th><th scope="col">Camioneta</th><th scope="col">Van</th></tr></thead>
         <tbody>
-          <tr><td>Caracas y Aeropuerto de Maiquetía<small>Ida o vuelta</small></td><td data-label="Sedán">Desde 30&nbsp;$</td><td data-label="Camioneta">Desde 35&nbsp;$</td><td data-label="Van">Desde 50&nbsp;$</td></tr>
+          <tr><td>Caracas y Aeropuerto de Maiquetía<small>Ida o vuelta</small></td><td data-label="Sedán">Desde $30</td><td data-label="Camioneta">Desde $35</td><td data-label="Van">Desde $50</td></tr>
         </tbody>
       </table>
       <h3 class="rutas-t">Se cotizan por WhatsApp</h3>
@@ -466,15 +481,15 @@ footer a{color:var(--blanco)}
     <div class="vehiculos">
       <article class="vehiculo">
         <img src="f/sedan.webp" alt="Sedán plateado de Digitaxis" width="950" height="340" loading="lazy">
-        <h3>Sedán</h3><p>Para la ciudad y el aeropuerto.</p><p class="desde"><span data-promo-si>A Maiquetía desde 30&nbsp;$ hasta el 10/01</span></p>
+        <h3>Sedán</h3><p>Para la ciudad y el aeropuerto.</p><p class="desde"><span data-promo-si>A Maiquetía desde $30 hasta el 10/01</span></p>
       </article>
       <article class="vehiculo">
         <img src="f/camioneta.webp" alt="Camioneta plateada de Digitaxis" width="950" height="340" loading="lazy">
-        <h3>Camioneta</h3><p>Más espacio para pasajeros y equipaje.</p><p class="desde"><span data-promo-si>A Maiquetía desde 35&nbsp;$ hasta el 10/01</span></p>
+        <h3>Camioneta</h3><p>Más espacio para pasajeros y equipaje.</p><p class="desde"><span data-promo-si>A Maiquetía desde $35 hasta el 10/01</span></p>
       </article>
       <article class="vehiculo">
         <img src="f/van.webp" alt="Van plateada de Digitaxis" width="950" height="340" loading="lazy">
-        <h3>Van</h3><p>Para viajes en grupo.</p><p class="desde"><span data-promo-si>A Maiquetía desde 50&nbsp;$ hasta el 10/01</span></p>
+        <h3>Van</h3><p>Para viajes en grupo.</p><p class="desde"><span data-promo-si>A Maiquetía desde $50 hasta el 10/01</span></p>
       </article>
     </div>
   </div>
@@ -497,8 +512,8 @@ footer a{color:var(--blanco)}
   <div class="corp-caja">
     <figure class="corp-foto"><img src="f/uniforme.webp" alt="Conductor de Digitaxis de espaldas, con el uniforme de la marca" width="1200" height="675" loading="lazy"></figure>
     <div class="corp-texto">
-      <h2 class="display" id="t-corp">Para empresas</h2>
-      <p class="bajada">Movilidad corporativa diseñada para tu empresa. La cotización se pide con el formulario y Digitaxis responde por WhatsApp.</p>
+      <h2 class="display" id="t-corp">Viajes Corporativos &amp; VIP</h2>
+      <p class="bajada">Movilidad corporativa diseñada para tu empresa, y traslados ejecutivos. La cotización se pide con el formulario y Digitaxis responde por WhatsApp.</p>
       <ul class="lista">
         <li>Conductores identificados y vehículos verificados</li>
         <li>Planificación por itinerario</li>
@@ -513,7 +528,7 @@ footer a{color:var(--blanco)}
 
 <section class="mascotas" id="mascotas" aria-labelledby="t-mascotas">
   <div class="wrap">
-    <h2 class="display pet" id="t-mascotas">Pet friendly</h2>
+    <h2 class="display pet" id="t-mascotas">Pet Friendly</h2>
     <div>
       <p>Tu mascota viaja contigo. Al reservar, marca «Sí» en mascota y cuéntanos qué animal es, su tamaño y si va en transportadora.</p>
       <div class="acciones"><a class="btn btn-linea" href="#reservar" data-reserva="mascota=Sí">Reservar con mascota</a></div>
@@ -538,7 +553,7 @@ footer a{color:var(--blanco)}
 <footer class="oscuro">
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="Digitaxis, inicio"><img src="f/logo.webp" alt="" width="36" height="36"><span class="marca">Digi<b>taxis</b></span></a>
-    <p>Traslados 24/7 en la Gran Caracas y a los aeropuertos de Maiquetía y Valencia. Instagram: <a href="https://www.instagram.com/digitaxis/" rel="noopener">@digitaxis</a></p>
+    <p>Traslados 24/7 en la Gran Caracas y a los aeropuertos de Maiquetía y Valencia. <a href="https://www.instagram.com/digitaxis/" rel="noopener">@digitaxis</a> · #TuTaxiDigital</p>
     <p>Logo, logo de temporada y fotos: Digitaxis, de su perfil y sus publicaciones públicas en Instagram.</p>
     <p class="aviso-prop">Propuesta de diseño de Fernando Romero, preparada con información y fotos públicas del negocio. No es el sitio oficial.</p>
     <p class="nota-prop">En esta propuesta, el botón de WhatsApp te deja elegir a quién enviar el mensaje; con el número de Digitaxis llegaría directo. Por confirmar con Digitaxis: tarifas regulares de cada ruta, modelos y capacidad de cada vehículo, tiempo de espera si el vuelo se retrasa, qué incluyen VIP y el servicio express, facturación a empresas y condiciones para mascotas.</p>
@@ -596,7 +611,7 @@ ReservaWA.iniciar({
 /* El avión de la promoción recorre la ruta una sola vez, al entrar en pantalla.
    Sin JavaScript o con «reducir movimiento», el avión ya está en su sitio. */
 (function () {
-  var r = document.querySelector('.ruta');
+  var r = document.querySelector('.promo-cab');
   if (!r || !('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) {
     if (es[0].isIntersecting) { r.classList.add('vuela'); io.disconnect(); }

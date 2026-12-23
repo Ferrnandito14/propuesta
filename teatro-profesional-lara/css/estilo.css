@@ -1,8 +1,9 @@
 /* Teatro Profesional de Lara. Ronda de diseño del 22/12/2026.
    Papel y tinta como su logo grabado; el escenario oscuro (madera, ámbar y rojo del afiche de «Sin Paz») solo para la cartelera.
-   Referencias de Refero: Midday (papel, tinta, bordes del color del fondo) y Cursor (ámbar y carmesí solo como acentos). */
-@font-face{font-family:"Serif TPL";src:url(../fuentes/notoserifdisplay-cond-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Figtree";src:url(../fuentes/figtree-wght.woff2) format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+   Letras como su logo: Roboto Serif muy condensada para el nombre y los títulos, Jost (tipo Futura) para el texto.
+   Papel con manchas tomado del fondo de su logo; borde de telón rojo como en el afiche de «TOC TOC». */
+@font-face{font-family:"Serif TPL";src:url(../fuentes/robotoserif-cond-600.woff2) format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Jost";src:url(../fuentes/jost-wght.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 :root{
   --papel:#ebe7df;
   --papel-2:#e2ddd2;
@@ -17,13 +18,13 @@
   --crema:#f3e4cc;
   --crema-2:#cdb393;
   --titulo:"Serif TPL","Times New Roman",serif;
-  --cuerpo:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cuerpo:"Jost","Futura",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ancho:1160px;
   --ease-out:cubic-bezier(0.23,1,0.32,1);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
-body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 var(--cuerpo)}
+body{margin:0;background:var(--papel) url(../f/papel.webp) repeat top center;color:var(--tinta);font:400 17px/1.6 var(--cuerpo)}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--rojo);text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{color:var(--rojo-2)}
@@ -230,3 +231,12 @@ html:not(.js) #form-reserva{display:none}
 .cantidad{display:flex;align-items:center;gap:8px}
 .cantidad button{width:48px;height:48px;border:1px solid var(--tinta-2);background:#f7f4ee;color:var(--tinta);font:700 1.3rem var(--cuerpo);cursor:pointer}
 .cantidad input{width:80px;text-align:center;font-weight:700}
+
+/* Identidad de marca (23/12/2026) */
+body{font-size:17.5px}
+.portada{background:transparent}
+.lema{font-family:var(--cuerpo);font-size:clamp(1.25rem,2.6vw,1.6rem);color:var(--tinta);margin-bottom:.3em;letter-spacing:.01em}
+.lema-2{font-size:1.1rem;color:var(--tinta-2);max-width:30em}
+.escenario{position:relative;border-top:18px solid transparent;border-image:repeating-linear-gradient(90deg,#7e1013 0 10px,#a3161a 10px 22px,#8e1114 22px 30px) 18}
+.frase-marca{font:600 clamp(1.3rem,3vw,1.7rem)/1.2 var(--titulo);color:var(--crema);margin:-.2em 0 .6em}
+.reserva-ej,.escuela-sec,.publico{background:transparent}
