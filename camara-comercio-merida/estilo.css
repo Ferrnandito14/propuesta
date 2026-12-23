@@ -287,3 +287,4 @@ details.vista summary{cursor:pointer;font-weight:700;color:var(--petroleo);min-h
 .mt-0{margin-top:0}.mt-14{margin-top:14px}.mt-16{margin-top:16px}.mt-36{margin-top:36px}.mt-40{margin-top:40px}
 .my-nota{margin:8px 0 12px}.angosto{max-width:860px}
 .recurso a{font-weight:700}
+.tabla td{overflow-wrap:anywhere}
