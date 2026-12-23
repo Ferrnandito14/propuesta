@@ -275,3 +275,21 @@
     horaEnPalabras: horaEnPalabras
   };
 })();
+
+/* Hora a la que conviene llegar: 3 horas antes en vuelos internacionales y 2 en nacionales,
+   la antelación que recomendó el ministro (El Nacional, 01/09/2026). */
+(function () {
+  'use strict';
+  var h = document.getElementById('r-hvuelo'), out = document.getElementById('r-llegada'), form = document.getElementById('reserva-form');
+  if (!h || !out || !form) return;
+  function pintar() {
+    var t = form.querySelector('[name="tipo_vuelo"]:checked'), p = (h.value || '').split(':');
+    if (p.length < 2) { out.hidden = true; return; }
+    out.hidden = false;
+    if (!t) { out.textContent = 'Elige si tu vuelo es nacional o internacional para calcular la hora.'; return; }
+    var antes = t.value === 'Internacional' ? 3 : 2, m = (+p[0] * 60 + +p[1] - antes * 60 + 1440) % 1440, hh = Math.floor(m / 60);
+    var previo = +p[0] * 60 + +p[1] < antes * 60 ? ' del día anterior' : '';
+    out.innerHTML = 'Conviene estar en el aeropuerto a las <b>' + (hh % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (hh < 12 ? ' a. m.' : ' p. m.') + '</b>' + previo + '. Súmale el tiempo de camino para elegir la hora de salida.';
+  }
+  form.addEventListener('input', pintar); form.addEventListener('change', pintar);
+})();

@@ -355,6 +355,11 @@ footer a{color:var(--blanco)}
             <label><input type="radio" name="tipo_vuelo" value="Internacional"><span>Internacional</span></label>
           </div>
         </fieldset>
+        <div data-campo data-etiqueta="Hora del vuelo" data-mostrar-si="servicio=Aeropuerto">
+          <label for="r-hvuelo">Hora de tu vuelo<span class="rwa-ayuda">Solo si sales de viaje. Te decimos a qué hora conviene estar en el aeropuerto.</span></label>
+          <input id="r-hvuelo" name="hora_vuelo" type="time">
+          <p class="llegada" id="r-llegada" aria-live="polite" hidden></p>
+        </div>
 
         <h3 class="paso-t"><i>2</i>Recorrido y hora</h3>
         <div class="rwa-fila">

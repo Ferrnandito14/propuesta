@@ -66,3 +66,5 @@
 
 /* Con tres opciones en dos columnas, la última ocupa la fila completa */
 @media (max-width: 480px) { .rwa .rwa-opciones label:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+.llegada{margin:10px 0 0;padding:12px 14px;border-radius:10px;background:#fff1e6;color:#1c1c1c;font-size:15px;line-height:1.45}
