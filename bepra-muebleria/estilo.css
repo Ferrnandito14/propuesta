@@ -2,8 +2,7 @@
    Dirección: base casi blanca con bandas topo y líneas piedra (estilo ElevenLabs en Refero),
    el dorado del logo de Bepra solo en el logo y en el botón de pedido, pie oscuro plano
    (estilo Origin Financial en Refero), fotos y texto a 50/50 alternados (estilo Cursor). */
-@font-face{font-family:"Fraunces";src:url(fuentes/fraunces-italic-latin.woff2) format("woff2");font-weight:400 500;font-style:italic;font-display:swap}
-@font-face{font-family:"Quicksand";src:url(fuentes/quicksand-600-latin.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Quicksand";src:url(fuentes/quicksand-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Inter";src:url(fuentes/inter-latin.woff2) format("woff2");font-weight:400 600;font-display:swap}
 :root{
   --lienzo:#FDFCFC;--topo:#F5F3F1;--piedra:#EBE8E4;--tinta:#000;--grafito:#44403B;--humo:#66615B;
@@ -19,7 +18,7 @@ a{color:inherit;text-underline-offset:3px}
 ::selection{background:#EAD9A0;color:#000}
 :focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
 footer :focus-visible,.foto figcaption a:focus-visible,.panel-sin :focus-visible{outline-color:#fff}
-h1,h2,h3{font-weight:500;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h1,h2,h3{font-family:"Quicksand",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
 h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:18px}
 h3{font-size:20px;letter-spacing:-.015em}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
@@ -90,8 +89,7 @@ h3{font-size:20px;letter-spacing:-.015em}
 .hero{padding:28px 0 64px}
 .hero-g{display:grid;gap:28px}
 @media(min-width:900px){.hero{padding:56px 0 96px}.hero-g{grid-template-columns:5fr 7fr;gap:56px;align-items:center}}
-.hero h1{font-size:clamp(40px,7.4vw,80px);line-height:1.02;letter-spacing:-.035em;font-weight:500}
-.hero h1 em{display:block;font:italic 400 1em/1.05 'Fraunces',Georgia,serif;letter-spacing:-.02em;color:var(--oro-texto)}
+.hero h1{font-size:clamp(48px,9vw,96px);line-height:1;letter-spacing:-.02em;font-weight:700}
 .hero .sub{font-size:18px;color:var(--grafito);margin-top:22px;max-width:44ch}
 .datos{margin-top:22px;font-size:15px;color:var(--humo)}
 .hero-f .foto{aspect-ratio:4/5}
@@ -109,7 +107,7 @@ h3{font-size:20px;letter-spacing:-.015em}
 @media(min-width:800px){.ambs{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
 .amb{display:block;text-decoration:none}
 .amb .foto{aspect-ratio:3/4;transition:transform .2s var(--ease)}
-.amb-n{display:block;margin-top:12px;font-size:19px;font-weight:500;letter-spacing:-.015em}
+.amb-n{display:block;margin-top:12px;font:700 20px/1.2 'Quicksand',sans-serif}
 .amb-m{display:block;font-size:14px;color:var(--humo)}
 @media(hover:hover){.amb:hover .foto{transform:translateY(-3px)}}
 .pills{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
@@ -128,7 +126,7 @@ h3{font-size:20px;letter-spacing:-.015em}
 .pasos{list-style:none;padding:0;margin-top:30px;display:grid;gap:28px;counter-reset:p}
 @media(min-width:800px){.pasos{grid-template-columns:repeat(3,1fr);gap:40px}}
 .pasos li{counter-increment:p;padding-top:20px;border-top:1px solid var(--piedra)}
-.pasos li::before{content:counter(p);display:block;font-size:14px;color:var(--oro-texto);font-weight:600;margin-bottom:10px}
+.pasos li::before{content:counter(p);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--oro);color:#000;font:700 20px/1 'Quicksand',sans-serif;margin-bottom:14px}
 .pasos p{color:var(--grafito);margin-top:6px}
 
 /* Instagram */
@@ -143,7 +141,7 @@ h3{font-size:20px;letter-spacing:-.015em}
 .final .acciones{justify-content:center}
 
 /* Catálogo */
-.h1p{font-size:clamp(36px,6vw,60px);letter-spacing:-.035em;margin-bottom:16px}
+.h1p{font-size:clamp(36px,6vw,60px);letter-spacing:-.015em;margin-bottom:16px}
 .filtros-box{margin-top:28px}
 .modo{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r-boton);background:var(--topo)}
 .modo button{min-height:40px;padding:0 18px;border:0;border-radius:var(--r-boton);background:transparent;font:500 14px 'Inter',sans-serif;color:#000;cursor:pointer}
@@ -161,7 +159,7 @@ h3{font-size:20px;letter-spacing:-.015em}
 .prod a{display:block;text-decoration:none}
 .prod .foto{aspect-ratio:4/5;transition:transform .2s var(--ease)}
 @media(hover:hover){.prod a:hover .foto{transform:translateY(-3px)}}
-.prod-n{display:block;margin-top:12px;font-size:17px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.prod-n{display:block;margin-top:12px;font:700 18px/1.25 'Quicksand',sans-serif}
 .prod-m{display:block;font-size:14px;color:var(--humo);margin-top:2px}
 .vacio{padding:24px 0;color:var(--humo)}
 .aparte{margin-top:64px;padding-top:28px;border-top:1px solid var(--piedra)}
@@ -189,7 +187,7 @@ h3{font-size:20px;letter-spacing:-.015em}
 .pf-fotos{display:grid;gap:12px}
 .foto.grande{aspect-ratio:4/5}
 @media(max-width:699px){.pf .wrap.pf-g{padding:0}.pf-fotos .foto{border-radius:0}.pf-info{padding:0 16px}}
-.pf h1{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.03em}
+.pf h1{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.015em}
 .meta{font-size:15px;color:var(--humo);margin:8px 0 12px}
 .pf-res{font-size:18px;color:var(--grafito);margin:14px 0 24px}
 .pf-info .nota{margin-top:10px}
@@ -203,7 +201,7 @@ h3{font-size:20px;letter-spacing:-.015em}
 .panel-sin{display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:280px;padding:32px;border-radius:var(--r-foto);background:var(--noche);color:#D8D5CE}
 @media(min-width:960px){.panel-sin{aspect-ratio:1/1}}
 .panel-sin img{width:56px;height:56px;margin-bottom:6px}
-.ps-t{font:italic 400 26px/1.2 'Fraunces',Georgia,serif;color:#fff}
+.ps-t{font:700 24px/1.2 'Quicksand',sans-serif;color:#fff}
 .pedir-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(253,252,252,.97);border-top:1px solid var(--piedra)}
 .pedir-bar span{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pedir-bar .btn{flex:none}
@@ -240,7 +238,7 @@ fieldset.campo{border:0;padding:0}
 
 /* Nosotros */
 .cita{margin:30px 0 0;padding:0;border:0}
-.cita p{font:italic 400 24px/1.35 'Fraunces',Georgia,serif;color:var(--grafito)}
+.cita p{font:600 24px/1.35 'Quicksand',sans-serif;color:var(--grafito)}
 .cita cite{display:block;margin-top:10px;font-size:13px;font-style:normal;color:var(--humo)}
 .ficha-datos{margin:0;border-top:1px solid var(--piedra)}
 .ficha-datos div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--piedra)}
@@ -294,3 +292,19 @@ html:not(.js) .abrir{display:none}
 .pf-min .foto{aspect-ratio:1/1}
 .proy-lista.una{grid-template-columns:1fr;margin-top:0}
 .pf-extra{margin-top:24px}
+
+/* Identidad: el círculo dorado del logo como forma propia */
+.hero-f{position:relative}
+.hero-f::before{content:"";position:absolute;z-index:-1;width:58%;aspect-ratio:1;border-radius:50%;background:var(--oro);right:-6%;top:-5%}
+@media(max-width:899px){.hero-f::before{width:46%;right:-4%;top:-4%}}
+.hero{overflow:hidden}
+.hero-f .foto{position:relative}
+.ref-c{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--oro);color:#000;font:700 15px/1 'Quicksand',sans-serif;margin-right:10px;vertical-align:middle}
+.frase{text-align:center}
+.frase blockquote{max-width:920px;margin:0 auto}
+.frase blockquote p{font:700 clamp(28px,4.4vw,48px)/1.15 'Quicksand',sans-serif;letter-spacing:-.01em}
+.frase blockquote p::before{content:"";display:block;width:56px;height:56px;margin:0 auto 24px;border-radius:50%;background:var(--oro)}
+.frase cite{display:block;margin-top:18px;font-style:normal;font-size:14px;color:var(--humo)}
+.btn,.modo button,.filtros button,.pill,.menu a{font-family:"Quicksand",system-ui,sans-serif;font-weight:700}
+.marca b{font-weight:700}
+.hero-f{isolation:isolate}

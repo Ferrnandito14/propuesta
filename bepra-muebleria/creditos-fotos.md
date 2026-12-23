@@ -23,7 +23,8 @@ Todas las fotos son de Mueblería Bepra, tomadas de su Instagram público @bepra
 
 Fuentes tipográficas: ver `fuentes/LEEME.txt`.
 
-## Logo y colores
+## Logo, letra y colores
 
-- `f/logo-bepra.svg`: logo redibujado en SVG para la propuesta a partir del que Bepra muestra en sus publicaciones (círculo dorado con la «b» blanca, por ejemplo https://www.instagram.com/reel/DgOYfBQTMEk/) y en la pared de su sala de exhibición. Hay que reemplazarlo por el archivo original del negocio.
-- Dorado #BC970A, medido en el logo de esa publicación. Grafito y blanco, como en el fondo de sus publicaciones y su sala.
+- `f/logo-bepra.webp` y `f/favicon.png`: el logo real de Bepra, recortado en círculo (su forma) de su publicación del 27/11/2026 (https://www.instagram.com/reel/DgOYfBQTMEk/), sin cambiarle la forma. No se usó el logo del perfil porque lleva un gorro navideño.
+- Letra de titulares: Quicksand, elegida al compararla con el logo y con las letras «bepra» de la pared de su sala (foto del 18/09/2026) frente a Comfortaa, Nunito y Varela Round.
+- Dorado #BC970A, medido en el logo. Grafito y blanco, como su sala de exhibición.
