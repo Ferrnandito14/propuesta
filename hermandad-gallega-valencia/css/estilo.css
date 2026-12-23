@@ -308,3 +308,24 @@ footer.site .fuentes{font-size:.82rem;color:#aebbc7;max-width:90ch}
   .franja b{flex:none}
 }
 .evento .afiche{max-width:min(240px,100%)}
+/* Cierre de calidad: enlaces con contraste AA sobre gris, fichas sin foto en lista, una nota de pendientes por página */
+:root{--azul-texto:#06639f}
+a,.enlace,.indice i,.evento .fecha,details.disc summary::after,.noticia .cuando,.pasos li::before{color:var(--azul-texto)}
+footer.site a{color:#fff}
+.ig a,.tarjeta,.indice a,.franja a,nav.menu a,.marca,.tira a{color:inherit}
+nav.menu a{color:var(--tinta)}
+nav.menu a[aria-current=page]{color:var(--azul-texto);border-bottom-color:var(--azul-texto)}
+nav.menu .btn-socios,.btn,.btn:hover{color:#fff}
+.btn.linea{color:var(--tinta)}
+.btn.linea:hover{color:#fff}
+.lista-texto{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 32px}
+.lista-texto li{border-top:1px solid var(--linea);padding:14px 0 6px}
+.lista-texto h3{font-size:1.05rem;margin:0 0 .3em}
+.lista-texto p{color:var(--gris);font-size:.95rem;margin:0 0 .6em}
+section.pendientes{padding:0 0 48px}
+.nota-pc{border-top:1px solid var(--linea);padding-top:14px;color:var(--gris);font-size:.9rem;max-width:90ch}
+.nota-pc b{color:var(--tinta);font-weight:500}
+.grid>.tarjeta:only-child{max-width:420px}
+
+/* Etiquetas de la tira: blanco sobre tinta (la regla de enlaces las dejaba sin contraste) */
+.tira a,.tira a:hover{color:#fff}

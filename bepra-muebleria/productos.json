@@ -72,11 +72,6 @@
       "fuente": "https://www.instagram.com/p/DhGBlkhpUFo/",
       "fecha": "18/12/2026"
     },
-    "comedor-copas": {
-      "alt": "Detalle de la mesa de madera servida con platos, individuales y copas",
-      "fuente": "https://www.instagram.com/p/DhGBlkhpUFo/",
-      "fecha": "18/12/2026"
-    },
     "silla-respaldo-alto": {
       "alt": "Silla tapizada en blanco con respaldo alto y remate dorado",
       "fuente": "https://www.instagram.com/p/DhLjNf5kfsu/",
@@ -255,8 +250,7 @@
       "entrega": "Por confirmar",
       "fotos": [
         "comedor-base-estriada",
-        "comedor-silla",
-        "comedor-copas"
+        "comedor-silla"
       ]
     },
     {

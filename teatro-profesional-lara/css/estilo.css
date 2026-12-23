@@ -221,3 +221,12 @@ html:not(.js) #form-escuela{display:none}
 .afiche-escenario figcaption{font-size:.85rem;color:var(--crema-2);padding-top:8px}
 .afiche-escenario{box-shadow:none}
 .afiche-escenario img{box-shadow:0 18px 40px rgba(0,0,0,.45)}
+/* Cierre de calidad: contraste del botón ámbar, reserva de ejemplo */
+.escenario .btn-ambar,.escenario .btn-ambar:hover{color:#1b0d03}
+.enlaces{display:flex;flex-wrap:wrap;gap:8px 24px}
+.reserva-ej{padding:64px 0;border-top:1px solid var(--linea)}
+.sello-ej{display:inline-block;margin:0 0 10px;padding:3px 10px;border:1px solid var(--rojo);color:var(--rojo);font-weight:700;font-size:.85rem}
+html:not(.js) #form-reserva{display:none}
+.cantidad{display:flex;align-items:center;gap:8px}
+.cantidad button{width:48px;height:48px;border:1px solid var(--tinta-2);background:#f7f4ee;color:var(--tinta);font:700 1.3rem var(--cuerpo);cursor:pointer}
+.cantidad input{width:80px;text-align:center;font-weight:700}
