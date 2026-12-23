@@ -202,3 +202,8 @@ html:not(.js) .form .lead{display:none}
 .faq summary:after{content:"+";flex:none;font-size:22px;color:var(--oro-txt)}
 .faq details[open] summary:after{content:"−"}
 .faq details p{color:var(--gris);padding-bottom:16px;max-width:60ch}
+
+/* Prueba social con dato publicado (perfil de Instagram, diciembre de 2026) */
+.seguidores{margin:18px 0 0;font-size:16px}
+.seguidores a{color:var(--claro);text-decoration-color:var(--oro);text-underline-offset:4px;display:inline-block;padding:10px 0}
+.seguidores b{color:var(--oro);font-weight:600}
